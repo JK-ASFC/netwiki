@@ -47,6 +47,8 @@ Deux instances (DHCP ou postes configurés avec les deux adresses) ; synchronisa
 - **Réglages par client** : « Utiliser les paramètres globaux » ne concerne plus que la protection ; les services bloqués ont leur propre interrupteur.
 - **Sécurité** : mise à jour de Go (correctifs de la 1.27.4) ; les CVE ne sont pas détaillées dans les notes.
 
-Source : notes de version <https://github.com/AdguardTeam/AdGuardHome/releases/tag/v1.0.0>.
+La 1.0.1 est corrective (nouvelle interface web, cache derrière un proxy inverse, API du journal des requêtes qui ne plante plus sur des `limit`/`offset` invalides) ; aucun changement incompatible.
+
+Sources : notes de version <https://github.com/AdguardTeam/AdGuardHome/releases/tag/v1.0.0> et <https://github.com/AdguardTeam/AdGuardHome/releases/tag/v1.0.1>.
 
 Interface : [[04-interface-graphique|interfaces web]] · commandes : [[90-aide-memoire|aide-mémoire]].

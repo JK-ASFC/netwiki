@@ -13,12 +13,15 @@ icon: ticket
 - **MySQL 5.5+** ou MariaDB ;
 - Apache, NGINX ou IIS sous Linux, Windows ou macOS.
 
+> [!WARNING]
+> osTicket 1.18.5 est une version de sécurité : elle corrige de nombreuses failles (XSS, contrôles d'autorisation sur tickets, tâches, files et pièces jointes, désérialisation d'objets PDF) et fait expirer les liens de téléchargement après 24 heures. Mettez à jour les instances existantes. Source : <https://github.com/osTicket/osTicket/releases/tag/v1.18.5>.
+
 ## Installation sous Linux (Apache)
 
 ```bash
 sudo apt install -y apache2 mariadb-server unzip php8.4 libapache2-mod-php8.4 php8.4-mysql php8.4-gd php8.4-imap php8.4-xml php8.4-mbstring php8.4-intl php8.4-zip php8.4-apcu
 sudo mariadb -e "CREATE DATABASE osticket CHARACTER SET utf8mb4; CREATE USER 'osticket'@'localhost' IDENTIFIED BY 'MdpOsticket2026'; GRANT ALL ON osticket.* TO 'osticket'@'localhost';"
-V=1.18.4
+V=1.18.5
 wget https://github.com/osTicket/osTicket/releases/download/v$V/osTicket-v$V.zip
 unzip osTicket-v$V.zip -d osticket
 sudo mkdir -p /var/www/osticket && sudo cp -r osticket/upload/* /var/www/osticket/

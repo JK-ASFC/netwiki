@@ -22,8 +22,8 @@ Prérequis : PHP 8.2+ (`intl`, `mbstring`, `xml`, `mysql` ou `pgsql`, `apcu`), M
 ```bash
 sudo apt install -y apache2 mariadb-server php libapache2-mod-php php-mysql php-intl php-mbstring php-xml php-apcu php-gd imagemagick
 sudo mariadb -e "CREATE DATABASE wiki CHARACTER SET binary; CREATE USER 'wiki'@'localhost' IDENTIFIED BY 'MdpWiki2026'; GRANT ALL ON wiki.* TO 'wiki'@'localhost';"
-wget https://releases.wikimedia.org/mediawiki/1.46/mediawiki-1.46.2.tar.gz
-sudo tar xzf mediawiki-1.46.2.tar.gz -C /var/www && sudo mv /var/www/mediawiki-1.46.2 /var/www/mediawiki
+wget https://releases.wikimedia.org/mediawiki/1.46/mediawiki-1.46.4.tar.gz
+sudo tar xzf mediawiki-1.46.4.tar.gz -C /var/www && sudo mv /var/www/mediawiki-1.46.4 /var/www/mediawiki
 sudo chown -R www-data:www-data /var/www/mediawiki/images
 ```
 
