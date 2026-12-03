@@ -14,7 +14,7 @@ Prérequis : PHP 8.3+ (`mysqli`/`pdo_mysql` ou `pgsql`, `json`, `xml`, `zip`, `g
 ```bash
 sudo apt install -y apache2 mariadb-server unzip php libapache2-mod-php php-mysql php-xml php-zip php-gd php-intl php-mbstring php-curl
 sudo mariadb -e "CREATE DATABASE joomla CHARACTER SET utf8mb4; CREATE USER 'joomla'@'localhost' IDENTIFIED BY 'MdpJoomla2026'; GRANT ALL ON joomla.* TO 'joomla'@'localhost';"
-V=6.2.0
+V=6.2.2
 wget https://github.com/joomla/joomla-cms/releases/download/$V/Joomla_$V-Stable-Full_Package.zip
 sudo mkdir -p /var/www/joomla && sudo unzip Joomla_$V-Stable-Full_Package.zip -d /var/www/joomla && sudo chown -R www-data:www-data /var/www/joomla
 cd /var/www/joomla && sudo -u www-data php installation/joomla.php install     # assistant en ligne de commande (ou https://cms.corp.exemple.fr/installation/)

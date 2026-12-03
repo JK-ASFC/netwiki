@@ -26,7 +26,7 @@ La base est migrée au démarrage du conteneur. Fonctionne à l'identique sous W
 ```bash
 sudo apt install -y ruby-full build-essential libpq-dev libyaml-dev imagemagick postgresql
 sudo -u postgres psql -c "CREATE ROLE redmine LOGIN PASSWORD 'MdpRedmine2026';" -c "CREATE DATABASE redmine OWNER redmine ENCODING 'UTF8';"
-V=7.0.3
+V=7.0.4
 wget https://www.redmine.org/releases/redmine-$V.tar.gz && sudo tar xzf redmine-$V.tar.gz -C /opt && sudo ln -s /opt/redmine-$V /opt/redmine
 sudo useradd --system --home /opt/redmine redmine
 cd /opt/redmine
