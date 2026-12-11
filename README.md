@@ -26,6 +26,19 @@ Vous pouvez aussi mettre une ⭐ au dépôt, signaler une erreur ou proposer un 
 - **Sécurité** : mesures et signalement des vulnérabilités dans [SECURITY.md](SECURITY.md).
 - **Mises à jour** (facultatives, avec votre accord) : le **wiki** est publié chaque semaine sous forme de paquet `.netwiki` signé (Ed25519) par JK-ASFC ; NetWiki le recherche à chaque démarrage si vous l'avez accepté (ou à la demande), affiche la liste des nouveautés, l'applique après votre accord puis redémarre. Le **logiciel** n'est vérifié qu'à votre demande (*Paramètres → Mises à jour*), depuis les [Releases GitHub](https://github.com/JK-ASFC/netwiki/releases) — sous Windows, l'exécutable portable est remplacé ou l'installeur est lancé au redémarrage, après vérification d'une empreinte signée. Export/import de paquets pour les postes hors ligne.
 
+## Mises à jour
+
+### Mises à jour du wiki
+Les articles et la documentation sont mis à jour régulièrement via des paquets officiels. Pour activer la vérification automatique :
+1. Ouvrez *Paramètres* (raccourci `Ctrl/Cmd + ,`).
+2. Dans l'onglet *Mises à jour*, activez l'option **Vérifier les mises à jour du wiki au démarrage**.
+3. NetWiki vérifiera automatiquement la présence de nouveaux paquets signés et vous proposera de les appliquer.
+
+Vous pouvez également lancer une vérification manuelle à tout moment depuis *Paramètres → Mises à jour*.
+
+### Mises à jour du logiciel
+Pour mettre à jour l'application elle-même, rendez-vous sur la page des [Releases GitHub](https://github.com/JK-ASFC/netwiki/releases) et téléchargez la dernière version pour votre système. Sous Windows, vous pouvez également utiliser la fonction intégrée *Paramètres → Mises à jour* si elle est configurée pour vérifier les versions logicielles.
+
 ## Plateformes
 
 | Plateforme | Format | Compilation |
