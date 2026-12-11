@@ -22,6 +22,15 @@ const norm = (s) =>
     .toLowerCase()
     .replace(/[^a-z0-9.+#]+/g, ' ')
     .trim();
+
+/** Normalise un titre pour l'affichage et la cohérence (supervision des données). */
+export function normalizeTitle(title) {
+  if (!title) return '';
+  // Supprime les préfixes de numérotation standardisés
+  let t = title.replace(/^(\d+)[\.\-\s]+/, '');
+  // Capitalisation correcte (première lettre majuscule, reste minuscule sauf mots-clés techniques si besoin)
+  return t.charAt(0).toUpperCase() + t.slice(1);
+}
 const slug = (s) => norm(s).replace(/[.+#]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '');
 
 // ---------------------------------------------------------------- catalogue
