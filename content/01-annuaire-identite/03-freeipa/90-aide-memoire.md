@@ -5,6 +5,8 @@ tags: [aide-mémoire, freeipa, idm, ipa, kerberos, hbac, sudo, sssd, certmonger,
 icon: terminal
 ---
 
+# Aide-Mémoire
+
 Référence rapide ; les explications sont dans [[01-presentation-installation|FreeIPA]], [[02-politiques-hbac-sudo|politiques, HBAC et sudo]] et [[03-approbation-ad-exploitation|approbation AD et exploitation]]. Exemples : domaine `ipa.exemple.fr`, royaume `IPA.EXEMPLE.FR`, serveurs `ipa1` et `ipa2.ipa.exemple.fr`, domaine AD approuvé `corp.exemple.fr`.
 
 > [!TIP]
