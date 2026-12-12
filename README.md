@@ -19,6 +19,10 @@ NetWiki est gratuit, libre et sans publicité. Il est rédigé, vérifié et mai
 
 Vous pouvez aussi mettre une ⭐ au dépôt, signaler une erreur ou proposer un article dans les [Issues](https://github.com/JK-ASFC/netwiki/issues). Dans le logiciel, le bouton ♥ de la barre de titre (ou *Soutenir* en bas du panneau latéral) ouvre la même page, dans votre navigateur, uniquement quand vous cliquez.
 
+## Mises à jour
+
+Les mises à jour sont facultatives et nécessitent votre accord explicite. Vous pouvez les déclencher depuis l'application via le bouton dans la barre de titre ou en bas du panneau latéral (*Soutenir*), ou vérifier manuellement les nouvelles versions du logiciel dans *Paramètres → Mises à jour* (depuis les [Releases GitHub](https://github.com/JK-ASFC/netwiki/releases)). Le contenu du wiki est également mis à jour automatiquement si vous l'avez accepté, via des paquets hebdomadaires.
+
 ## Licence, propriété et confidentialité
 
 - **Licence MIT** — Copyright © 2026 **JK-ASFC** ([LICENSE](LICENSE)) : utilisation, modification et redistribution libres, à condition de conserver la mention de copyright et la licence. L'attribution est vérifiée au démarrage et affichée dans *Paramètres → À propos*.
