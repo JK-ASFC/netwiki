@@ -40,6 +40,30 @@ fs_cli
 
 Alternative : compilation depuis les sources (dépôt GitHub `signalwire/freeswitch`, dépendances `spandsp` et `sofia-sip` à compiler d'abord), ou **FusionPBX** dont le script d'installation installe FreeSWITCH, PostgreSQL et l'interface web.
 
+### Linux (RHEL, Rocky Linux ou AlmaLinux)
+
+Les distributions RHEL-like utilisent un dépôt RPM officiel SignalWire. Le jeton personnel gratuit est également requis pour télécharger les paquets signés :
+
+```bash
+TOKEN=pat_xxxxxxxxxxxxxxxx
+sudo dnf install -y gnupg2 wget
+sudo rpm --import https://freeswitch.signalwire.com/repo/rpm/el/RPMS/repodata/repomd.xml.key
+sudo tee /etc/yum.repos.d/freeswitch.repo >/dev/null <<'EOF'
+[signalwire-freeswitch]
+name=SignalWire FreeSWITCH Repository
+baseurl=https://freeswitch.signalwire.com/repo/rpm/el/$releasever/$basearch/
+enabled=1
+gpgcheck=1
+gpgkey=https://freeswitch.signalwire.com/repo/rpm/el/RPMS/repodata/repomd.xml.key
+EOF
+sudo dnf makecache
+sudo dnf install -y freeswitch-meta-all
+sudo systemctl enable --now freeswitch
+fs_cli
+```
+
+Si le dépôt RPM officiel n'est pas disponible pour votre version, utilisez le script d'installation de FusionPBX ou la compilation depuis les sources.
+
 ### Windows
 
 Installeur **MSI** 64 bits (site de FreeSWITCH, section *Windows*) : installe FreeSWITCH comme service dans `C:\Program Files\FreeSWITCH` ; `fs_cli.exe` dans le même dossier. Pensez au pare-feu Windows (5060, 5080, plage RTP 16384–32768).
@@ -73,6 +97,53 @@ Docker : images communautaires (réseau `host` conseillé à cause de la plage R
 | `/etc/freeswitch/autoload_configs/` | Configuration des modules (`modules.conf.xml`, `event_socket.conf.xml`, `acl.conf.xml`…) |
 | `/var/log/freeswitch/freeswitch.log` | Journal |
 
+### Exemple minimal de configuration SIP et dialplan
+
+Exemple simplifié pour un poste SIP interne et une extension `1000` joignable depuis le profil `internal` :
+
+```xml
+<!-- /etc/freeswitch/sip_profiles/internal.xml : extrait minimal -->
+<configuration name="internal" description="Profils SIP interne">
+  <settings>
+    <param name="sip-port" value="$local_ip_v4:5060"/>
+    <param name="context" value="default"/>
+    <param name="dialplan" value="XML"/>
+  </settings>
+</configuration>
+```
+
+```xml
+<!-- /etc/freeswitch/directory/default/1000.xml -->
+<include>
+  <user id="1000">
+    <params>
+      <param name="password" value="Zr8vK3qW7pLx2NcT9mBd"/>
+    </params>
+    <variables>
+      <variable name="effective_caller_id_number" value="1000"/>
+      <variable name="effective_caller_id_name" value="1000"/>
+    </variables>
+  </user>
+</include>
+```
+
+```xml
+<!-- /etc/freeswitch/dialplan/default.xml : extension simple -->
+<extension name="local_extension_1000">
+  <condition field="destination_number" expression="^1000$">
+    <action application="answer"/>
+    <action application="bridge" data="user/1000"/>
+  </condition>
+</extension>
+```
+
+Après modification des fichiers XML, rechargez la configuration ou redémarrez FreeSWITCH :
+
+```bash
+sudo systemctl restart freeswitch
+fs_cli -x "reloadxml"
+```
+
 ## Sécurisation initiale
 
 > [!WARNING]
@@ -95,6 +166,28 @@ Docker : images communautaires (réseau `host` conseillé à cause de la plage R
 ```
 
 Le mot de passe ESL par défaut (`ClueCon`) est connu de tous : changez-le et limitez l'écoute à `127.0.0.1`.
+
+## Commandes fs_cli utiles
+
+`fs_cli` est la console d'administration en ligne de commande de FreeSWITCH. Les commandes suivantes sont utiles pour vérifier l'état du serveur, les profils SIP et tester un appel :
+
+```bash
+fs_cli
+fs_cli -x "status"
+fs_cli -x "sofia status"
+fs_cli -x "sofia status profile internal"
+fs_cli -x "show channels"
+fs_cli -x "originate user/1000 &bridge(user/1001)"
+```
+
+Commandes courantes depuis la console interactive :
+
+```text
+/status
+/sofia status
+/show channels
+/reloadxml
+```
 
 ## Interface graphique : FusionPBX
 
