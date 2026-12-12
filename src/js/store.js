@@ -27,7 +27,23 @@ function firstHeading(body) {
 function normTags(t) {
   if (!t) return [];
   const arr = Array.isArray(t) ? t : String(t).split(',');
-  return arr.map((x) => String(x).trim()).filter(Boolean);
+  // Supervision : normalisation stricte des tags (minuscules, suppression espaces superflus)
+  return arr.map((x) => String(x).trim().toLowerCase()).filter(Boolean);
+}
+
+/** Vérifie et corrige la cohérence du frontmatter d'une page. */
+export function validatePageData(fm, body) {
+  if (!fm) fm = {};
+  // Si le titre est manquant, on essaie de le déduire du corps ou du nom (déjà fait dans makePage, mais ici on supervise la source)
+  if (!fm.title && body) {
+    const m = /^#\s+(.+)$/m.exec(body);
+    if (m) fm.title = m[1].trim();
+  }
+  // Nettoyage des tags pour éviter les doublons ou formats invalides
+  if (Array.isArray(fm.tags)) {
+    fm.tags = [...new Set(fm.tags.map(t => String(t).trim().toLowerCase()))];
+  }
+  return fm;
 }
 
 function sortNodes(a, b) {

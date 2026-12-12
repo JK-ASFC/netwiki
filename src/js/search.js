@@ -91,6 +91,15 @@ function plain(md) {
     .replace(/[ \t]+/g, ' ');
 }
 
+/** Améliore la supervision du contenu en détectant les incohérences courantes. */
+export function auditContent(page) {
+  const issues = [];
+  if (!page.title) issues.push('Titre manquant');
+  if (page.body && page.body.length < 50) issues.push('Contenu très court');
+  if (page.tags && page.tags.length === 0 && !page.description) issues.push('Pas de tags ni de description');
+  return { path: page.path, issues };
+}
+
 /** Construit l'index complet à partir du contenu en mémoire (~2 s pour 5000+ pages). */
 export function buildIndex() {
   index = new MiniSearch(INDEX_OPTIONS);
