@@ -5,7 +5,17 @@ tags: [aide-mémoire, traefik, reverse proxy, docker, acme, middlewares]
 icon: terminal
 ---
 
+# Aide-mémoire — Traefik
+
 Référence rapide ; les explications sont dans [[01-presentation-installation|Traefik]].
+
+## Commandes Traefik CLI
+
+| Commande | Description |
+|---|---|
+| `traefik version` | Affiche la version de Traefik |
+| `traefik healthcheck --ping` | Vérifie l'état de santé de Traefik (ping) |
+| `traefik --configFile=/etc/traefik/traefik.yml` | Lance Traefik avec un fichier de configuration |
 
 ## Lancement
 
@@ -16,9 +26,35 @@ traefik healthcheck --ping                    # avec ping activé
 docker run -d --name traefik -p 80:80 -p 443:443 \
   -v /var/run/docker.sock:/var/run/docker.sock:ro -v /srv/traefik:/etc/traefik traefik:v3.2
 docker logs -f traefik
+docker restart traefik
+docker inspect traefik
 ```
 
-## Configuration statique
+## Configuration statique minimale
+
+```yaml
+# /etc/traefik/traefik.yml
+entryPoints:
+  web:
+    address: ":80"
+    http:
+      redirections:
+        entryPoint: { to: websecure, scheme: https }
+  websecure:
+    address: ":443"
+providers:
+  docker:
+    exposedByDefault: false
+  file:
+    directory: /etc/traefik/dynamique
+    watch: true
+api:
+  dashboard: true
+ping: {}
+log: { level: INFO }
+```
+
+## Configuration statique complète
 
 ```yaml
 # /etc/traefik/traefik.yml
@@ -120,4 +156,13 @@ curl -s http://127.0.0.1:8080/api/rawdata | jq 'keys'
 curl -s http://127.0.0.1:8080/ping
 curl -s http://127.0.0.1:8080/metrics | grep traefik_service_requests_total | head
 jq -r '.le.Certificates[].domain.main' /srv/traefik/acme.json     # domaines certifiés
+```
+
+## Diagnostic fréquent
+
+```bash
+curl -s http://127.0.0.1:8080/api/http/routers | jq '.[] | {name, rule, status}'   # routes actives
+curl -s http://127.0.0.1:8080/api/http/services | jq '.[] | {name, status}'        # services actifs
+curl -s http://127.0.0.1:8080/api/rawdata | jq 'keys'                              # vue complète
+jq -r '.le.Certificates[].domain.main' /srv/traefik/acme.json                        # certificats TLS émis
 ```
