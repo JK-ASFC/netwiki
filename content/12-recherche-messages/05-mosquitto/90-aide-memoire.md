@@ -16,6 +16,13 @@ sudo journalctl -u mosquitto -f
 ```
 
 ```text
+# /etc/mosquitto/mosquitto.conf — configuration minimale
+listener 1883
+allow_anonymous false
+password_file /etc/mosquitto/passwd
+```
+
+```text
 # /etc/mosquitto/conf.d/securite.conf
 per_listener_settings false
 allow_anonymous false
@@ -63,7 +70,18 @@ mosquitto_pub -h mqtt.exemple.fr -p 8883 -u capteur-salle1 -P "$MDP" -t batiment
 mosquitto_pub -h mqtt.exemple.fr -p 8883 -u capteur-salle1 -P "$MDP" -t batiment/salle1/etat -m en-ligne -r      # message retenu
 mosquitto_pub -h mqtt.exemple.fr -p 8883 -u capteur-salle1 -P "$MDP" -t batiment/salle1/etat -n -r               # effacer le message retenu
 mosquitto_sub --cafile ac-interne.crt --cert client.crt --key client.key -h mqtt.exemple.fr -p 8883 -t 'test/#'  # certificat client
+mosquitto_pub --cafile /etc/ssl/certs/ca-certificates.crt -h mqtt.exemple.fr -p 8883 -u supervision -P "$MDP" -t test/ping -m hello   # test TLS
 ```
+
+## Fichiers par défaut
+
+| Fichier | Emplacement | Rôle |
+|---|---|---|
+| Configuration principale | `/etc/mosquitto/mosquitto.conf` | Directives globales du broker |
+| Comptes (mots de passe) | `/etc/mosquitto/passwd` | Créé/mis à jour avec `mosquitto_passwd` |
+| ACL statique | `/etc/mosquitto/acl` | Droit lecture/écriture par utilisateur |
+| Fichiers de fragments | `/etc/mosquitto/conf.d/` | Surcharge via `include_dir` |
+| Journal | `/var/log/mosquitto/mosquitto.log` | Si `log_dest file` est actif |
 
 ## Sécurité dynamique (mosquitto_ctrl)
 
