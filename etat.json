@@ -1,0 +1,2967 @@
+{
+ "proxmox-ve": {
+  "version": "9.3",
+  "date": "2026-11-25",
+  "vu": "2026-12-20"
+ },
+ "xcp-ng": {
+  "version": "8.3.0-20250606",
+  "date": "2025-06-16",
+  "vu": "2026-12-20"
+ },
+ "qemu": {
+  "version": "v11.2.0",
+  "date": "",
+  "vu": "2026-12-20"
+ },
+ "utm": {
+  "version": "v5.0.9-2",
+  "date": "2026-11-18",
+  "vu": "2026-12-20"
+ },
+ "libvirt": {
+  "version": "v12.10.0",
+  "date": "",
+  "vu": "2026-12-20"
+ },
+ "ovirt": {
+  "version": "ovirt-engine-4.5.7",
+  "date": "2025-12-17",
+  "vu": "2026-12-20"
+ },
+ "openstack": {
+  "version": "2025.1-eom",
+  "date": "",
+  "vu": "2026-12-20"
+ },
+ "opennebula": {
+  "version": "release-7.4.1",
+  "date": "",
+  "vu": "2026-12-20"
+ },
+ "apache-cloudstack": {
+  "version": "4.22.2.0",
+  "date": "2026-12-14",
+  "vu": "2026-12-20"
+ },
+ "incus": {
+  "version": "v7.8.0",
+  "date": "2026-12-18",
+  "vu": "2026-12-20"
+ },
+ "lxd": {
+  "version": "lxd-6.10.3",
+  "date": "2026-12-03",
+  "vu": "2026-12-20"
+ },
+ "lxc": {
+  "version": "v7.0.0",
+  "date": "2026-04-30",
+  "vu": "2026-12-20"
+ },
+ "docker-engine": {
+  "version": "docker-v29.10.2",
+  "date": "2026-12-10",
+  "vu": "2026-12-20"
+ },
+ "podman": {
+  "version": "v6.2.1",
+  "date": "2026-11-24",
+  "vu": "2026-12-20"
+ },
+ "containerd": {
+  "version": "v2.4.3",
+  "date": "2026-12-03",
+  "vu": "2026-12-20"
+ },
+ "cri-o": {
+  "version": "v1.37.5",
+  "date": "2026-12-02",
+  "vu": "2026-12-20"
+ },
+ "kata-containers": {
+  "version": "4.5.0",
+  "date": "2026-12-18",
+  "vu": "2026-12-20"
+ },
+ "firecracker": {
+  "version": "v1.19.0",
+  "date": "2026-12-17",
+  "vu": "2026-12-20"
+ },
+ "bareos": {
+  "version": "Release/26.0.0",
+  "date": "2026-12-16",
+  "vu": "2026-12-20"
+ },
+ "freebsd": {
+  "version": "15.2",
+  "date": "2026-12-15",
+  "vu": "2026-12-20"
+ },
+ "debian": {
+  "version": "13.8",
+  "date": "2026-11-21",
+  "vu": "2026-12-20"
+ },
+ "ubuntu-server": {
+  "version": "26.10",
+  "date": "2026-10-15",
+  "vu": "2026-12-20"
+ },
+ "rocky-linux": {
+  "version": "10.3",
+  "date": "2026-11-16",
+  "vu": "2026-12-20"
+ },
+ "almalinux": {
+  "version": "10.3",
+  "date": "2026-11-16",
+  "vu": "2026-12-20"
+ },
+ "fedora-server": {
+  "version": "45",
+  "date": "2026-11-03",
+  "vu": "2026-12-20"
+ },
+ "opensuse-leap": {
+  "version": "16.1",
+  "date": "2026-11-03",
+  "vu": "2026-12-20"
+ },
+ "alpine-linux": {
+  "version": "3.25.1",
+  "date": "2026-12-15",
+  "vu": "2026-12-20"
+ },
+ "oracle-linux": {
+  "version": "10.1",
+  "date": "2025-12-06",
+  "vu": "2026-12-20"
+ },
+ "centos-stream": {
+  "version": "10",
+  "date": "2024-12-12",
+  "vu": "2026-12-20"
+ },
+ "nixos": {
+  "version": "26.05",
+  "date": "2026-05-30",
+  "vu": "2026-12-20"
+ },
+ "truenas-scale": {
+  "version": "TS-27.0.1",
+  "date": "",
+  "vu": "2026-12-20"
+ },
+ "rockstor": {
+  "version": "5.5.6-0",
+  "date": "2026-12-05",
+  "vu": "2026-12-20"
+ },
+ "casaos": {
+  "version": "v0.4.15",
+  "date": "2024-12-19",
+  "vu": "2026-12-20"
+ },
+ "umbrel": {
+  "version": "2.1.1",
+  "date": "2026-12-18",
+  "vu": "2026-12-20"
+ },
+ "yunohost": {
+  "version": "debian/12.1.46",
+  "date": "2026-12-17",
+  "vu": "2026-12-20"
+ },
+ "runtipi": {
+  "version": "v4.13.0",
+  "date": "2026-12-19",
+  "vu": "2026-12-20"
+ },
+ "dietpi": {
+  "version": "v10.9",
+  "date": "2026-11-21",
+  "vu": "2026-12-20"
+ },
+ "389-directory-server": {
+  "version": "389-ds-base-3.4.2",
+  "date": "2026-12-16",
+  "vu": "2026-12-20"
+ },
+ "freeipa": {
+  "version": "release-4-13-7",
+  "date": "",
+  "vu": "2026-12-20"
+ },
+ "samba": {
+  "version": "talloc-2.6.0",
+  "date": "",
+  "vu": "2026-12-20"
+ },
+ "keycloak": {
+  "version": "26.8.3",
+  "date": "2026-12-15",
+  "vu": "2026-12-20"
+ },
+ "authentik": {
+  "version": "version/2026.11.1",
+  "date": "2026-12-17",
+  "vu": "2026-12-20"
+ },
+ "authelia": {
+  "version": "v4.39.28",
+  "date": "2026-09-17",
+  "vu": "2026-12-20"
+ },
+ "kanidm": {
+  "version": "v1.12.4",
+  "date": "2026-12-15",
+  "vu": "2026-12-20"
+ },
+ "gluu-flex": {
+  "version": "v2.7.1",
+  "date": "2026-12-08",
+  "vu": "2026-12-20"
+ },
+ "privacyidea": {
+  "version": "v3.14.1",
+  "date": "2026-11-20",
+  "vu": "2026-12-20"
+ },
+ "linotp": {
+  "version": "release/4.0.1",
+  "date": "",
+  "vu": "2026-12-20"
+ },
+ "oauth2-proxy": {
+  "version": "v7.15.6",
+  "date": "2026-11-05",
+  "vu": "2026-12-20"
+ },
+ "dex": {
+  "version": "v2.46.1",
+  "date": "2026-10-21",
+  "vu": "2026-12-20"
+ },
+ "zitadel": {
+  "version": "v4.22.1",
+  "date": "2026-12-16",
+  "vu": "2026-12-20"
+ },
+ "casdoor": {
+  "version": "v4.38.0",
+  "date": "2026-12-19",
+  "vu": "2026-12-20"
+ },
+ "logto": {
+  "version": "v1.47.0",
+  "date": "2026-12-07",
+  "vu": "2026-12-20"
+ },
+ "ory-kratos": {
+  "version": "v26.2.0",
+  "date": "2026-03-20",
+  "vu": "2026-12-20"
+ },
+ "ory-hydra": {
+  "version": "v26.2.0",
+  "date": "2026-03-20",
+  "vu": "2026-12-20"
+ },
+ "openam": {
+  "version": "16.1.4",
+  "date": "2026-10-22",
+  "vu": "2026-12-20"
+ },
+ "freeradius": {
+  "version": "release_3_2_11",
+  "date": "2026-11-26",
+  "vu": "2026-12-20"
+ },
+ "packetfence": {
+  "version": "v15.2.0",
+  "date": "2026-08-24",
+  "vu": "2026-12-20"
+ },
+ "sssd": {
+  "version": "2.13.2",
+  "date": "2026-11-06",
+  "vu": "2026-12-20"
+ },
+ "gopass": {
+  "version": "v1.18.0",
+  "date": "2026-12-18",
+  "vu": "2026-12-20"
+ },
+ "knot-dns": {
+  "version": "v3.6.3",
+  "date": "",
+  "vu": "2026-12-20"
+ },
+ "unbound": {
+  "version": "release-1.26.3",
+  "date": "2026-12-09",
+  "vu": "2026-12-20"
+ },
+ "coredns": {
+  "version": "v1.15.0",
+  "date": "2026-10-21",
+  "vu": "2026-12-20"
+ },
+ "technitium-dns-server": {
+  "version": "v15.6.2",
+  "date": "2026-10-17",
+  "vu": "2026-12-20"
+ },
+ "adguard-home": {
+  "version": "v1.0.2",
+  "date": "2026-12-07",
+  "vu": "2026-12-20"
+ },
+ "pi-hole": {
+  "version": "v6.6",
+  "date": "2026-11-11",
+  "vu": "2026-12-20"
+ },
+ "blocky": {
+  "version": "v0.38.0",
+  "date": "2026-12-04",
+  "vu": "2026-12-20"
+ },
+ "nsd": {
+  "version": "NSD_4_15_4_REL",
+  "date": "2026-10-21",
+  "vu": "2026-12-20"
+ },
+ "kea-stork": {
+  "version": "v2.7.0",
+  "date": "",
+  "vu": "2026-12-20"
+ },
+ "phpipam": {
+  "version": "v1.9.4",
+  "date": "2026-12-13",
+  "vu": "2026-12-20"
+ },
+ "netbox": {
+  "version": "v4.7.7",
+  "date": "2026-12-08",
+  "vu": "2026-12-20"
+ },
+ "nautobot": {
+  "version": "v3.3.0",
+  "date": "2026-12-07",
+  "vu": "2026-12-20"
+ },
+ "nipap": {
+  "version": "v0.32.7",
+  "date": "",
+  "vu": "2026-12-20"
+ },
+ "ralph": {
+  "version": "20261216.1",
+  "date": "2026-12-16",
+  "vu": "2026-12-20"
+ },
+ "racktables": {
+  "version": "RackTables-0.22.1",
+  "date": "",
+  "vu": "2026-12-20"
+ },
+ "openwisp": {
+  "version": "1.3.3",
+  "date": "2026-11-12",
+  "vu": "2026-12-20"
+ },
+ "openwrt": {
+  "version": "v25.12.6",
+  "date": "2026-10-18",
+  "vu": "2026-12-20"
+ },
+ "opnsense": {
+  "version": "27.1.a",
+  "date": "",
+  "vu": "2026-12-20"
+ },
+ "vyos": {
+  "version": "1.4.0-epa3",
+  "date": "",
+  "vu": "2026-12-20"
+ },
+ "frrouting": {
+  "version": "frr-10.7.1",
+  "date": "2026-08-31",
+  "vu": "2026-12-20"
+ },
+ "openvpn": {
+  "version": "v2.7.10",
+  "date": "2026-12-02",
+  "vu": "2026-12-20"
+ },
+ "strongswan": {
+  "version": "6.2.0",
+  "date": "2026-12-07",
+  "vu": "2026-12-20"
+ },
+ "tailscale-client-open-source": {
+  "version": "v1.106.7",
+  "date": "2026-12-16",
+  "vu": "2026-12-20"
+ },
+ "headscale": {
+  "version": "v0.29.8",
+  "date": "2026-11-26",
+  "vu": "2026-12-20"
+ },
+ "netbird": {
+  "version": "v0.85.2",
+  "date": "2026-12-17",
+  "vu": "2026-12-20"
+ },
+ "zerotier-client-open-source": {
+  "version": "1.16.2",
+  "date": "2026-05-28",
+  "vu": "2026-12-20"
+ },
+ "nebula": {
+  "version": "v1.12.0",
+  "date": "2026-10-29",
+  "vu": "2026-12-20"
+ },
+ "softether-vpn": {
+  "version": "5.2.5192",
+  "date": "2026-11-23",
+  "vu": "2026-12-20"
+ },
+ "pritunl-community": {
+  "version": "1.34.4822.59",
+  "date": "2026-11-25",
+  "vu": "2026-12-20"
+ },
+ "mullvad-vpn-app": {
+  "version": "android/2026.14",
+  "date": "2026-12-16",
+  "vu": "2026-12-20"
+ },
+ "nginx": {
+  "version": "release-1.31.11",
+  "date": "2026-12-09",
+  "vu": "2026-12-20"
+ },
+ "haproxy": {
+  "version": "3.5.1",
+  "date": "2026-12-17",
+  "vu": "2026-12-20"
+ },
+ "apache-http-server": {
+  "version": "djg-apache-nspr-07",
+  "date": "2026-12-09",
+  "vu": "2026-12-20"
+ },
+ "caddy": {
+  "version": "v2.11.9",
+  "date": "2026-11-05",
+  "vu": "2026-12-20"
+ },
+ "traefik-proxy": {
+  "version": "v3.8.3",
+  "date": "2026-12-17",
+  "vu": "2026-12-20"
+ },
+ "envoy-proxy": {
+  "version": "v1.40.2",
+  "date": "2026-10-27",
+  "vu": "2026-12-20"
+ },
+ "varnish-cache": {
+  "version": "varnish-8.0.0",
+  "date": "",
+  "vu": "2026-12-20"
+ },
+ "squid": {
+  "version": "SQUID_7_8",
+  "date": "2026-10-30",
+  "vu": "2026-12-20"
+ },
+ "tinyproxy": {
+  "version": "1.11.3",
+  "date": "2026-03-07",
+  "vu": "2026-12-20"
+ },
+ "mitmproxy": {
+  "version": "v12.3.2",
+  "date": "2026-12-15",
+  "vu": "2026-12-20"
+ },
+ "apache-traffic-server": {
+  "version": "10.2.2",
+  "date": "",
+  "vu": "2026-12-20"
+ },
+ "openresty": {
+  "version": "v1.31.9.1",
+  "date": "2026-11-25",
+  "vu": "2026-12-20"
+ },
+ "h2o": {
+  "version": "tag-no-more-releases",
+  "date": "2026-01-19",
+  "vu": "2026-12-20"
+ },
+ "kong-gateway-oss": {
+  "version": "3.9.5",
+  "date": "2026-11-19",
+  "vu": "2026-12-20"
+ },
+ "apache-apisix": {
+  "version": "3.21.0",
+  "date": "2026-11-19",
+  "vu": "2026-12-20"
+ },
+ "tyk-gateway-community": {
+  "version": "v5.13.9",
+  "date": "2026-12-17",
+  "vu": "2026-12-20"
+ },
+ "krakend-community": {
+  "version": "v3.0.7",
+  "date": "2026-12-09",
+  "vu": "2026-12-20"
+ },
+ "yarp": {
+  "version": "v2.3.0",
+  "date": "2025-02-27",
+  "vu": "2026-12-20"
+ },
+ "keepalived": {
+  "version": "v2.4.3",
+  "date": "",
+  "vu": "2026-12-20"
+ },
+ "pgbouncer": {
+  "version": "pgbouncer_1_26_2",
+  "date": "2026-12-15",
+  "vu": "2026-12-20"
+ },
+ "proxysql": {
+  "version": "v3.1.14",
+  "date": "2026-12-19",
+  "vu": "2026-12-20"
+ },
+ "maxscale-edition-communautaire": {
+  "version": "maxscale-24.08.0",
+  "date": "",
+  "vu": "2026-12-20"
+ },
+ "odyssey": {
+  "version": "v1.5.5",
+  "date": "2026-12-09",
+  "vu": "2026-12-20"
+ },
+ "nodejs": {
+  "version": "v27.0.0-alpha.0.4.0",
+  "date": "2026-12-17",
+  "vu": "2026-12-20"
+ },
+ "python": {
+  "version": "3.15.3",
+  "date": "2026-12-08",
+  "vu": "2026-12-20"
+ },
+ "ruby": {
+  "version": "4.0.10",
+  "date": "2026-11-18",
+  "vu": "2026-12-20"
+ },
+ "apache-tomcat": {
+  "version": "11.0.30",
+  "date": "2026-12-03",
+  "vu": "2026-12-20"
+ },
+ "wildfly": {
+  "version": "42.0.1.Final",
+  "date": "2026-12-02",
+  "vu": "2026-12-20"
+ },
+ "jenkins": {
+  "version": "jenkins-2.595",
+  "date": "2026-12-15",
+  "vu": "2026-12-20"
+ },
+ "postgresql": {
+  "version": "19.0",
+  "date": "2026-11-16",
+  "vu": "2026-12-20"
+ },
+ "mariadb-server": {
+  "version": "13.1.2",
+  "date": "2026-11-21",
+  "vu": "2026-12-20"
+ },
+ "mysql-community-server": {
+  "version": "26.10.0",
+  "date": "2026-10-20",
+  "vu": "2026-12-20"
+ },
+ "influxdb-oss": {
+  "version": "v3.12.3",
+  "date": "2026-11-23",
+  "vu": "2026-12-20"
+ },
+ "mongodb-community-server": {
+  "version": "9.0.9",
+  "date": "2026-12-09",
+  "vu": "2026-12-20"
+ },
+ "couchdb": {
+  "version": "3.5.4",
+  "date": "",
+  "vu": "2026-12-20"
+ },
+ "redis": {
+  "version": "8.12.2",
+  "date": "2026-12-08",
+  "vu": "2026-12-20"
+ },
+ "valkey": {
+  "version": "9.2.2",
+  "date": "2026-12-09",
+  "vu": "2026-12-20"
+ },
+ "memcached": {
+  "version": "1.6.47",
+  "date": "",
+  "vu": "2026-12-20"
+ },
+ "neo4j-community": {
+  "version": "2026.11.0",
+  "date": "2026-12-08",
+  "vu": "2026-12-20"
+ },
+ "minio-community-source": {
+  "version": "RELEASE.2025-10-15T17-29-55Z",
+  "date": "2025-10-16",
+  "vu": "2026-12-20"
+ },
+ "nfs-ganesha": {
+  "version": "V16.0",
+  "date": "2026-12-19",
+  "vu": "2026-12-20"
+ },
+ "restic": {
+  "version": "v0.20.0",
+  "date": "2026-11-19",
+  "vu": "2026-12-20"
+ },
+ "borgbackup": {
+  "version": "1.4.5",
+  "date": "2026-07-18",
+  "vu": "2026-12-20"
+ },
+ "syncthing": {
+  "version": "v2.2.0",
+  "date": "2026-12-08",
+  "vu": "2026-12-20"
+ },
+ "seafile-community": {
+  "version": "v7.1.1-server",
+  "date": "2019-12-17",
+  "vu": "2026-12-20"
+ },
+ "nextcloud": {
+  "version": "v35.0.4",
+  "date": "2026-12-10",
+  "vu": "2026-12-20"
+ },
+ "owncloud-infinite-scale": {
+  "version": "v8.2.4",
+  "date": "2026-11-26",
+  "vu": "2026-12-20"
+ },
+ "kubernetes": {
+  "version": "v1.38.0",
+  "date": "2026-12-16",
+  "vu": "2026-12-20"
+ },
+ "k3s": {
+  "version": "v1.37.4+k3s1",
+  "date": "2026-12-16",
+  "vu": "2026-12-20"
+ },
+ "minikube": {
+  "version": "v1.39.0",
+  "date": "2026-09-02",
+  "vu": "2026-12-20"
+ },
+ "kind": {
+  "version": "v0.33.0",
+  "date": "2026-08-26",
+  "vu": "2026-12-20"
+ },
+ "portainer-ce": {
+  "version": "2.45.6",
+  "date": "2026-12-17",
+  "vu": "2026-12-20"
+ },
+ "docker-compose": {
+  "version": "v5.8.1",
+  "date": "2026-11-27",
+  "vu": "2026-12-20"
+ },
+ "podman-compose": {
+  "version": "v1.6.0",
+  "date": "2026-06-03",
+  "vu": "2026-12-20"
+ },
+ "prometheus": {
+  "version": "v3.17.0",
+  "date": "2026-12-11",
+  "vu": "2026-12-20"
+ },
+ "grafana-oss": {
+  "version": "v13.4.0",
+  "date": "2026-12-08",
+  "vu": "2026-12-20"
+ },
+ "zabbix": {
+  "version": "8.0.0",
+  "date": "2026-11-05",
+  "vu": "2026-12-20"
+ },
+ "icinga-2": {
+  "version": "v2.16.7",
+  "date": "2026-12-07",
+  "vu": "2026-12-20"
+ },
+ "nagios-core": {
+  "version": "nagios-4.5.15",
+  "date": "2026-12-09",
+  "vu": "2026-12-20"
+ },
+ "netdata": {
+  "version": "v2.13.1",
+  "date": "2026-12-17",
+  "vu": "2026-12-20"
+ },
+ "centreon-open-source": {
+  "version": "centreon-web-26.10.3",
+  "date": "2026-12-17",
+  "vu": "2026-12-20"
+ },
+ "prometheus-node-exporter": {
+  "version": "v1.13.1",
+  "date": "2026-11-19",
+  "vu": "2026-12-20"
+ },
+ "telegraf": {
+  "version": "v1.41.0",
+  "date": "2026-12-14",
+  "vu": "2026-12-20"
+ },
+ "fluent-bit": {
+  "version": "v5.2.2",
+  "date": "2026-12-15",
+  "vu": "2026-12-20"
+ },
+ "logstash": {
+  "version": "9.6.0",
+  "date": "2026-12-07",
+  "vu": "2026-12-20"
+ },
+ "opensearch": {
+  "version": "2.19.9",
+  "date": "2026-12-16",
+  "vu": "2026-12-20"
+ },
+ "opensearch-dashboards": {
+  "version": "3.10.0",
+  "date": "2026-11-27",
+  "vu": "2026-12-20"
+ },
+ "graylog-open": {
+  "version": "7.2.3",
+  "date": "",
+  "vu": "2026-12-20"
+ },
+ "wazuh": {
+  "version": "v5.0.0",
+  "date": "2026-12-15",
+  "vu": "2026-12-20"
+ },
+ "wireshark": {
+  "version": "wireshark-4.4.9",
+  "date": "",
+  "vu": "2026-12-20"
+ },
+ "suricata": {
+  "version": "suricata-8.0.9",
+  "date": "2026-12-15",
+  "vu": "2026-12-20"
+ },
+ "zeek": {
+  "version": "v9.0.2",
+  "date": "2026-12-02",
+  "vu": "2026-12-20"
+ },
+ "snort": {
+  "version": "3.13.3.0",
+  "date": "2026-12-08",
+  "vu": "2026-12-20"
+ },
+ "lynis": {
+  "version": "3.1.7",
+  "date": "2026-06-25",
+  "vu": "2026-12-20"
+ },
+ "greenbone-community-edition": {
+  "version": "v26.47.0",
+  "date": "2026-12-17",
+  "vu": "2026-12-20"
+ },
+ "openvas": {
+  "version": "v23.54.0",
+  "date": "2026-12-15",
+  "vu": "2026-12-20"
+ },
+ "owasp-zap": {
+  "version": "v2.17.1",
+  "date": "2026-11-29",
+  "vu": "2026-12-20"
+ },
+ "keepassxc": {
+  "version": "2.8.0",
+  "date": "2026-10-21",
+  "vu": "2026-12-20"
+ },
+ "bitwarden-self-hosted-clients-open-source": {
+  "version": "v2026.11.4",
+  "date": "2026-12-15",
+  "vu": "2026-12-20"
+ },
+ "vaultwarden": {
+  "version": "1.37.5",
+  "date": "2026-11-01",
+  "vu": "2026-12-20"
+ },
+ "fail2ban": {
+  "version": "1.1.1",
+  "date": "2026-08-15",
+  "vu": "2026-12-20"
+ },
+ "crowdsec": {
+  "version": "v1.8.3",
+  "date": "2026-12-07",
+  "vu": "2026-12-20"
+ },
+ "clamav": {
+  "version": "clamav-1.5.5",
+  "date": "2026-11-18",
+  "vu": "2026-12-20"
+ },
+ "aide": {
+  "version": "v0.19.6",
+  "date": "2026-12-13",
+  "vu": "2026-12-20"
+ },
+ "xcp-ng-xen-orchestra-community": {
+  "version": "xo-lite-v0.29.0",
+  "date": "2026-12-17",
+  "vu": "2026-12-20"
+ },
+ "ansible": {
+  "version": "v2.22.1",
+  "date": "2026-11-30",
+  "vu": "2026-12-20"
+ },
+ "salt-project": {
+  "version": "v3008.6",
+  "date": "2026-12-01",
+  "vu": "2026-12-20"
+ },
+ "terraform": {
+  "version": "v1.17.3",
+  "date": "2026-12-02",
+  "vu": "2026-12-20"
+ },
+ "opentofu": {
+  "version": "v1.13.12",
+  "date": "2026-12-17",
+  "vu": "2026-12-20"
+ },
+ "n8n-source-available-community": {
+  "version": "n8n@3.6.8",
+  "date": "2026-12-18",
+  "vu": "2026-12-20"
+ },
+ "zammad": {
+  "version": "7.3.1",
+  "date": "2026-12-07",
+  "vu": "2026-12-20"
+ },
+ "glpi": {
+  "version": "12.0.3",
+  "date": "2026-12-02",
+  "vu": "2026-12-20"
+ },
+ "bookstack": {
+  "version": "v26.12.1",
+  "date": "2026-12-16",
+  "vu": "2026-12-20"
+ },
+ "radicale": {
+  "version": "v3.9.3",
+  "date": "2026-12-05",
+  "vu": "2026-12-20"
+ },
+ "exim": {
+  "version": "exim-4.99.1",
+  "date": "",
+  "vu": "2026-12-20"
+ },
+ "dovecot": {
+  "version": "2.4.5",
+  "date": "2026-08-28",
+  "vu": "2026-12-20"
+ },
+ "rspamd": {
+  "version": "4.3.4",
+  "date": "2026-12-19",
+  "vu": "2026-12-20"
+ },
+ "ocs-inventory-ng": {
+  "version": "2.12.6",
+  "date": "2026-08-25",
+  "vu": "2026-12-20"
+ },
+ "git": {
+  "version": "v2.56.1",
+  "date": "",
+  "vu": "2026-12-20"
+ },
+ "gitea": {
+  "version": "v28.5.0",
+  "date": "2026-12-17",
+  "vu": "2026-12-20"
+ },
+ "gitlab-community-edition": {
+  "version": "19.7.0",
+  "date": "2026-12-16",
+  "vu": "2026-12-20"
+ },
+ "sonarqube-community-build": {
+  "version": "26.12.0.136340",
+  "date": "2026-12-03",
+  "vu": "2026-12-20"
+ },
+ "meshcentral": {
+  "version": "1.3.2",
+  "date": "2026-11-25",
+  "vu": "2026-12-20"
+ },
+ "rustdesk-server": {
+  "version": "1.1.16",
+  "date": "2026-07-20",
+  "vu": "2026-12-20"
+ },
+ "glpi-agent": {
+  "version": "1.22",
+  "date": "2026-12-15",
+  "vu": "2026-12-20"
+ },
+ "notepad": {
+  "version": "v8.9.9.1",
+  "date": "2026-11-12",
+  "vu": "2026-12-20"
+ },
+ "jellyfin": {
+  "version": "v12.4",
+  "date": "2026-10-26",
+  "vu": "2026-12-20"
+ },
+ "navidrome": {
+  "version": "v0.65.0",
+  "date": "2026-11-29",
+  "vu": "2026-12-20"
+ },
+ "nginx-rtmp-module": {
+  "version": "v1.2.2",
+  "date": "",
+  "vu": "2026-12-20"
+ },
+ "qbittorrent": {
+  "version": "release-5.3.1",
+  "date": "2026-11-24",
+  "vu": "2026-12-20"
+ },
+ "transmission": {
+  "version": "4.1.5",
+  "date": "2026-12-08",
+  "vu": "2026-12-20"
+ },
+ "deluge": {
+  "version": "deluge-2.2.0",
+  "date": "",
+  "vu": "2026-12-20"
+ },
+ "mailpit": {
+  "version": "v1.35.1",
+  "date": "2026-12-13",
+  "vu": "2026-12-20"
+ },
+ "apache-kafka": {
+  "version": "4.4.0",
+  "date": "2026-10-13",
+  "vu": "2026-12-20"
+ },
+ "rabbitmq": {
+  "version": "v4.4.2",
+  "date": "2026-12-14",
+  "vu": "2026-12-20"
+ },
+ "mosquitto": {
+  "version": "v2.1.4",
+  "date": "",
+  "vu": "2026-12-20"
+ },
+ "emqx-community": {
+  "version": "6.3.3",
+  "date": "2026-11-11",
+  "vu": "2026-12-20"
+ },
+ "jupyterlab": {
+  "version": "v4.7.0",
+  "date": "2026-12-14",
+  "vu": "2026-12-20"
+ },
+ "ollama": {
+  "version": "v0.40.25",
+  "date": "2026-12-19",
+  "vu": "2026-12-20"
+ },
+ "open-webui": {
+  "version": "v0.14.3",
+  "date": "2026-12-18",
+  "vu": "2026-12-20"
+ },
+ "joplin-server": {
+  "version": "v3.7.24",
+  "date": "2026-11-19",
+  "vu": "2026-12-20"
+ },
+ "elasticsearch-license-changed": {
+  "version": "v9.6.0",
+  "date": "2026-12-07",
+  "vu": "2026-12-20"
+ },
+ "openssh": {
+  "version": "V_10_6_P2",
+  "date": "",
+  "vu": "2026-12-20"
+ },
+ "iperf3": {
+  "version": "3.22.2",
+  "date": "2026-12-18",
+  "vu": "2026-12-20"
+ },
+ "mtr": {
+  "version": "v0.97",
+  "date": "",
+  "vu": "2026-12-20"
+ },
+ "cups": {
+  "version": "v2.4.21",
+  "date": "2026-12-08",
+  "vu": "2026-12-20"
+ },
+ "bruno": {
+  "version": "v4.4.0",
+  "date": "2026-11-24",
+  "vu": "2026-12-20"
+ },
+ "curl": {
+  "version": "curl-8_24_0",
+  "date": "2026-12-09",
+  "vu": "2026-12-20"
+ },
+ "playwright": {
+  "version": "v1.66.1",
+  "date": "2026-12-18",
+  "vu": "2026-12-20"
+ },
+ "php": {
+  "version": "php-8.6.1",
+  "date": "2026-12-17",
+  "vu": "2026-12-20"
+ },
+ "deno": {
+  "version": "v2.9.9",
+  "date": "2026-12-09",
+  "vu": "2026-12-20"
+ },
+ "bun": {
+  "version": "bun-v1.5.0",
+  "date": "2026-12-18",
+  "vu": "2026-12-20"
+ },
+ "go": {
+  "version": "weekly.2012-03-27",
+  "date": "2026-12-08",
+  "vu": "2026-12-20"
+ },
+ "rust": {
+  "version": "1.100.1",
+  "date": "2026-11-27",
+  "vu": "2026-12-20"
+ },
+ "eclipse-temurin": {
+  "version": "27.0.1.1+4",
+  "date": "2026-11-18",
+  "vu": "2026-12-20"
+ },
+ "graalvm-community-edition": {
+  "version": "vm-19.3.1",
+  "date": "2020-01-23",
+  "vu": "2026-12-20"
+ },
+ "net-sdk": {
+  "version": "11.0.1",
+  "date": "2026-12-08",
+  "vu": "2026-12-20"
+ },
+ "powershell": {
+  "version": "v7.7.1",
+  "date": "2026-12-08",
+  "vu": "2026-12-20"
+ },
+ "erlang-otp": {
+  "version": "OTP-29.2",
+  "date": "2026-12-09",
+  "vu": "2026-12-20"
+ },
+ "elixir": {
+  "version": "v1.20.5",
+  "date": "2026-10-29",
+  "vu": "2026-12-20"
+ },
+ "clang-llvm": {
+  "version": "llvmorg-23.1.8",
+  "date": "2026-12-15",
+  "vu": "2026-12-20"
+ },
+ "cmake": {
+  "version": "v4.5.2",
+  "date": "2026-12-18",
+  "vu": "2026-12-20"
+ },
+ "ninja": {
+  "version": "v1.13.2",
+  "date": "2025-11-20",
+  "vu": "2026-12-20"
+ },
+ "meson": {
+  "version": "1.12.1",
+  "date": "2026-09-22",
+  "vu": "2026-12-20"
+ },
+ "eclipse-jetty": {
+  "version": "jetty-12.1.16",
+  "date": "2026-12-04",
+  "vu": "2026-12-20"
+ },
+ "payara-community": {
+  "version": "payara-server-7.2026.12",
+  "date": "2026-12-09",
+  "vu": "2026-12-20"
+ },
+ "open-liberty": {
+  "version": "gm-26.0.0.11",
+  "date": "2026-11-03",
+  "vu": "2026-12-20"
+ },
+ "glassfish": {
+  "version": "8.0.5",
+  "date": "2026-10-04",
+  "vu": "2026-12-20"
+ },
+ "buildbot": {
+  "version": "v4.3.0",
+  "date": "2025-05-12",
+  "vu": "2026-12-20"
+ },
+ "concourse-ci": {
+  "version": "v8.3.4",
+  "date": "2026-11-24",
+  "vu": "2026-12-20"
+ },
+ "gocd": {
+  "version": "26.2.0",
+  "date": "2026-11-21",
+  "vu": "2026-12-20"
+ },
+ "woodpecker-ci": {
+  "version": "v3.21.0",
+  "date": "2026-11-25",
+  "vu": "2026-12-20"
+ },
+ "tekton": {
+  "version": "v1.19.0",
+  "date": "2026-11-30",
+  "vu": "2026-12-20"
+ },
+ "argo-workflows": {
+  "version": "v4.1.8",
+  "date": "2026-12-18",
+  "vu": "2026-12-20"
+ },
+ "dagger": {
+  "version": "v0.21.12",
+  "date": "2026-11-17",
+  "vu": "2026-12-20"
+ },
+ "task": {
+  "version": "v3.55.0",
+  "date": "2026-12-01",
+  "vu": "2026-12-20"
+ },
+ "just": {
+  "version": "1.60.0",
+  "date": "2026-12-20",
+  "vu": "2026-12-20"
+ },
+ "firebird": {
+  "version": "v5.0.4",
+  "date": "2026-04-17",
+  "vu": "2026-12-20"
+ },
+ "duckdb": {
+  "version": "v2.0.1",
+  "date": "2026-11-20",
+  "vu": "2026-12-20"
+ },
+ "cockroachdb": {
+  "version": "v26.2.15",
+  "date": "2026-10-26",
+  "vu": "2026-12-20"
+ },
+ "yugabytedb": {
+  "version": "v2026.1.3.3",
+  "date": "2026-12-16",
+  "vu": "2026-12-20"
+ },
+ "tidb": {
+  "version": "v7.5.8",
+  "date": "2026-09-17",
+  "vu": "2026-12-20"
+ },
+ "citus": {
+  "version": "v15.0.0",
+  "date": "2026-12-16",
+  "vu": "2026-12-20"
+ },
+ "timescaledb": {
+  "version": "2.32.3",
+  "date": "2026-12-10",
+  "vu": "2026-12-20"
+ },
+ "questdb": {
+  "version": "10.4.0",
+  "date": "2026-12-18",
+  "vu": "2026-12-20"
+ },
+ "apache-cassandra": {
+  "version": "5.0.9",
+  "date": "2026-08-07",
+  "vu": "2026-12-20"
+ },
+ "ferretdb": {
+  "version": "v2.7.0",
+  "date": "2025-11-10",
+  "vu": "2026-12-20"
+ },
+ "dragonfly": {
+  "version": "v2.2.1",
+  "date": "2026-12-16",
+  "vu": "2026-12-20"
+ },
+ "etcd": {
+  "version": "v3.7.5",
+  "date": "2026-12-16",
+  "vu": "2026-12-20"
+ },
+ "consul": {
+  "version": "v2.1.1",
+  "date": "2026-12-01",
+  "vu": "2026-12-20"
+ },
+ "foundationdb": {
+  "version": "7.4.8",
+  "date": "2026-09-24",
+  "vu": "2026-12-20"
+ },
+ "surrealdb": {
+  "version": "v4.0.2",
+  "date": "2026-12-04",
+  "vu": "2026-12-20"
+ },
+ "arangodb-community": {
+  "version": "v4.0.0",
+  "date": "",
+  "vu": "2026-12-20"
+ },
+ "memgraph": {
+  "version": "v3.14.0",
+  "date": "2026-10-21",
+  "vu": "2026-12-20"
+ },
+ "janusgraph": {
+  "version": "v1.2.0",
+  "date": "2026-10-25",
+  "vu": "2026-12-20"
+ },
+ "apache-age": {
+  "version": "PG18/v1.8.0-rc0",
+  "date": "2026-07-09",
+  "vu": "2026-12-20"
+ },
+ "terminusdb": {
+  "version": "v12.0.9",
+  "date": "2026-10-28",
+  "vu": "2026-12-20"
+ },
+ "xtdb": {
+  "version": "v2.2.1",
+  "date": "2026-11-26",
+  "vu": "2026-12-20"
+ },
+ "apache-doris": {
+  "version": "4.2.0",
+  "date": "2026-12-14",
+  "vu": "2026-12-20"
+ },
+ "clickhouse": {
+  "version": "v26.12.1.2964-stable",
+  "date": "2026-12-19",
+  "vu": "2026-12-20"
+ },
+ "apache-pinot": {
+  "version": "release-1.6.1",
+  "date": "2026-12-11",
+  "vu": "2026-12-20"
+ },
+ "apache-druid": {
+  "version": "druid-39.0.0",
+  "date": "2026-12-02",
+  "vu": "2026-12-20"
+ },
+ "trino": {
+  "version": "484",
+  "date": "2026-10-16",
+  "vu": "2026-12-20"
+ },
+ "presto": {
+  "version": "0.300",
+  "date": "2026-11-04",
+  "vu": "2026-12-20"
+ },
+ "apache-ignite": {
+  "version": "2.18.0",
+  "date": "",
+  "vu": "2026-12-20"
+ },
+ "hazelcast": {
+  "version": "v5.7.0",
+  "date": "2026-05-13",
+  "vu": "2026-12-20"
+ },
+ "h2-database": {
+  "version": "version-2.6.260",
+  "date": "2026-12-18",
+  "vu": "2026-12-20"
+ },
+ "ceph": {
+  "version": "v22.0.0",
+  "date": "",
+  "vu": "2026-12-20"
+ },
+ "glusterfs": {
+  "version": "v11.2",
+  "date": "2025-07-02",
+  "vu": "2026-12-20"
+ },
+ "openzfs": {
+  "version": "zfs-2.4.5",
+  "date": "2026-12-03",
+  "vu": "2026-12-20"
+ },
+ "mergerfs": {
+  "version": "2.42.0",
+  "date": "2026-05-08",
+  "vu": "2026-12-20"
+ },
+ "snapraid": {
+  "version": "v15.2",
+  "date": "2026-11-16",
+  "vu": "2026-12-20"
+ },
+ "seaweedfs": {
+  "version": "4.58",
+  "date": "2026-12-14",
+  "vu": "2026-12-20"
+ },
+ "rook": {
+  "version": "v1.21.5",
+  "date": "2026-12-18",
+  "vu": "2026-12-20"
+ },
+ "longhorn": {
+  "version": "v1.13.1",
+  "date": "2026-12-15",
+  "vu": "2026-12-20"
+ },
+ "openebs": {
+  "version": "v4.6.2",
+  "date": "2026-10-07",
+  "vu": "2026-12-20"
+ },
+ "kopia": {
+  "version": "v0.23.1",
+  "date": "2026-06-16",
+  "vu": "2026-12-20"
+ },
+ "duplicati": {
+  "version": "v2.4.1.2_stable_2026-11-30",
+  "date": "2026-11-30",
+  "vu": "2026-12-20"
+ },
+ "rsync": {
+  "version": "v3.5.2",
+  "date": "2026-11-03",
+  "vu": "2026-12-20"
+ },
+ "rclone": {
+  "version": "v1.76.1",
+  "date": "2026-12-09",
+  "vu": "2026-12-20"
+ },
+ "file-browser": {
+  "version": "v2.63.23",
+  "date": "2026-07-27",
+  "vu": "2026-12-20"
+ },
+ "sftpgo": {
+  "version": "v2.8.0",
+  "date": "2026-12-08",
+  "vu": "2026-12-20"
+ },
+ "pydio-cells": {
+  "version": "v4.4.19",
+  "date": "2026-12-11",
+  "vu": "2026-12-20"
+ },
+ "filestash": {
+  "version": "v0.4",
+  "date": "",
+  "vu": "2026-12-20"
+ },
+ "pingvin-share": {
+  "version": "v1.13.0",
+  "date": "2025-05-25",
+  "vu": "2026-12-20"
+ },
+ "microk8s": {
+  "version": "v1.37",
+  "date": "2026-12-15",
+  "vu": "2026-12-20"
+ },
+ "k0s": {
+  "version": "v1.37.4+k0s.0",
+  "date": "2026-12-11",
+  "vu": "2026-12-20"
+ },
+ "talos-linux": {
+  "version": "v1.14.8",
+  "date": "2026-12-09",
+  "vu": "2026-12-20"
+ },
+ "rke2": {
+  "version": "v1.37.4+rke2r1",
+  "date": "2026-12-17",
+  "vu": "2026-12-20"
+ },
+ "openshift-okd": {
+  "version": "5.0.0-okd-scos.10",
+  "date": "2026-12-08",
+  "vu": "2026-12-20"
+ },
+ "kubevirt": {
+  "version": "v1.10.0",
+  "date": "2026-11-18",
+  "vu": "2026-12-20"
+ },
+ "helm": {
+  "version": "v4.3.3",
+  "date": "2026-12-06",
+  "vu": "2026-12-20"
+ },
+ "argo-cd": {
+  "version": "v3.6.7",
+  "date": "2026-12-15",
+  "vu": "2026-12-20"
+ },
+ "flux-cd": {
+  "version": "v2.10.2",
+  "date": "2026-12-10",
+  "vu": "2026-12-20"
+ },
+ "rancher": {
+  "version": "v2.16.0",
+  "date": "2026-11-30",
+  "vu": "2026-12-20"
+ },
+ "dapr": {
+  "version": "v1.19.3",
+  "date": "2026-12-02",
+  "vu": "2026-12-20"
+ },
+ "knative": {
+  "version": "knative-v1.24.2",
+  "date": "2026-12-08",
+  "vu": "2026-12-20"
+ },
+ "keda": {
+  "version": "v2.21.2",
+  "date": "2026-12-16",
+  "vu": "2026-12-20"
+ },
+ "crossplane": {
+  "version": "v2.5.0",
+  "date": "2026-11-24",
+  "vu": "2026-12-20"
+ },
+ "cluster-api": {
+  "version": "v1.15.1",
+  "date": "2026-12-17",
+  "vu": "2026-12-20"
+ },
+ "metallb": {
+  "version": "v0.16.2",
+  "date": "2026-11-04",
+  "vu": "2026-12-20"
+ },
+ "cilium": {
+  "version": "v1.20.6",
+  "date": "2026-12-17",
+  "vu": "2026-12-20"
+ },
+ "calico": {
+  "version": "v3.33.1",
+  "date": "2026-11-16",
+  "vu": "2026-12-20"
+ },
+ "flannel": {
+  "version": "v0.29.0",
+  "date": "2026-12-18",
+  "vu": "2026-12-20"
+ },
+ "cert-manager": {
+  "version": "v1.22.0",
+  "date": "2026-12-17",
+  "vu": "2026-12-20"
+ },
+ "externaldns": {
+  "version": "v0.24.0",
+  "date": "2026-10-23",
+  "vu": "2026-12-20"
+ },
+ "velero": {
+  "version": "v1.19.0",
+  "date": "2026-11-23",
+  "vu": "2026-12-20"
+ },
+ "trivy": {
+  "version": "v0.77.0",
+  "date": "2026-12-01",
+  "vu": "2026-12-20"
+ },
+ "falco": {
+  "version": "0.45.2",
+  "date": "2026-10-29",
+  "vu": "2026-12-20"
+ },
+ "kyverno": {
+  "version": "v1.20.0",
+  "date": "2026-11-12",
+  "vu": "2026-12-20"
+ },
+ "packer": {
+  "version": "v1.16.3",
+  "date": "2026-11-25",
+  "vu": "2026-12-20"
+ },
+ "vagrant": {
+  "version": "v2.4.9",
+  "date": "2025-08-21",
+  "vu": "2026-12-20"
+ },
+ "victoriametrics": {
+  "version": "v1.158.0",
+  "date": "2026-12-07",
+  "vu": "2026-12-20"
+ },
+ "thanos": {
+  "version": "v0.42.5",
+  "date": "2026-10-27",
+  "vu": "2026-12-20"
+ },
+ "mimir": {
+  "version": "mimir-3.2.7",
+  "date": "2026-11-30",
+  "vu": "2026-12-20"
+ },
+ "alertmanager": {
+  "version": "v0.35.1",
+  "date": "2026-11-24",
+  "vu": "2026-12-20"
+ },
+ "librenms": {
+  "version": "26.12.2",
+  "date": "2026-12-18",
+  "vu": "2026-12-20"
+ },
+ "glances": {
+  "version": "v5.0.0",
+  "date": "2026-12-05",
+  "vu": "2026-12-20"
+ },
+ "cockpit": {
+  "version": "375",
+  "date": "2026-12-16",
+  "vu": "2026-12-20"
+ },
+ "windows-exporter": {
+  "version": "v0.32.2",
+  "date": "2026-12-01",
+  "vu": "2026-12-20"
+ },
+ "opentelemetry-collector": {
+  "version": "v0.167.0",
+  "date": "2026-12-11",
+  "vu": "2026-12-20"
+ },
+ "jaeger": {
+  "version": "v2.23.0",
+  "date": "2026-11-05",
+  "vu": "2026-12-20"
+ },
+ "tempo": {
+  "version": "v3.1.2",
+  "date": "2026-12-10",
+  "vu": "2026-12-20"
+ },
+ "loki": {
+  "version": "v3.7.11",
+  "date": "2026-11-27",
+  "vu": "2026-12-20"
+ },
+ "grafana-alloy": {
+  "version": "v1.23.0",
+  "date": "2026-12-14",
+  "vu": "2026-12-20"
+ },
+ "fluentd": {
+  "version": "v1.20.1",
+  "date": "2026-10-26",
+  "vu": "2026-12-20"
+ },
+ "vector": {
+  "version": "v0.64.0",
+  "date": "2026-12-14",
+  "vu": "2026-12-20"
+ },
+ "quickwit": {
+  "version": "v0.9.3",
+  "date": "2026-10-22",
+  "vu": "2026-12-20"
+ },
+ "signoz": {
+  "version": "v0.156.0",
+  "date": "2026-12-17",
+  "vu": "2026-12-20"
+ },
+ "sentry-self-hosted": {
+  "version": "26.12.1",
+  "date": "2026-12-18",
+  "vu": "2026-12-20"
+ },
+ "uptime-kuma": {
+  "version": "2.5.13",
+  "date": "2026-12-01",
+  "vu": "2026-12-20"
+ },
+ "gatus": {
+  "version": "v5.38.0",
+  "date": "2026-10-28",
+  "vu": "2026-12-20"
+ },
+ "healthchecks": {
+  "version": "v5.1",
+  "date": "2026-12-14",
+  "vu": "2026-12-20"
+ },
+ "ntopng": {
+  "version": "7.0",
+  "date": "2026-09-22",
+  "vu": "2026-12-20"
+ },
+ "ossec": {
+  "version": "4.5.1",
+  "date": "2026-12-06",
+  "vu": "2026-12-20"
+ },
+ "security-onion": {
+  "version": "3.5.0-20261208",
+  "date": "2026-12-09",
+  "vu": "2026-12-20"
+ },
+ "misp": {
+  "version": "v3.0.1",
+  "date": "2026-12-18",
+  "vu": "2026-12-20"
+ },
+ "opencti": {
+  "version": "7.261215.0",
+  "date": "2026-12-15",
+  "vu": "2026-12-20"
+ },
+ "velociraptor": {
+  "version": "v0.77.5",
+  "date": "2026-12-17",
+  "vu": "2026-12-20"
+ },
+ "osquery": {
+  "version": "5.24.1",
+  "date": "2026-10-29",
+  "vu": "2026-12-20"
+ },
+ "fleetdm": {
+  "version": "fleet-v5.0.1",
+  "date": "2026-12-19",
+  "vu": "2026-12-20"
+ },
+ "openscap": {
+  "version": "1.4.6",
+  "date": "2026-10-22",
+  "vu": "2026-12-20"
+ },
+ "nuclei": {
+  "version": "v3.11.1",
+  "date": "2026-08-08",
+  "vu": "2026-12-20"
+ },
+ "sqlmap": {
+  "version": "1.10",
+  "date": "2026-01-01",
+  "vu": "2026-12-20"
+ },
+ "testsslsh": {
+  "version": "v3.2.5",
+  "date": "2026-11-04",
+  "vu": "2026-12-20"
+ },
+ "sslyze": {
+  "version": "7.0.1",
+  "date": "2026-12-06",
+  "vu": "2026-12-20"
+ },
+ "certbot": {
+  "version": "v5.12.1",
+  "date": "2026-12-17",
+  "vu": "2026-12-20"
+ },
+ "acmesh": {
+  "version": "3.1.8",
+  "date": "2026-12-10",
+  "vu": "2026-12-20"
+ },
+ "step-ca": {
+  "version": "v0.31.0",
+  "date": "2026-12-16",
+  "vu": "2026-12-20"
+ },
+ "smallstep-cli": {
+  "version": "v0.31.1",
+  "date": "2026-12-16",
+  "vu": "2026-12-20"
+ },
+ "openssl": {
+  "version": "openssl-4.1.1",
+  "date": "2026-12-01",
+  "vu": "2026-12-20"
+ },
+ "age": {
+  "version": "v1.4.0",
+  "date": "2026-12-01",
+  "vu": "2026-12-20"
+ },
+ "sops": {
+  "version": "v3.13.3",
+  "date": "2026-07-23",
+  "vu": "2026-12-20"
+ },
+ "vault-open-source-core": {
+  "version": "v2.2.2",
+  "date": "2026-11-12",
+  "vu": "2026-12-20"
+ },
+ "openbao": {
+  "version": "v2.7.4",
+  "date": "2026-12-17",
+  "vu": "2026-12-20"
+ },
+ "infisical-open-source-core": {
+  "version": "v0.167.29",
+  "date": "2026-12-17",
+  "vu": "2026-12-20"
+ },
+ "passbolt-community": {
+  "version": "v5.19.0",
+  "date": "2026-12-10",
+  "vu": "2026-12-20"
+ },
+ "yara": {
+  "version": "v4.6.0",
+  "date": "2026-10-27",
+  "vu": "2026-12-20"
+ },
+ "awx": {
+  "version": "24.6.1",
+  "date": "2024-07-02",
+  "vu": "2026-12-20"
+ },
+ "semaphore-ui": {
+  "version": "v2.20.26",
+  "date": "2026-12-16",
+  "vu": "2026-12-20"
+ },
+ "rundeck-community": {
+  "version": "v6.4.0",
+  "date": "2026-12-09",
+  "vu": "2026-12-20"
+ },
+ "cfengine": {
+  "version": "318.7-build1",
+  "date": "",
+  "vu": "2026-12-20"
+ },
+ "pulumi": {
+  "version": "v3.281.0",
+  "date": "2026-12-16",
+  "vu": "2026-12-20"
+ },
+ "terragrunt": {
+  "version": "v1.2.4",
+  "date": "2026-12-03",
+  "vu": "2026-12-20"
+ },
+ "terramate": {
+  "version": "v0.17.4",
+  "date": "2026-11-09",
+  "vu": "2026-12-20"
+ },
+ "cloud-init": {
+  "version": "26.2.1",
+  "date": "2026-12-10",
+  "vu": "2026-12-20"
+ },
+ "ignition": {
+  "version": "v2.28.0",
+  "date": "2026-10-15",
+  "vu": "2026-12-20"
+ },
+ "foreman": {
+  "version": "5.0.2",
+  "date": "",
+  "vu": "2026-12-20"
+ },
+ "katello": {
+  "version": "4.20.1",
+  "date": "2026-05-18",
+  "vu": "2026-12-20"
+ },
+ "uyuni": {
+  "version": "yum-rhn-plugin-4.4.3-1",
+  "date": "",
+  "vu": "2026-12-20"
+ },
+ "nornir": {
+  "version": "v3.6.1",
+  "date": "2026-10-30",
+  "vu": "2026-12-20"
+ },
+ "netmiko": {
+  "version": "v4.8.0",
+  "date": "2026-09-21",
+  "vu": "2026-12-20"
+ },
+ "napalm": {
+  "version": "5.2.0",
+  "date": "2026-07-27",
+  "vu": "2026-12-20"
+ },
+ "stackstorm": {
+  "version": "v3.9.0",
+  "date": "2026-01-12",
+  "vu": "2026-12-20"
+ },
+ "huginn": {
+  "version": "v2026.11.30",
+  "date": "2026-11-29",
+  "vu": "2026-12-20"
+ },
+ "node-red": {
+  "version": "5.0.12",
+  "date": "2026-12-18",
+  "vu": "2026-12-20"
+ },
+ "activepieces-community": {
+  "version": "0.95.0",
+  "date": "2026-12-14",
+  "vu": "2026-12-20"
+ },
+ "windmill-community": {
+  "version": "v1.917.0",
+  "date": "2026-12-19",
+  "vu": "2026-12-20"
+ },
+ "kestra": {
+  "version": "v2.1.1",
+  "date": "2026-12-15",
+  "vu": "2026-12-20"
+ },
+ "apache-airflow": {
+  "version": "3.4.1",
+  "date": "2026-12-14",
+  "vu": "2026-12-20"
+ },
+ "prefect": {
+  "version": "3.9.8",
+  "date": "2026-12-10",
+  "vu": "2026-12-20"
+ },
+ "dagster": {
+  "version": "1.13.35",
+  "date": "2026-12-18",
+  "vu": "2026-12-20"
+ },
+ "temporal": {
+  "version": "v1.33.0",
+  "date": "2026-12-17",
+  "vu": "2026-12-20"
+ },
+ "molecule": {
+  "version": "v26.12.0",
+  "date": "2026-12-02",
+  "vu": "2026-12-20"
+ },
+ "matrix-synapse": {
+  "version": "v1.167.1",
+  "date": "2026-12-17",
+  "vu": "2026-12-20"
+ },
+ "mattermost-team-edition": {
+  "version": "v12.2.1",
+  "date": "2026-12-16",
+  "vu": "2026-12-20"
+ },
+ "rocketchat-community": {
+  "version": "9.1.1",
+  "date": "2026-12-19",
+  "vu": "2026-12-20"
+ },
+ "zulip": {
+  "version": "13.5",
+  "date": "2026-12-11",
+  "vu": "2026-12-20"
+ },
+ "ejabberd": {
+  "version": "26.09",
+  "date": "2026-09-30",
+  "vu": "2026-12-20"
+ },
+ "openfire": {
+  "version": "v5.1.2",
+  "date": "2026-08-17",
+  "vu": "2026-12-20"
+ },
+ "snikket": {
+  "version": "stable.20260611.1",
+  "date": "",
+  "vu": "2026-12-20"
+ },
+ "mongooseim": {
+  "version": "6.13.0",
+  "date": "2026-12-18",
+  "vu": "2026-12-20"
+ },
+ "galene": {
+  "version": "galene-1.2.2",
+  "date": "",
+  "vu": "2026-12-20"
+ },
+ "conversejs": {
+  "version": "v14.0.1",
+  "date": "2026-10-17",
+  "vu": "2026-12-20"
+ },
+ "chatwoot": {
+  "version": "v4.21.0",
+  "date": "2026-12-17",
+  "vu": "2026-12-20"
+ },
+ "freescout": {
+  "version": "1.8.256",
+  "date": "2026-12-19",
+  "vu": "2026-12-20"
+ },
+ "osticket": {
+  "version": "v1.18.5",
+  "date": "2026-12-02",
+  "vu": "2026-12-20"
+ },
+ "itop": {
+  "version": "3.3.0-1",
+  "date": "2026-11-06",
+  "vu": "2026-12-20"
+ },
+ "otobo": {
+  "version": "rel-11_1_3",
+  "date": "",
+  "vu": "2026-12-20"
+ },
+ "znuny": {
+  "version": "rel-7_5_2",
+  "date": "",
+  "vu": "2026-12-20"
+ },
+ "request-tracker": {
+  "version": "rt-6.0.4",
+  "date": "2026-10-29",
+  "vu": "2026-12-20"
+ },
+ "uvdesk-community": {
+  "version": "v1.1.8",
+  "date": "2025-09-19",
+  "vu": "2026-12-20"
+ },
+ "faveo-helpdesk-community": {
+  "version": "v2.0.3",
+  "date": "2023-10-31",
+  "vu": "2026-12-20"
+ },
+ "openproject": {
+  "version": "v18.0.2",
+  "date": "2026-12-09",
+  "vu": "2026-12-20"
+ },
+ "taiga": {
+  "version": "django17-deploy-step1",
+  "date": "",
+  "vu": "2026-12-20"
+ },
+ "plane-community": {
+  "version": "v1.5.2",
+  "date": "2026-12-15",
+  "vu": "2026-12-20"
+ },
+ "leantime": {
+  "version": "v3.18.0",
+  "date": "2026-12-13",
+  "vu": "2026-12-20"
+ },
+ "redmine": {
+  "version": "7.0.4",
+  "date": "",
+  "vu": "2026-12-20"
+ },
+ "trac": {
+  "version": "trac-1.6",
+  "date": "",
+  "vu": "2026-12-20"
+ },
+ "phabricator-archive": {
+  "version": "2026.27",
+  "date": "",
+  "vu": "2026-12-20"
+ },
+ "kanboard": {
+  "version": "v1.2.59",
+  "date": "2026-12-14",
+  "vu": "2026-12-20"
+ },
+ "wekan": {
+  "version": "v13.74",
+  "date": "2026-12-20",
+  "vu": "2026-12-20"
+ },
+ "focalboard-archive": {
+  "version": "v8.0.0",
+  "date": "2024-06-13",
+  "vu": "2026-12-20"
+ },
+ "vikunja": {
+  "version": "v2.9.1",
+  "date": "2026-12-18",
+  "vu": "2026-12-20"
+ },
+ "appflowy": {
+  "version": "0.15.3",
+  "date": "2026-12-11",
+  "vu": "2026-12-20"
+ },
+ "affine": {
+  "version": "v0.27.4",
+  "date": "2026-08-18",
+  "vu": "2026-12-20"
+ },
+ "outline": {
+  "version": "v1.13.0",
+  "date": "2026-11-15",
+  "vu": "2026-12-20"
+ },
+ "wikijs": {
+  "version": "3.10.2",
+  "date": "2026-12-19",
+  "vu": "2026-12-20"
+ },
+ "xwiki": {
+  "version": "xwiki-platform-17.10.16",
+  "date": "2026-12-17",
+  "vu": "2026-12-20"
+ },
+ "dokuwiki": {
+  "version": "release-2026-07-14d",
+  "date": "2026-12-08",
+  "vu": "2026-12-20"
+ },
+ "mediawiki": {
+  "version": "1.47.1",
+  "date": "",
+  "vu": "2026-12-20"
+ },
+ "moinmoin": {
+  "version": "moin20-repo-reboot",
+  "date": "",
+  "vu": "2026-12-20"
+ },
+ "gollum": {
+  "version": "v6.1.0",
+  "date": "2024-12-23",
+  "vu": "2026-12-20"
+ },
+ "hedgedoc": {
+  "version": "1.12.3",
+  "date": "2026-11-27",
+  "vu": "2026-12-20"
+ },
+ "etherpad": {
+  "version": "v3.3.30",
+  "date": "2026-12-19",
+  "vu": "2026-12-20"
+ },
+ "cryptpad": {
+  "version": "2026.10.2",
+  "date": "2026-11-30",
+  "vu": "2026-12-20"
+ },
+ "sogo": {
+  "version": "SOGo-5.12.14",
+  "date": "2026-11-24",
+  "vu": "2026-12-20"
+ },
+ "calcom-core-open-source": {
+  "version": "v6.2.0",
+  "date": "2026-03-01",
+  "vu": "2026-12-20"
+ },
+ "baikal": {
+  "version": "0.13.1",
+  "date": "2026-12-07",
+  "vu": "2026-12-20"
+ },
+ "mailu": {
+  "version": "2024.06.80",
+  "date": "2026-12-17",
+  "vu": "2026-12-20"
+ },
+ "mailcow": {
+  "version": "2026-12a",
+  "date": "2026-12-17",
+  "vu": "2026-12-20"
+ },
+ "docker-mailserver": {
+  "version": "v17.0.0",
+  "date": "2026-11-05",
+  "vu": "2026-12-20"
+ },
+ "modoboa": {
+  "version": "2.14.1",
+  "date": "2026-12-16",
+  "vu": "2026-12-20"
+ },
+ "iredmail-open-source-edition": {
+  "version": "1.8.11",
+  "date": "",
+  "vu": "2026-12-20"
+ },
+ "opensmtpd": {
+  "version": "7.9.0p0",
+  "date": "2026-09-13",
+  "vu": "2026-12-20"
+ },
+ "roundcube": {
+  "version": "1.7.7",
+  "date": "2026-11-23",
+  "vu": "2026-12-20"
+ },
+ "snappymail": {
+  "version": "v3.3.3",
+  "date": "2026-12-17",
+  "vu": "2026-12-20"
+ },
+ "wordpress": {
+  "version": "7.2",
+  "date": "2026-12-08",
+  "vu": "2026-12-20"
+ },
+ "drupal": {
+  "version": "12.0.1",
+  "date": "2026-12-16",
+  "vu": "2026-12-20"
+ },
+ "joomla": {
+  "version": "6.2.2",
+  "date": "2026-12-01",
+  "vu": "2026-12-20"
+ },
+ "ghost": {
+  "version": "v6.85.0",
+  "date": "2026-12-18",
+  "vu": "2026-12-20"
+ },
+ "grav": {
+  "version": "2.2.47",
+  "date": "2026-12-17",
+  "vu": "2026-12-20"
+ },
+ "classicpress": {
+  "version": "2.8.0",
+  "date": "2026-12-09",
+  "vu": "2026-12-20"
+ },
+ "typo3": {
+  "version": "v14.3.14",
+  "date": "2026-12-15",
+  "vu": "2026-12-20"
+ },
+ "contao": {
+  "version": "6.0.9",
+  "date": "",
+  "vu": "2026-12-20"
+ },
+ "october-cms-community": {
+  "version": "v4.4.0",
+  "date": "2026-08-30",
+  "vu": "2026-12-20"
+ },
+ "strapi": {
+  "version": "v5.67.0",
+  "date": "2026-12-16",
+  "vu": "2026-12-20"
+ },
+ "directus": {
+  "version": "v12.7.0",
+  "date": "2026-11-18",
+  "vu": "2026-12-20"
+ },
+ "payload-cms": {
+  "version": "v3.97.0",
+  "date": "2026-12-16",
+  "vu": "2026-12-20"
+ },
+ "keystonejs": {
+  "version": "2026-11-26",
+  "date": "2026-11-25",
+  "vu": "2026-12-20"
+ },
+ "sanity-studio-source-available": {
+  "version": "v7.1.0",
+  "date": "2026-12-15",
+  "vu": "2026-12-20"
+ },
+ "wagtail": {
+  "version": "v8.1.1",
+  "date": "2026-12-07",
+  "vu": "2026-12-20"
+ },
+ "mezzanine": {
+  "version": "v6.1.1",
+  "date": "2025-06-04",
+  "vu": "2026-12-20"
+ },
+ "plone": {
+  "version": "6.2.4",
+  "date": "",
+  "vu": "2026-12-20"
+ },
+ "zope": {
+  "version": "backups/gotcha-LP143531@113945",
+  "date": "",
+  "vu": "2026-12-20"
+ },
+ "liferay-community-edition": {
+  "version": "7.4.3.132-ga132",
+  "date": "2025-02-19",
+  "vu": "2026-12-20"
+ },
+ "alfresco-community": {
+  "version": "tas-restapi-1.135",
+  "date": "",
+  "vu": "2026-12-20"
+ },
+ "moodle": {
+  "version": "v5.3.2",
+  "date": "2026-12-04",
+  "vu": "2026-12-20"
+ },
+ "canvas-lms-open-source": {
+  "version": "release/2026-05-20.143",
+  "date": "",
+  "vu": "2026-12-20"
+ },
+ "chamilo": {
+  "version": "v3.0.2",
+  "date": "2026-11-03",
+  "vu": "2026-12-20"
+ },
+ "ilias": {
+  "version": "v11.7",
+  "date": "2026-12-15",
+  "vu": "2026-12-20"
+ },
+ "open-edx": {
+  "version": "named-release/birch",
+  "date": "2015-03-02",
+  "vu": "2026-12-20"
+ },
+ "frappe-framework": {
+  "version": "v15.131.1",
+  "date": "2026-12-18",
+  "vu": "2026-12-20"
+ },
+ "erpnext": {
+  "version": "v15.129.3",
+  "date": "2026-12-17",
+  "vu": "2026-12-20"
+ },
+ "odoo-community": {
+  "version": "5.0.0-2-addons",
+  "date": "",
+  "vu": "2026-12-20"
+ },
+ "tryton": {
+  "version": "6.6.1",
+  "date": "",
+  "vu": "2026-12-20"
+ },
+ "dolibarr": {
+  "version": "24.0.4",
+  "date": "2026-11-25",
+  "vu": "2026-12-20"
+ },
+ "idempiere": {
+  "version": "v2.0",
+  "date": "",
+  "vu": "2026-12-20"
+ },
+ "metasfresh": {
+  "version": "5.175",
+  "date": "2023-06-27",
+  "vu": "2026-12-20"
+ },
+ "apache-ofbiz": {
+  "version": "release24.09.09",
+  "date": "",
+  "vu": "2026-12-20"
+ },
+ "invoice-ninja-community": {
+  "version": "v5.14.1",
+  "date": "2026-11-27",
+  "vu": "2026-12-20"
+ },
+ "akaunting-community": {
+  "version": "3.3.3",
+  "date": "2026-12-11",
+  "vu": "2026-12-20"
+ },
+ "kimai": {
+  "version": "2.76.0",
+  "date": "2026-12-17",
+  "vu": "2026-12-20"
+ },
+ "opencart": {
+  "version": "4.1.0.4",
+  "date": "2026-08-11",
+  "vu": "2026-12-20"
+ },
+ "prestashop": {
+  "version": "9.2.2",
+  "date": "2026-12-17",
+  "vu": "2026-12-20"
+ },
+ "magento-open-source": {
+  "version": "2.4.10-alpha1",
+  "date": "2026-10-13",
+  "vu": "2026-12-20"
+ },
+ "woocommerce": {
+  "version": "11.4.1",
+  "date": "2026-12-17",
+  "vu": "2026-12-20"
+ },
+ "saleor": {
+  "version": "3.23.56",
+  "date": "2026-12-18",
+  "vu": "2026-12-20"
+ },
+ "medusa": {
+  "version": "v2.25.0",
+  "date": "2026-12-18",
+  "vu": "2026-12-20"
+ },
+ "sylius": {
+  "version": "v2.3.5",
+  "date": "2026-12-17",
+  "vu": "2026-12-20"
+ },
+ "shopware-community": {
+  "version": "v6.7.17.1",
+  "date": "2026-12-15",
+  "vu": "2026-12-20"
+ },
+ "bagisto": {
+  "version": "v2.5.2",
+  "date": "2026-11-18",
+  "vu": "2026-12-20"
+ },
+ "spree-commerce": {
+  "version": "v6.1.1",
+  "date": "2026-12-16",
+  "vu": "2026-12-20"
+ },
+ "reaction-commerce-archive": {
+  "version": "v5.0.0",
+  "date": "2023-06-13",
+  "vu": "2026-12-20"
+ },
+ "vendure": {
+  "version": "v3.9.0",
+  "date": "2026-12-18",
+  "vu": "2026-12-20"
+ },
+ "solidus": {
+  "version": "v4.8.3",
+  "date": "2026-12-15",
+  "vu": "2026-12-20"
+ },
+ "open-source-pos-ospos": {
+  "version": "3.4.4",
+  "date": "2026-12-16",
+  "vu": "2026-12-20"
+ },
+ "openboxes": {
+  "version": "v0.9.9-hotfix1",
+  "date": "2026-11-21",
+  "vu": "2026-12-20"
+ },
+ "inventree": {
+  "version": "1.7.7",
+  "date": "2026-12-17",
+  "vu": "2026-12-20"
+ },
+ "snipe-it": {
+  "version": "v8.8.6",
+  "date": "2026-12-04",
+  "vu": "2026-12-20"
+ },
+ "gogs": {
+  "version": "v0.14.4",
+  "date": "2026-11-12",
+  "vu": "2026-12-20"
+ },
+ "onedev": {
+  "version": "v17.2.12",
+  "date": "2026-12-16",
+  "vu": "2026-12-20"
+ },
+ "gerrit-code-review": {
+  "version": "v3.15.0",
+  "date": "",
+  "vu": "2026-12-20"
+ },
+ "review-board": {
+  "version": "release-8.0",
+  "date": "2026-06-09",
+  "vu": "2026-12-20"
+ },
+ "subversion-apache": {
+  "version": "milestone-3",
+  "date": "",
+  "vu": "2026-12-20"
+ },
+ "harbor": {
+  "version": "v2.16.0",
+  "date": "2026-11-10",
+  "vu": "2026-12-20"
+ },
+ "distribution-registry": {
+  "version": "v3.1.4",
+  "date": "2026-12-08",
+  "vu": "2026-12-20"
+ },
+ "zot": {
+  "version": "v2.1.24",
+  "date": "2026-12-06",
+  "vu": "2026-12-20"
+ },
+ "nexus-repository-oss": {
+  "version": "release-3.98.1-01",
+  "date": "2026-11-05",
+  "vu": "2026-12-20"
+ },
+ "verdaccio": {
+  "version": "v6.11.5",
+  "date": "2026-12-17",
+  "vu": "2026-12-20"
+ },
+ "semgrep-ce": {
+  "version": "v1.190.0",
+  "date": "2026-12-17",
+  "vu": "2026-12-20"
+ },
+ "codeql-cli-license-restrictions": {
+  "version": "v2.27.7",
+  "date": "2026-12-14",
+  "vu": "2026-12-20"
+ },
+ "pmd": {
+  "version": "pmd_releases/7.30.0",
+  "date": "2026-11-27",
+  "vu": "2026-12-20"
+ },
+ "checkstyle": {
+  "version": "checkstyle-14.5.0",
+  "date": "2026-11-29",
+  "vu": "2026-12-20"
+ },
+ "spotbugs": {
+  "version": "4.10.5",
+  "date": "2026-10-12",
+  "vu": "2026-12-20"
+ },
+ "eslint": {
+  "version": "v10.17.0",
+  "date": "2026-12-11",
+  "vu": "2026-12-20"
+ },
+ "prettier": {
+  "version": "3.10.3",
+  "date": "2026-12-14",
+  "vu": "2026-12-20"
+ },
+ "ruff": {
+  "version": "0.17.8",
+  "date": "2026-12-17",
+  "vu": "2026-12-20"
+ },
+ "pylint": {
+  "version": "v4.2.0",
+  "date": "2026-12-09",
+  "vu": "2026-12-20"
+ },
+ "mypy": {
+  "version": "v2.5.0",
+  "date": "",
+  "vu": "2026-12-20"
+ },
+ "bandit": {
+  "version": "1.9.4",
+  "date": "2026-02-25",
+  "vu": "2026-12-20"
+ },
+ "grype": {
+  "version": "v0.124.0",
+  "date": "2026-12-17",
+  "vu": "2026-12-20"
+ },
+ "syft": {
+  "version": "v1.58.0",
+  "date": "2026-12-16",
+  "vu": "2026-12-20"
+ },
+ "cosign": {
+  "version": "v3.1.7",
+  "date": "2026-12-17",
+  "vu": "2026-12-20"
+ },
+ "in-toto": {
+  "version": "v3.1.0",
+  "date": "2026-05-04",
+  "vu": "2026-12-20"
+ },
+ "tekton-chains": {
+  "version": "v0.30.0",
+  "date": "2026-11-05",
+  "vu": "2026-12-20"
+ },
+ "renovate": {
+  "version": "45.44.5",
+  "date": "2026-12-20",
+  "vu": "2026-12-20"
+ },
+ "mend-renovate-cli": {
+  "version": "16.0.0",
+  "date": "2026-12-16",
+  "vu": "2026-12-20"
+ },
+ "openrewrite": {
+  "version": "v8.138.0",
+  "date": "2026-12-19",
+  "vu": "2026-12-20"
+ },
+ "allure-report": {
+  "version": "v3.34.1",
+  "date": "2026-12-09",
+  "vu": "2026-12-20"
+ },
+ "reportportal": {
+  "version": "26.1",
+  "date": "2026-11-20",
+  "vu": "2026-12-20"
+ },
+ "sonobuoy": {
+  "version": "v0.57.6",
+  "date": "2026-12-04",
+  "vu": "2026-12-20"
+ },
+ "k6": {
+  "version": "v2.4.0",
+  "date": "2026-11-12",
+  "vu": "2026-12-20"
+ },
+ "apache-jmeter": {
+  "version": "rel/v5.6.3",
+  "date": "2024-01-09",
+  "vu": "2026-12-20"
+ },
+ "locust": {
+  "version": "2.48.0",
+  "date": "2026-12-02",
+  "vu": "2026-12-20"
+ },
+ "gatling-core": {
+  "version": "v3.17.0",
+  "date": "2026-12-15",
+  "vu": "2026-12-20"
+ },
+ "vegeta": {
+  "version": "v12.13.0",
+  "date": "2025-10-31",
+  "vu": "2026-12-20"
+ },
+ "wrk": {
+  "version": "4.2.0",
+  "date": "",
+  "vu": "2026-12-20"
+ },
+ "hey": {
+  "version": "v0.1.5",
+  "date": "2026-01-10",
+  "vu": "2026-12-20"
+ },
+ "siege": {
+  "version": "4.2.2",
+  "date": "2026-10-27",
+  "vu": "2026-12-20"
+ },
+ "owasp-juice-shop": {
+  "version": "v20.5.0",
+  "date": "2026-11-28",
+  "vu": "2026-12-20"
+ },
+ "webgoat": {
+  "version": "v2026.5",
+  "date": "2026-10-12",
+  "vu": "2026-12-20"
+ },
+ "powershell-7": {
+  "version": "v7.7.1",
+  "date": "2026-12-08",
+  "vu": "2026-12-20"
+ },
+ "windows-terminal": {
+  "version": "v1.25.3521.0",
+  "date": "2026-12-19",
+  "vu": "2026-12-20"
+ },
+ "winget-cli": {
+  "version": "v1.30.320",
+  "date": "2026-12-08",
+  "vu": "2026-12-20"
+ },
+ "chocolatey-community-edition": {
+  "version": "2.8.0",
+  "date": "2026-12-07",
+  "vu": "2026-12-20"
+ },
+ "scoop": {
+  "version": "v0.6.0",
+  "date": "2026-09-30",
+  "vu": "2026-12-20"
+ },
+ "winsw": {
+  "version": "v2.15.0",
+  "date": "2026-12-12",
+  "vu": "2026-12-20"
+ },
+ "rdpy": {
+  "version": "v1.3.2",
+  "date": "",
+  "vu": "2026-12-20"
+ },
+ "freerdp": {
+  "version": "3.35.0",
+  "date": "2026-12-18",
+  "vu": "2026-12-20"
+ },
+ "apache-guacamole": {
+  "version": "1.6.0",
+  "date": "",
+  "vu": "2026-12-20"
+ },
+ "tigervnc": {
+  "version": "v1.16.2",
+  "date": "2026-03-26",
+  "vu": "2026-12-20"
+ },
+ "xrdp": {
+  "version": "v0.10.7",
+  "date": "2026-12-04",
+  "vu": "2026-12-20"
+ },
+ "wsl": {
+  "version": "3.0.5",
+  "date": "2026-11-03",
+  "vu": "2026-12-20"
+ },
+ "git-for-windows": {
+  "version": "v2.56.1.windows.2",
+  "date": "2026-11-30",
+  "vu": "2026-12-20"
+ },
+ "rufus-open-source": {
+  "version": "v4.16",
+  "date": "2026-11-17",
+  "vu": "2026-12-20"
+ },
+ "ventoy": {
+  "version": "v1.1.19",
+  "date": "2026-12-04",
+  "vu": "2026-12-20"
+ },
+ "fog-project": {
+  "version": "1.8.1.30",
+  "date": "2026-12-18",
+  "vu": "2026-12-20"
+ },
+ "opsi": {
+  "version": "4.3.1.0",
+  "date": "",
+  "vu": "2026-12-20"
+ },
+ "win32-openssh": {
+  "version": "10.4.0.0p1-Preview",
+  "date": "2026-10-20",
+  "vu": "2026-12-20"
+ },
+ "rport": {
+  "version": "0.9.14",
+  "date": "2023-11-14",
+  "vu": "2026-12-20"
+ },
+ "tactical-rmm": {
+  "version": "v1.6.1",
+  "date": "2026-10-27",
+  "vu": "2026-12-20"
+ },
+ "remotely": {
+  "version": "v2024.08.07.0819",
+  "date": "2024-08-12",
+  "vu": "2026-12-20"
+ },
+ "autohotkey": {
+  "version": "v2.0.35",
+  "date": "2026-12-19",
+  "vu": "2026-12-20"
+ },
+ "powertoys": {
+  "version": "v0.102.3290",
+  "date": "2026-12-01",
+  "vu": "2026-12-20"
+ },
+ "homebrew": {
+  "version": "7.0.21",
+  "date": "2026-12-11",
+  "vu": "2026-12-20"
+ },
+ "macports": {
+  "version": "v2.12.7",
+  "date": "2026-10-13",
+  "vu": "2026-12-20"
+ },
+ "nix": {
+  "version": "2.36.1",
+  "date": "",
+  "vu": "2026-12-20"
+ },
+ "flatpak": {
+  "version": "1.18.6",
+  "date": "2026-11-24",
+  "vu": "2026-12-20"
+ },
+ "snapd": {
+  "version": "2.78",
+  "date": "2026-10-07",
+  "vu": "2026-12-20"
+ },
+ "appimage": {
+  "version": "13",
+  "date": "2020-12-31",
+  "vu": "2026-12-20"
+ },
+ "systemd": {
+  "version": "v263",
+  "date": "2026-12-17",
+  "vu": "2026-12-20"
+ },
+ "s6": {
+  "version": "v2.15.1.1",
+  "date": "",
+  "vu": "2026-12-20"
+ },
+ "supervisord": {
+  "version": "4.3.0",
+  "date": "",
+  "vu": "2026-12-20"
+ },
+ "pm2": {
+  "version": "v7.1.4",
+  "date": "2026-12-04",
+  "vu": "2026-12-20"
+ },
+ "forever": {
+  "version": "4.0.0",
+  "date": "2021-06-01",
+  "vu": "2026-12-20"
+ },
+ "circus": {
+  "version": "0.17.1",
+  "date": "2021-05-20",
+  "vu": "2026-12-20"
+ },
+ "tmux": {
+  "version": "3.8a",
+  "date": "2026-12-09",
+  "vu": "2026-12-20"
+ },
+ "zellij": {
+  "version": "v0.46.1",
+  "date": "2026-11-24",
+  "vu": "2026-12-20"
+ },
+ "fish-shell": {
+  "version": "4.9.3",
+  "date": "2026-09-08",
+  "vu": "2026-12-20"
+ },
+ "nushell": {
+  "version": "0.118.0",
+  "date": "2026-12-19",
+  "vu": "2026-12-20"
+ },
+ "starship": {
+  "version": "v1.28.1",
+  "date": "2026-12-19",
+  "vu": "2026-12-20"
+ },
+ "chezmoi": {
+  "version": "v2.75.0",
+  "date": "2026-12-09",
+  "vu": "2026-12-20"
+ },
+ "ultravnc": {
+  "version": "1.8.3.4",
+  "date": "",
+  "vu": "2026-12-20"
+ },
+ "mosh": {
+  "version": "mosh-1.4.0",
+  "date": "2022-10-27",
+  "vu": "2026-12-20"
+ },
+ "eternal-terminal": {
+  "version": "et-v7.1.1",
+  "date": "2026-10-29",
+  "vu": "2026-12-20"
+ },
+ "tmate": {
+  "version": "2.4.0",
+  "date": "2019-11-16",
+  "vu": "2026-12-20"
+ },
+ "ncat": {
+  "version": "v7.992",
+  "date": "",
+  "vu": "2026-12-20"
+ },
+ "fping": {
+  "version": "v5.6",
+  "date": "2026-12-08",
+  "vu": "2026-12-20"
+ },
+ "arp-scan": {
+  "version": "1.10.0",
+  "date": "2022-12-13",
+  "vu": "2026-12-20"
+ },
+ "ettercap": {
+  "version": "v0.8.5.2",
+  "date": "2026-11-18",
+  "vu": "2026-12-20"
+ },
+ "bettercap": {
+  "version": "v2.42.0",
+  "date": "2026-11-21",
+  "vu": "2026-12-20"
+ },
+ "aircrack-ng": {
+  "version": "1.7",
+  "date": "2022-05-10",
+  "vu": "2026-12-20"
+ },
+ "kismet": {
+  "version": "kismet-2026-10-R1",
+  "date": "",
+  "vu": "2026-12-20"
+ }
+}
