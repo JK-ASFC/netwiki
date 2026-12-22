@@ -48,7 +48,7 @@ sudo pdnsutil add-record 20.0.10.in-addr.arpa 10 PTR 3600 web01.exemple.fr
 ```bash
 sudo pdnsutil load-zone exemple.fr /etc/bind/zones/db.exemple.fr
 # ou en masse depuis named.conf
-zone2sql --gmysql --named-conf=/etc/bind/named.conf.local --start-id=1 | mysql pdns
+zone2sql --gmysql --named-conf=/etc/bind/named.conf.local | mysql pdns
 ```
 
 ## Types de zones et métadonnées

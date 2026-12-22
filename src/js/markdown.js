@@ -5,6 +5,8 @@ import DOMPurify from 'dompurify';
 import hljs from './hl.js';
 import { icon } from './icons.js';
 import { esc, normalize } from './ui.js';
+import { adaptation } from './exemples.js';
+import { state } from './state.js';
 import { resolveRelative, resolveWikiLink, store } from './store.js';
 
 const marked = new Marked({ gfm: true, breaks: false });
@@ -29,7 +31,9 @@ marked.use({
     },
   ],
   renderer: {
-    code({ text, lang }) {
+    code({ text: source, lang }) {
+      const adapter = adaptation(state.settings.exemples);
+      const text = adapter ? adapter(source) : source;
       const info = (lang || '').trim();
       const [first = '', ...rest] = info.split(/\s+/);
       const language = first.toLowerCase();
@@ -44,9 +48,14 @@ marked.use({
         `<div class="code-block"><div class="code-head"><span class="dots"><i></i><i></i><i></i></span>` +
         `<span class="lang">${esc(language || 'texte')}</span>` +
         (title ? `<span class="code-title">${esc(title)}</span>` : '') +
+        (text !== source ? `<span class="code-adapte" title="Exemple adapté à votre domaine et à votre réseau (Paramètres)">${icon('replace', 12)}adapté</span>` : '') +
         `<button class="code-copy" type="button">${icon('copy', 14)}<span>Copier</span></button></div>` +
         `<pre><code class="hljs">${body}</code></pre></div>`
       );
+    },
+    codespan({ text }) {
+      const adapter = adaptation(state.settings.exemples);
+      return adapter ? `<code>${esc(adapter(text))}</code>` : false; // false : rendu standard
     },
   },
 });

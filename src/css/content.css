@@ -284,6 +284,12 @@
   font-family: var(--mono);
   color: var(--text-dim);
 }
+.code-head .code-adapte {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--accent);
+}
 .code-copy {
   margin-left: auto;
   height: 26px;

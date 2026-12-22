@@ -71,7 +71,7 @@ sudo dsconf corp security set --tls-protocol-min TLS1.2
 sudo dsconf corp security rsa set --nss-cert-name "Serveur"
 sudo dsctl corp restart
 sudo dsconf corp pwpolicy set --pwdlockout on --pwdmaxfailures 5 --pwdlockoutduration 900 \
-  --pwdminlength 12 --pwdhistory on --pwdhistorycount 5 --pwdmaxage 31536000
+  --pwdminlen 12 --pwdhistory on --pwdhistorycount 5 --pwdmaxage 31536000
 sudo dsconf corp plugin memberof enable && sudo dsctl corp restart
 ```
 

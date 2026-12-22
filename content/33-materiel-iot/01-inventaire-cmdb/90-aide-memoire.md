@@ -11,7 +11,7 @@ Explications : [[01-fusioninventory-idoit-cmdbuild|FusionInventory, i-doit et CM
 # Agent FusionInventory / GLPI
 sudo apt install fusioninventory-agent
 fusioninventory-agent --server https://glpi.exemple.fr/front/inventory.php
-fusioninventory-agent --local /tmp --json          # inventaire local (test)
+fusioninventory-agent --local /tmp          # inventaire local (test)
 systemctl status fusioninventory-agent
 
 # Windows (MSI)

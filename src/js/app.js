@@ -58,7 +58,7 @@ actions.toggleSidebar = () => {
   actions.saveSettings({ sidebarHidden: hidden });
 };
 
-actions.openSettings = openSettings;
+actions.openSettings = (section) => openSettings(typeof section === 'string' ? section : undefined);
 actions.openDataDir = () => api.openDataDir();
 
 // ================================================================ chargement des données
@@ -574,6 +574,14 @@ async function init() {
   // Mises à jour : accord demandé une seule fois, jamais pendant les tests automatisés.
   // Pas de vérification de mise à jour sur la version web hébergée (GitHub Pages) : la page est
   // toujours servie à jour. Les applications installées (bureau, mobile) conservent ce mécanisme.
+  // Version navigateur installable : wiki disponible hors ligne, mise à jour appliquée avec l'accord de l'utilisateur.
+  if (api.pwa) {
+    addEventListener('netwiki:hors-ligne', () => toast('NetWiki est maintenant disponible hors ligne.', 'info', 5000), { once: true });
+    addEventListener('netwiki:nouvelle-version', async () => {
+      if (state.view.type === 'edit') return; // appliquée à la prochaine ouverture
+      if (await confirmDialog('Nouvelle version de NetWiki', 'De nouveaux articles ou améliorations sont prêts. Recharger la page maintenant ?', { ok: 'Recharger', cancel: 'Plus tard' })) api.pwa.appliquer();
+    }, { once: true });
+  }
   if (!state.info.automation && !state.info.hostedWeb) setTimeout(() => initUpdates().catch(() => {}), 1200);
 }
 

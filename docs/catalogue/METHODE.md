@@ -7,6 +7,7 @@ Règles communes à la rédaction manuelle et à l'agent IA (`.github/workflows/
 ```bash
 node scripts/catalogue.mjs                 # met à jour suivi.json et SUIVI.md
 node scripts/catalogue.mjs --suivant 10    # 10 prochains services à rédiger (ordre du catalogue)
+node scripts/doublons.mjs --cherche "kea"  # ce service est-il déjà documenté quelque part ?
 ```
 
 - **Service déjà dans le wiki** (`statut: existant`) : ne pas dupliquer. Lire la fiche ; si un système d'exploitation, une commande courante, une nouveauté de version ou l'interface graphique manque, **l'ajouter** dans la fiche existante, puis passer le statut à `ameliore`.
@@ -35,8 +36,15 @@ title: Présentation et installation
 description: Une phrase riche en mots-clés (recherche), qui résume tout l'article.
 tags: [service, rôle, linux, windows, docker]
 icon: download
+verifie: 2026-12-22              # facultatif : date d'un vrai contrôle avec l'outil ou sa documentation
+version_testee: Kea 3.0          # version utilisée pour ce contrôle
+source: https://kea.readthedocs.io/
 ---
 ```
+
+`verifie`, `version_testee` et `source` alimentent la mention « Vérifié le … » affichée sous le titre ; au-delà d'un an, elle devient « à recontrôler ». Sans `verifie`, l'article indique « Pas encore vérifié » : ne remplir ce champ qu'après un contrôle réel.
+
+Exemples : toujours `corp.exemple.fr` (interne), `exemple.fr` (public) et `10.0.x.0/24` ; NetWiki les remplace à l'affichage par le domaine et le réseau que le lecteur indique dans *Paramètres → Exemples personnalisés*.
 
 ## 3. Contenu attendu
 
@@ -99,7 +107,12 @@ Pour les services majeurs, la fiche peut être complétée par la **documentatio
 ```bash
 npm run validate                      # liens, tableaux, code, diagrammes, images : « Aucun problème détecté. »
 node scripts/catalogue.mjs            # SUIVI.md à jour
+node scripts/commandes.mjs content/…  # options inconnues des articles modifiés
+node scripts/doublons.mjs             # services présentés plusieurs fois
+npm test                              # tests unitaires des contrôles et de l'application
 ```
+
+**Options de commandes.** `scripts/commandes.mjs` compare chaque option longue citée (`--option`) à celles relevées dans les pages de manuel, les binaires et les sources officielles de plus de 400 outils (`commandes-options.json`). Une option signalée est soit une erreur à corriger, soit une option récente à justifier dans `commandes-exceptions.json`. Pour couvrir un nouvel outil ou une nouvelle version : ajouter sa source dans `commandes-sources.json` (`apt:`, `go:`, `pypi:`, `npm:`), puis `python3 scripts/commandes-reference.py`. Le contrôle ne vérifie ni les options courtes, ni les sous-commandes, ni les valeurs.
 
 Dans `docs/catalogue/suivi.json`, pour chaque service traité : `statut` (`fait` ou `ameliore`), `lot`, `wiki` (chemin de la fiche) et, pour la veille automatique, `depot` (`propriétaire/dépôt` GitHub) et/ou `eol` (identifiant [endoflife.date](https://endoflife.date)).
 

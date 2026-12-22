@@ -13,6 +13,6 @@ temporal workflow start --task-queue provisionnement --type Provisionnement --wo
 temporal workflow list --query 'ExecutionStatus="Running"' ; temporal workflow describe --workflow-id vm-srv-app-07 ; temporal workflow show --workflow-id vm-srv-app-07
 temporal workflow signal --workflow-id ID --name approuver --input true ; temporal workflow query --workflow-id ID --type etat
 temporal workflow cancel --workflow-id ID ; temporal workflow terminate --workflow-id ID --reason "erreur de saisie" ; temporal workflow reset --workflow-id ID --type FirstWorkflowTask
-temporal task-queue describe --task-queue provisionnement ; temporal schedule create --schedule-id nettoyage --cron "0 4 * * *" --workflow-type Nettoyage --task-queue maintenance
+temporal task-queue describe --task-queue provisionnement ; temporal schedule create --schedule-id nettoyage --cron "0 4 * * *" --type Nettoyage --task-queue maintenance
 curl -s http://localhost:8080/api/metadata/workflow | jq '.[].name' ; curl -s -X POST http://localhost:8080/api/workflow/mon_workflow -H 'Content-Type: application/json' -d '{}'
 ```

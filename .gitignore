@@ -8,5 +8,5 @@ mobile/node_modules/
 mobile/www/
 .claude/
 *.pem
-_site/
+_site*/
 .veille/

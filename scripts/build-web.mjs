@@ -1,5 +1,6 @@
 // Construit la version web / mobile de NetWiki dans mobile/www (Capacitor : Android et iOS).
-//   node scripts/build-web.mjs [--prod]
+//   node scripts/build-web.mjs [--prod] [--out <dossier>] [--pwa]
+// --pwa : version navigateur seulement (manifeste d'installation et service worker hors ligne), inutile dans Capacitor.
 // Copyright (c) 2026 JK-ASFC — licence MIT (voir LICENSE).
 import * as esbuild from 'esbuild';
 import crypto from 'node:crypto';
@@ -10,6 +11,7 @@ import { createRequire } from 'node:module';
 const { contentVersion } = createRequire(import.meta.url)('./content-version.js');
 
 const prod = process.argv.includes('--prod');
+const pwa = process.argv.includes('--pwa');
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
 // Dossier de sortie : mobile/www par défaut (Capacitor), ou « --out <dossier> » pour la version
 // publiée sur GitHub Pages (ex. _site/app). Le contenu produit est identique : application entièrement
@@ -51,6 +53,7 @@ html = html
   .replace('<link rel="stylesheet" href="../dist/styles.css" />', '<link rel="icon" href="./icon.png" />\n    <link rel="apple-touch-icon" href="./icon.png" />\n    <meta name="theme-color" content="#0b0d14" />\n    <link rel="stylesheet" href="../dist/styles.css" />')
   .replaceAll('../dist/', './dist/')
   .replace('<script defer src="./dist/app.js"></script>', '<script defer src="./dist/platform.js"></script>\n    <script defer src="./dist/app.js"></script>');
+if (pwa) html = html.replace('<meta name="theme-color"', '<link rel="manifest" href="./manifest.webmanifest" />\n    <meta name="theme-color"');
 fs.writeFileSync(path.join(www, 'index.html'), html);
 
 // Contenu livré : articles Markdown et métadonnées de dossiers (content.json), images des articles (www/content/).
@@ -76,7 +79,37 @@ walk(path.join(root, 'content'));
 // contentVersion : même numérotation que les paquets hebdomadaires (date du dernier commit), pour ne jamais
 // appliquer sur l'appareil un contenu plus ancien que celui livré avec l'application.
 const cv = contentVersion(root);
-fs.writeFileSync(path.join(www, 'content.json'), JSON.stringify({ version, contentVersion: cv, built: Date.now(), files, images: imageSums }));
+// Version navigateur : date du contenu et non de la construction, pour qu'une page inchangée ne soit pas téléchargée à nouveau.
+const dateContenu = /^(\d{4})\.(\d{1,2})\.(\d{1,2})/.exec(cv);
+const built = pwa && dateContenu ? Date.UTC(+dateContenu[1], dateContenu[2] - 1, +dateContenu[3]) : Date.now();
+fs.writeFileSync(path.join(www, 'content.json'), JSON.stringify({ version, contentVersion: cv, built, files, images: imageSums }));
 fs.copyFileSync(path.join(root, 'LICENSE'), path.join(www, 'LICENSE.txt'));
 fs.copyFileSync(path.join(root, 'build', 'icon.png'), path.join(www, 'icon.png'));
+
+if (pwa) {
+  for (const f of fs.readdirSync(path.join(root, 'build', 'pwa'))) fs.copyFileSync(path.join(root, 'build', 'pwa', f), path.join(www, f));
+  fs.writeFileSync(path.join(www, 'manifest.webmanifest'), JSON.stringify({
+    name: 'NetWiki', short_name: 'NetWiki', description: "Le wiki de l'architecte réseau : installation, configuration et commandes des services d'infrastructure.",
+    lang: 'fr', dir: 'ltr', id: './', start_url: './', scope: './', display: 'standalone', background_color: '#0b0d14', theme_color: '#0b0d14',
+    categories: ['education', 'productivity', 'utilities'],
+    icons: [
+      { src: './icon-192.png', sizes: '192x192', type: 'image/png' },
+      { src: './icon-512.png', sizes: '512x512', type: 'image/png' },
+      { src: './icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+    ],
+  }, null, 2));
+  // Empreinte de chaque fichier : le service worker ne télécharge que ce qui a changé et refuse une version incomplète.
+  const sommes = {};
+  const parcourir = (dir, rel = '') => {
+    for (const e of fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => (a.name < b.name ? -1 : 1))) {
+      const r = rel ? `${rel}/${e.name}` : e.name;
+      if (e.isDirectory()) parcourir(path.join(dir, e.name), r);
+      else if (!r.endsWith('.map') && r !== 'sw.js') sommes[r] = crypto.createHash('sha256').update(fs.readFileSync(path.join(dir, e.name))).digest('hex');
+    }
+  };
+  parcourir(www);
+  const id = crypto.createHash('sha256').update(JSON.stringify(sommes)).digest('hex').slice(0, 16);
+  const sw = fs.readFileSync(path.join(root, 'src/platform/sw.js'), 'utf8').replace("'__FICHIERS__'", () => JSON.stringify(sommes)).replace('__VERSION__', id);
+  fs.writeFileSync(path.join(www, 'sw.js'), sw);
+}
 console.log(`${path.relative(root, www) || '.'} prêt : ${Object.keys(files).length} fichiers de contenu, ${images} image(s), version ${version}, contenu ${cv}.`);

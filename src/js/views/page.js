@@ -4,9 +4,22 @@ import { esc, formatDate, relativeTime } from '../ui.js';
 import { iconOf, siblingsOf, tintOf } from '../store.js';
 import { highlightTerms, renderMarkdown, wireContent } from '../markdown.js';
 import { state } from '../state.js';
+import { fiabilite } from '../fiabilite.js';
 import { crumbsHtml } from './folder.js';
 
 let spyCleanup = null;
+
+/** Pastille « Vérifié le … » (en-tête verifie / version_testee / source). */
+function fiabiliteHtml(page) {
+  if (!/^\d\d-[^/]+\/[^/]+\//.test(page.path)) return ''; // accueil, feuille de route, pages hors fiche
+  const f = fiabilite(page.fm);
+  const source = f.source ? `<a data-href="${esc(f.source)}" class="fiab-source">${icon('external-link', 12)}source</a>` : '';
+  if (f.etat === 'non-verifie')
+    return `<span class="fiab" data-tip="Aucune vérification enregistrée pour cet article : contrôlez les commandes avant de les utiliser en production.">${icon('circle-help', 14)}Pas encore vérifié</span>${source}`;
+  const ancien = f.etat === 'ancien';
+  const tip = ancien ? 'Vérification de plus d’un an : à recontrôler avec la version actuelle.' : 'Commandes contrôlées avec l’outil ou sa documentation officielle.';
+  return `<span class="fiab ${f.etat}" data-tip="${tip}">${icon(ancien ? 'history' : 'shield-check', 14)}Vérifié le ${esc(formatDate(f.date))}${f.version ? ` · ${esc(f.version)}` : ''}</span>${source}`;
+}
 
 export function renderPage(view, page, { anchor, terms } = {}) {
   spyCleanup?.();
@@ -36,6 +49,7 @@ export function renderPage(view, page, { anchor, terms } = {}) {
           <span data-tip="${esc(formatDate(page.mtime))}">${icon('clock', 14)}Modifié ${esc(relativeTime(page.mtime))}</span>
           <span>${icon('book-open', 14)}${minutes} min de lecture</span>
           <span>${icon('text', 14)}${words.toLocaleString('fr-FR')} mots</span>
+          ${fiabiliteHtml(page)}
           ${page.tags.length ? `<div class="tags">${page.tags.map((t) => `<span class="tag" data-tag="${esc(t)}">${icon('hash', 11)}${esc(t)}</span>`).join('')}</div>` : ''}
         </div>
       </header>

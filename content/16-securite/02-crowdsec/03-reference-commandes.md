@@ -3,6 +3,9 @@ title: Référence complète des commandes
 description: Référence exhaustive de cscli (CrowdSec 1.8) établie d'après l'aide intégrée de l'outil — options globales, décisions, alertes, hub et objets (collections, parseurs, scénarios, postoverflows, contexts, appsec-configs, appsec-rules), listes d'autorisation, bouncers, machines, LAPI, CAPI, PAPI, console, métriques, notifications, simulation, setup, explain, hubtest, bot et support.
 tags: [crowdsec, cscli, référence, commandes, hub, décisions, bouncers, appsec, allowlists]
 icon: terminal
+verifie: 2026-12-22
+version_testee: CrowdSec 1.8.3
+source: https://docs.crowdsec.net/docs/cscli/
 ---
 
 Référence de **`cscli`**, relevée sur la version **1.8.3** (aide intégrée de l'outil). Explications : [[01-presentation-installation|CrowdSec]] · remédiation : [[02-remediation-exploitation|bouncers]]. Sur une version plus ancienne, certaines commandes manquent : `cscli <groupe> --help` fait foi.

@@ -35,7 +35,7 @@ sudo apt install testssl.sh                 # paquet Debian/Ubuntu (version parf
 
 ```bash
 sslyze intranet.corp.exemple.fr:443 smtp.corp.exemple.fr:587 --starttls=auto
-sslyze --mozilla_config=intermediate intranet.corp.exemple.fr     # code de sortie ≠ 0 si non conforme (CI)
+sslyze --tls_config=intermediate intranet.corp.exemple.fr     # code de sortie ≠ 0 si non conforme (CI)
 sslyze --json_out=resultats.json --targets_in=cibles.txt
 ```
 

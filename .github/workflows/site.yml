@@ -48,7 +48,7 @@ jobs:
       - run: npm ci
       - run: node scripts/build-site.mjs
       # Application wiki (navigateur) dans _site/app — après build-site.mjs, qui recrée _site.
-      - run: node scripts/build-web.mjs --prod --out _site/app
+      - run: node scripts/build-web.mjs --prod --pwa --out _site/app
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

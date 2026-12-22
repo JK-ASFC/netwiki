@@ -18,7 +18,7 @@ Deux besoins distincts mais complémentaires :
 # Agent sous Linux
 sudo apt install fusioninventory-agent
 fusioninventory-agent --server https://glpi.exemple.fr/front/inventory.php
-fusioninventory-agent --local /tmp --json          # inventaire local, sans serveur (test)
+fusioninventory-agent --local /tmp          # inventaire local, sans serveur (test)
 ```
 
 ```powershell
