@@ -2,7 +2,7 @@
 # Copyright (c) 2026 JK-ASFC — licence MIT (voir LICENSE).
 #
 # Chaque dimanche (veille de la publication hebdomadaire du contenu) :
-#   1. Veille     : dernières versions sur GitHub (releases / étiquettes) et endoflife.date (scripts/veille.mjs) ;
+#   1. Veille     : dernières versions sur GitHub (releases / étiquettes), index de paquets et endoflife.date (scripts/veille.mjs) ;
 #   3. Contrôle   : comparaison avec les versions déjà vues (branche « veille »), sans doublon ;
 #   5. Rapport    : une Issue « Rapport de veille » (nouvelles versions, sécurité, changements, fins de support) ;
 #   2-4. Agent IA : s'il y a des nouveautés, l'agent prépare une demande de fusion (workflow agent.yml).

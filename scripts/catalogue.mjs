@@ -3,7 +3,7 @@
 //   node scripts/catalogue.mjs --suivant 10 → affiche les 10 prochains services à rédiger (ordre du catalogue)
 //
 // suivi.json est la source de vérité de l'avancement : les champs saisis à la main ou par l'agent
-// (statut « fait » / « ameliore », lot, wiki, cible, depot, eol) sont conservés à chaque exécution.
+// (statut « fait » / « ameliore », lot, wiki, cible, depot, paquet, eol) sont conservés à chaque exécution.
 // Statuts : existant (déjà dans le wiki avant le catalogue) · a-faire · fait (nouvelle fiche) · ameliore (fiche existante enrichie).
 // Copyright (c) 2026 JK-ASFC — licence MIT (voir LICENSE).
 import fs from 'node:fs';
@@ -257,6 +257,7 @@ const services = parseCatalogue().map((e) => {
     cible: prev?.cible || (wiki ? wiki.split('/')[0] : cible(e)),
     lot: prev?.lot ?? null,
     depot: prev?.depot ?? null,
+    paquet: prev?.paquet ?? null,
     eol: prev?.eol ?? null,
     _sectionTitre: e.sectionTitre,
   };
@@ -273,7 +274,7 @@ const opt = (k) => {
   const i = args.indexOf(k);
   return i >= 0 ? args[i + 1] : undefined;
 };
-// node scripts/catalogue.mjs --marquer id1,id2 --wiki 13-conteneurs/14-kvm --lot 48 [--statut ameliore] [--depot o/r] [--eol produit]
+// node scripts/catalogue.mjs --marquer id1,id2 --wiki 13-conteneurs/14-kvm --lot 48 [--statut ameliore] [--depot o/r] [--paquet registre:nom] [--eol produit]
 if (args[0] === '--marquer') {
   const ids = String(args[1] || '').split(',').filter(Boolean);
   for (const id of ids) {
@@ -288,6 +289,7 @@ if (args[0] === '--marquer') {
     if (opt('--wiki')) s.cible = opt('--wiki').split('/')[0];
     if (opt('--lot')) s.lot = /^\d+$/.test(opt('--lot')) ? Number(opt('--lot')) : opt('--lot');
     if (opt('--depot')) s.depot = opt('--depot');
+    if (opt('--paquet')) s.paquet = opt('--paquet');
     if (opt('--eol')) s.eol = opt('--eol');
   }
 }

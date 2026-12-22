@@ -112,6 +112,8 @@ node scripts/doublons.mjs             # services présentés plusieurs fois
 npm test                              # tests unitaires des contrôles et de l'application
 ```
 
+**Source de version.** Pour que la veille suive un service, renseigner dans `suivi.json` au moins un champ : `depot` (GitHub, `propriétaire/dépôt`), `paquet` (`pypi:`, `npm:`, `gem:`, `packagist:`, `maven:`, `nuget:`, `go:`, `nix:` ou `ubuntu:`, voir `scripts/versions-paquets.mjs`) ou `eol` (produit endoflife.date). Le paquet doit être le produit lui-même, pas un client ni un homonyme : `node scripts/catalogue.mjs --marquer kea --wiki 03-dhcp/… --lot 200 --paquet nix:kea`.
+
 **Options de commandes.** `scripts/commandes.mjs` compare chaque option longue citée (`--option`) à celles relevées dans les pages de manuel, les binaires et les sources officielles de plus de 400 outils (`commandes-options.json`). Une option signalée est soit une erreur à corriger, soit une option récente à justifier dans `commandes-exceptions.json`. Pour couvrir un nouvel outil ou une nouvelle version : ajouter sa source dans `commandes-sources.json` (`apt:`, `go:`, `pypi:`, `npm:`), puis `python3 scripts/commandes-reference.py`. Le contrôle ne vérifie ni les options courtes, ni les sous-commandes, ni les valeurs.
 
 Dans `docs/catalogue/suivi.json`, pour chaque service traité : `statut` (`fait` ou `ameliore`), `lot`, `wiki` (chemin de la fiche) et, pour la veille automatique, `depot` (`propriétaire/dépôt` GitHub) et/ou `eol` (identifiant [endoflife.date](https://endoflife.date)).

@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { chargerReference, commandes, controler, optionsDe } from '../../scripts/commandes.mjs';
 import { doublons, emplacements, noms } from '../../scripts/doublons.mjs';
+import { amont, cmp, depuisPaquet, registre, stable } from '../../scripts/versions-paquets.mjs';
 import { horsPerimetre, sectionsEnDouble, titreParasite } from '../../scripts/controle-pr.mjs';
 
 const ref = { git: new Set(['amend', 'message']), docker: new Set(['rm', 'name', 'gpus']), restic: new Set(['repo']), npx: new Set(['yes']), gdb: new Set(['args']) };
@@ -55,4 +56,14 @@ test('demande de fusion : titres parasites et sections en double', () => {
   for (const t of ['Contenu : lot 190 — Kea', 'docs(traefik): enrichir', 'Bump minimatch', "Enrichir l'article"]) assert.equal(titreParasite(t), null, t);
   assert.deepEqual(sectionsEnDouble('## A\n### x\n## B\n### x\n## A\n```\n## B\n```'), ['A']);
   assert.deepEqual(horsPerimetre(['content/a.md', 'README.md', 'docs/catalogue/suivi.json', 'docs/x.md']), ['README.md', 'docs/x.md']);
+});
+
+test('veille : versions stables, comparaison et version amont', async () => {
+  for (const v of ['3.0.0-rc1', '6.2.0-M1', 'v5.0.0-alpha8', '7.0.0-alpha.1', '2.0.0.CR1', '1.0-SNAPSHOT', '4.0b-2-beta']) assert.equal(stable(v), false, v);
+  for (const v of ['3.8.0.Final', '3.7.0-2.2', 'v4.2.30', '10.6p2', '9.2.1252', '2.13-4.4.0']) assert.equal(stable(v), true, v);
+  assert.ok(cmp('v1.10.0', '1.9.9') > 0 && cmp('release_3_2_7', '3.2.7') === 0);
+  assert.equal(amont('1:2.15.0+ds1-2ubuntu1'), '2.15.0');
+  assert.equal(amont('2.23.4+ds+~0.5.5-1'), '2.23.4');
+  assert.ok(registre('pypi:celery') && !registre('nix:keycloak') && !registre(null));
+  await assert.rejects(depuisPaquet('inconnu:x'), /source inconnue/);
 });
