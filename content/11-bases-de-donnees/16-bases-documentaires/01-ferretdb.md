@@ -38,6 +38,47 @@ Hors conteneur : paquets `.deb`/`.rpm` et binaires (Linux, macOS, Windows) depui
 
 - La plupart des opérations CRUD, index et du pipeline d'agrégation sont prises en charge ; vérifier la liste des commandes non gérées (certaines commandes d'administration, transactions multi-documents selon la version) avant de migrer.
 - Sauvegarde : celle de [[02-postgresql/05-sauvegarde-pitr|PostgreSQL]] (`pg_dump`, PITR) ou `mongodump`/`mongorestore` côté protocole.
-- Supervision : métriques Prometheus exposées par FerretDB (`--debug-addr`), plus celles de PostgreSQL.
+- Supervision : métriques Prometheus exposées par FerretDB (`--debug-addr`, `127.0.0.1:8088` par défaut, chemin `/debug/metrics`), plus celles de PostgreSQL.
+
+## Réglages
+
+Chaque option de la ligne de commande a sa variable d'environnement, préfixée par `FERRETDB_` (`--listen-addr` devient `FERRETDB_LISTEN_ADDR`).
+
+| Option | Rôle |
+| --- | --- |
+| `--postgresql-url` | Base PostgreSQL à utiliser |
+| `--postgresql-url-file` | Même chose, lue dans un fichier : évite d'exposer le mot de passe |
+| `--listen-addr` | Adresse d'écoute (`127.0.0.1:27017` par défaut) |
+| `--listen-tls`, `--listen-tls-cert-file`, `--listen-tls-key-file` | Écoute chiffrée et son certificat |
+| `--listen-tls-ca-file` | Autorité de certification |
+| `--listen-data-api-addr` | API HTTP de données, désactivée par défaut |
+| `--no-auth` | Désactive l'authentification : essais locaux seulement |
+| `--log-level`, `--log-format` | Niveau et format des journaux |
+| `--otel-traces-url` | Envoi des traces vers OpenTelemetry |
+| `--telemetry` | Statistiques anonymes d'utilisation, à accepter ou refuser |
+
+```yaml
+# Extrait de compose.yaml : TLS et mot de passe hors du fichier
+  ferretdb:
+    image: ghcr.io/ferretdb/ferretdb:2
+    ports: ["27018:27018"]
+    environment:
+      FERRETDB_POSTGRESQL_URL_FILE: /run/secrets/pg_url
+      FERRETDB_LISTEN_TLS: ":27018"
+      FERRETDB_LISTEN_TLS_CERT_FILE: /certs/ferretdb.crt
+      FERRETDB_LISTEN_TLS_KEY_FILE: /certs/ferretdb.key
+      FERRETDB_TELEMETRY: disable
+    volumes: ["./certs:/certs:ro", "./pg_url:/run/secrets/pg_url:ro"]
+```
+
+## Migrer depuis MongoDB
+
+1. Relever les fonctions utilisées par l'application : opérateurs d'agrégation, transactions, `changeStreams`, GridFS.
+2. Monter FerretDB à côté, puis copier une base : `mongodump --uri="mongodb://ancien:27017/inventaire" --archive | mongorestore --uri="mongodb://ferret:MdpFerret2026@nouveau:27017/" --archive`.
+3. Lancer les tests de l'application contre FerretDB et relever les commandes refusées.
+4. Comparer le nombre de documents et les index des deux côtés.
+5. Basculer la chaîne de connexion, en gardant l'ancien serveur en lecture seule quelques jours.
+
+`ferretdb ping` vérifie qu'une instance répond : pratique comme contrôle de santé. FerretDB ne garde aucune donnée : plusieurs instances peuvent partager le même PostgreSQL derrière un répartiteur de charge. La haute disponibilité se règle donc dans [[02-postgresql/05-sauvegarde-pitr|PostgreSQL]].
 
 Suite : [[02-couchbase|Couchbase]] · [[03-ravendb|RavenDB]] · [[04-rethinkdb|RethinkDB]] · [[90-aide-memoire|aide-mémoire]].

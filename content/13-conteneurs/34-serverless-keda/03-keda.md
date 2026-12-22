@@ -39,4 +39,78 @@ spec:
 kubectl get scaledobject -n traitements ; kubectl get hpa -n traitements ; kubectl describe scaledobject traitement-factures -n traitements
 ```
 
-**ScaledJob** crée des Jobs (un par lot de messages) plutôt que de faire varier un Deployment. Commandes : [[90-aide-memoire|aide-mémoire]].
+**ScaledJob** crée des Jobs (un par lot de messages) plutôt que de faire varier un Deployment.
+
+## Fonctionnement
+
+Pour chaque `ScaledObject`, KEDA crée un **HPA** et lui fournit la métrique : c'est le HPA qui fait varier le nombre de pods à partir de 1. Le passage de 0 à 1, et le retour à 0, sont gérés par l'opérateur, qui interroge la source toutes les **30 secondes** (`pollingInterval`). Ne placez donc pas votre propre HPA sur le même Deployment. Le retour à zéro n'a lieu qu'après `cooldownPeriod` (**300 secondes** par défaut) sans activité.
+
+| Champ de `ScaledObject` | Rôle |
+| --- | --- |
+| `minReplicaCount` / `maxReplicaCount` | Bornes (0 et 100 par défaut) |
+| `idleReplicaCount` | Nombre de pods au repos, inférieur au minimum |
+| `initialCooldownPeriod` | Délai avant la première descente à zéro après la création |
+| `fallback` | Nombre de pods à garder si la source ne répond plus |
+| `advanced.horizontalPodAutoscalerConfig.behavior` | Vitesse de montée et de descente (champ standard du HPA) |
+| `advanced.scalingModifiers.formula` | Combiner plusieurs déclencheurs dans une formule |
+
+```yaml
+spec:
+  fallback: { failureThreshold: 3, replicas: 4 }       # RabbitMQ injoignable 3 fois : garder 4 pods
+  advanced:
+    horizontalPodAutoscalerConfig:
+      behavior:
+        scaleDown: { stabilizationWindowSeconds: 600 }
+```
+
+Avec plusieurs déclencheurs, c'est celui qui demande **le plus de pods** qui l'emporte, sauf formule. Le paramètre `activation…` d'un déclencheur (`activationValue`, `activationThreshold`) fixe le seuil pour passer de 0 à 1.
+
+## Déclencheur Prometheus
+
+```yaml
+triggers:
+  - type: prometheus
+    metadata:
+      serverAddress: http://prometheus.supervision.svc:9090
+      query: sum(rate(http_requests_total{service="inventaire"}[2m]))
+      threshold: "100"                 # requêtes par seconde et par pod
+      activationThreshold: "5"
+      ignoreNullValues: "false"        # une requête sans résultat devient une erreur, donc « fallback »
+```
+
+## ScaledJob : un Job par message
+
+```yaml
+apiVersion: keda.sh/v1alpha1
+kind: ScaledJob
+metadata: { name: conversion-pdf, namespace: traitements }
+spec:
+  jobTargetRef:
+    template:
+      spec:
+        restartPolicy: Never
+        containers: [{ name: conversion, image: registry.corp.exemple.fr/applis/conversion:2.1 }]
+  maxReplicaCount: 30
+  successfulJobsHistoryLimit: 5
+  failedJobsHistoryLimit: 10
+  scalingStrategy: { strategy: accurate }     # default, accurate, eager ou custom
+  triggers:
+    - type: rabbitmq
+      metadata: { queueName: pdf, mode: QueueLength, value: "1" }
+      authenticationRef: { name: rabbitmq-auth }
+```
+
+À préférer pour les traitements **longs** : un Deployment réduit pendant un traitement interrompt le pod en cours, alors qu'un Job va au bout.
+
+## Mettre en pause
+
+```bash
+kubectl annotate scaledobject traitement-factures -n traitements autoscaling.keda.sh/paused=true
+kubectl annotate scaledobject traitement-factures -n traitements autoscaling.keda.sh/paused-replicas=0     # fixer le nombre de pods
+kubectl annotate scaledobject traitement-factures -n traitements autoscaling.keda.sh/paused-                # reprendre
+kubectl logs -n keda deploy/keda-operator --tail=100                                                        # erreurs de connexion aux sources
+```
+
+Pour partager une authentification entre espaces de noms, utiliser `ClusterTriggerAuthentication`. Les identifiants peuvent aussi venir d'un coffre (`hashiCorpVault`, `azureKeyVault`, `awsSecretManager`, `gcpSecretManager`) ou de l'identité du pod (`podIdentity`).
+
+Commandes : [[90-aide-memoire|aide-mémoire]].
