@@ -118,9 +118,9 @@ head -c 32 /dev/urandom | base64
 
 ```bash
 sudo apt install maradns maradns-deadwood              # MaraDNS (autoritaire) et Deadwood (récursif)
-sudo systemctl status maradns maradns-deadwood
+sudo systemctl status maradns deadwood                  # deadwood : unité à créer, voir la fiche MaraDNS
 sudo systemctl restart maradns
-# Configuration dans /etc/maradns/ : mararc et zones csv2 (MaraDNS), dwood3rc (Deadwood)
+# Configuration : /etc/maradns/mararc et zones csv2 (MaraDNS), /etc/maradns/deadwood/dwood3rc (Deadwood)
 askmara Asrv-test-01.labo.exemple.fr. 10.0.10.60       # question de type A (préfixe A, nom terminé par un point)
 dig @10.0.10.60 srv-test-01.labo.exemple.fr +short
 ```

@@ -14,5 +14,5 @@ curl -s -H "Authorization: $CLE_MISP" -H 'Accept: application/json' -H 'Content-
 sudo -u www-data /var/www/MISP/app/Console/cake Admin updateGalaxies ; sudo -u www-data /var/www/MISP/app/Console/cake Admin updateTaxonomies
 sudo -u www-data /var/www/MISP/app/Console/cake Server fetchFeed 1 all
 docker compose ps ; docker compose logs -f opencti ; docker compose logs -f connector-mitre
-pyintelowl -k "$CLE" -u https://intelowl analyse file -f suspect.docx -a Yara_Scan,ClamAV ; ./start prod down
+pyintelowl config set -k "$CLE" -u https://intelowl ; pyintelowl analyse file suspect.docx -al Yara ; ./start prod down
 ```
