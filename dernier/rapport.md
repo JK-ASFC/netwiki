@@ -11,10 +11,10 @@ Appareil : Android SDK built for x86_64 — versionCode=10000 minSdk=23 targetSd
 ![premier-lancement](02-premier-lancement.png)
 
 | ✅ | Premier lancement : choix des mises à jour | Mises à jour de NetWiki |
+| ❌ | Mise à jour proposée au démarrage (version de test 1.0.0) | page.waitForSelector: Timeout 30000ms exceeded. Call log: - waiting for locator('#overlays .modal h3') to be visible  |
 
-![mise-a-jour-proposee](03-mise-a-jour-proposee.png)
+![echec](03-echec.png)
 
-| ✅ | Mise à jour proposée au démarrage (version de test 1.0.0) | NetWiki 1.47.0 est disponible |
 | ✅ | Bouton Retour : ferme la fenêtre | fermée |
 
 ![accueil](04-accueil.png)
@@ -24,53 +24,56 @@ Appareil : Android SDK built for x86_64 — versionCode=10000 minSdk=23 targetSd
 ![article](05-article.png)
 
 | ✅ | Ouverture d’un article | Présentation et installation |
+| ❌ | Fenêtre Partager / exporter | page.click: Timeout 30000ms exceeded. Call log: - waiting for locator('[data-act="share"]') - locator resolved to <button class="icon-btn" data-act="share" data-tip="Partager ou exporter (PDF)">…</button> - attempting click action - waiting for element to be visible, enabled and stable  |
 
-![partager](06-partager.png)
+![echec](06-echec.png)
 
-| ✅ | Fenêtre Partager / exporter |  |
+| ❌ | Enregistrer en PDF (Téléchargements) | page.click: Timeout 30000ms exceeded. Call log: - waiting for locator('[data-v="save"]')  |
 
-![pdf-enregistre](07-pdf-enregistre.png)
+![echec](07-echec.png)
 
-| ✅ | Enregistrer en PDF (Téléchargements) | -rwxrwx--- 1 u0_a132 media_rw 664624 2026-12-22 16:03 Présentation\ et\ installation.pdf |
+| ❌ | Partager le PDF (sélecteur d’Android) | page.click: Timeout 30000ms exceeded. Call log: - waiting for locator('[data-act="share"]') - locator resolved to <button class="icon-btn" data-act="share" data-tip="Partager ou exporter (PDF)">…</button> - attempting click action - waiting for element to be visible, enabled and stable  |
 
-![partage-pdf](08-partage-pdf.png)
+![echec](08-echec.png)
 
-| ✅ | Partager le PDF (sélecteur d’Android) |  |
+| ❌ | Imprimer (boîte d’impression d’Android) | page.click: Timeout 30000ms exceeded. Call log: - waiting for locator('[data-act="share"]') - locator resolved to <button class="icon-btn" data-act="share" data-tip="Partager ou exporter (PDF)">…</button> - attempting click action - waiting for element to be visible, enabled and stable  |
 
-![impression](09-impression.png)
+![echec](09-echec.png)
 
-| ✅ | Imprimer (boîte d’impression d’Android) |  |
+| ❌ | Partager le texte (Markdown) | page.click: Timeout 30000ms exceeded. Call log: - waiting for locator('[data-act="share"]') - locator resolved to <button class="icon-btn" data-act="share" data-tip="Partager ou exporter (PDF)">…</button> - attempting click action - waiting for element to be visible, enabled and stable  |
 
-![partage-texte](10-partage-texte.png)
+![echec](10-echec.png)
 
-| ✅ | Partager le texte (Markdown) |  |
+| ❌ | Thème clair (barres système) | page.click: Timeout 30000ms exceeded. Call log: - waiting for locator('#btn-theme') - locator resolved to <button id="btn-theme" class="icon-btn" data-tip="Changer de thème">…</button> - attempting click action - waiting for element to be visible, enabled and stable  |
 
-![theme-clair](11-theme-clair.png)
+![echec](11-echec.png)
 
-| ✅ | Thème clair (barres système) |  |
 
 ![parametres](12-parametres.png)
 
 | ✅ | Paramètres → Mises à jour |  |
+| ❌ | Notification de nouvelle version (tâche de fond) | page.evaluate: Error: Failed to connect to api.github.com/127.0.0.2:443 at returnResult (<anonymous>:955:32) at win.androidBridge.onmessage (<anonymous>:930:21) |
 
-![notification](13-notification.png)
+![echec](13-echec.png)
 
-| ✅ | Notification de nouvelle version (tâche de fond) | notification affichée ; nouveaux articles : true |
 
 ![depuis-notification](14-depuis-notification.png)
 
-| ✅ | Notification touchée → fenêtre de mise à jour | NetWiki 1.47.0 est disponible |
-| ✅ | Téléchargement vérifié (refus d’un APK signé par une autre clé) | SIGNATURE La nouvelle version est signée avec la clé officielle de JK-ASFC, différente de celle de l'application installée (ancienne version de test). Désinstallez NetWiki une seule fois puis installez la nouvelle version : les mises à jour suivantes seront automatiques. |
+| ✅ | Notification touchée → fenêtre de mise à jour | Paramètres |
+| ❌ | Téléchargement vérifié (refus d’un APK signé par une autre clé) | page.evaluate: TypeError: Failed to fetch at eval (eval at evaluate (:290:30), <anonymous>:3:32) at UtilityScript.evaluate (<anonymous>:292:16) at UtilityScript.<anonymous> (<anonymous>:1:44) |
+
+![echec](15-echec.png)
+
 | ✅ | Empreinte incorrecte refusée | Empreinte du fichier téléchargé incorrecte : mise à jour annulée. |
 
-![autorisation-installation](15-autorisation-installation.png)
+![autorisation-installation](16-autorisation-installation.png)
 
 | ✅ | Autorisation « Installer des applications inconnues » |  |
 
-![apres-retour](16-apres-retour.png)
+![apres-retour](17-apres-retour.png)
 
 | ✅ | Bouton Retour : article → accueil → sortie | accueil puis application en arrière-plan |
 
-![tiroir-applications](17-tiroir-applications.png)
+![tiroir-applications](18-tiroir-applications.png)
 
 | ✅ | Icône dans le tiroir d’applications |  |

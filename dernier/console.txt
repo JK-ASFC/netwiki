@@ -1,188 +1,177 @@
 Appareil : Android SDK built for x86_64 emulator-5554
-[webview] startGroupCollapsed %cresult %cNetWiki.getInfo (#58918266) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+[webview] startGroupCollapsed %cresult %cNetWiki.getInfo (#46329840) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
 [webview] dir {version: 1.0.0, versionCode: 10000, selfUpdate: true, store: github, sdk: 34}
 [webview] endGroup console.groupEnd
-[webview] startGroupCollapsed %cnative %cNetWiki.addListener (#58918267) font-weight: lighter; color: gray font-weight: bold; color: #000
-[webview] dir {callbackId: 58918267, pluginId: NetWiki, methodName: addListener, options: Object}
+[webview] startGroupCollapsed %cnative %cNetWiki.addListener (#46329841) font-weight: lighter; color: gray font-weight: bold; color: #000
+[webview] dir {callbackId: 46329841, pluginId: NetWiki, methodName: addListener, options: Object}
 [webview] endGroup console.groupEnd
-[webview] startGroupCollapsed %cnative %cNetWiki.setBackHandler (#58918268) font-weight: lighter; color: gray font-weight: bold; color: #000
-[webview] dir {callbackId: 58918268, pluginId: NetWiki, methodName: setBackHandler, options: Object}
+[webview] startGroupCollapsed %cnative %cNetWiki.setBackHandler (#46329842) font-weight: lighter; color: gray font-weight: bold; color: #000
+[webview] dir {callbackId: 46329842, pluginId: NetWiki, methodName: setBackHandler, options: Object}
 [webview] endGroup console.groupEnd
-[webview] startGroupCollapsed %cnative %cNetWiki.setSystemBars (#58918269) font-weight: lighter; color: gray font-weight: bold; color: #000
-[webview] dir {callbackId: 58918269, pluginId: NetWiki, methodName: setSystemBars, options: Object}
+[webview] startGroupCollapsed %cnative %cNetWiki.setSystemBars (#46329843) font-weight: lighter; color: gray font-weight: bold; color: #000
+[webview] dir {callbackId: 46329843, pluginId: NetWiki, methodName: setSystemBars, options: Object}
 [webview] endGroup console.groupEnd
-[webview] startGroupCollapsed %cresult %cNetWiki.setBackHandler (#58918268) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+[webview] startGroupCollapsed %cresult %cNetWiki.setBackHandler (#46329842) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
 [webview] dir undefined
 [webview] endGroup console.groupEnd
-[webview] startGroupCollapsed %cresult %cNetWiki.setSystemBars (#58918269) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+[webview] startGroupCollapsed %cresult %cNetWiki.setSystemBars (#46329843) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
 [webview] dir undefined
 [webview] endGroup console.groupEnd
-[webview] startGroupCollapsed %cnative %cNetWiki.addListener (#58918270) font-weight: lighter; color: gray font-weight: bold; color: #000
-[webview] dir {callbackId: 58918270, pluginId: NetWiki, methodName: addListener, options: Object}
+[webview] startGroupCollapsed %cnative %cNetWiki.addListener (#46329844) font-weight: lighter; color: gray font-weight: bold; color: #000
+[webview] dir {callbackId: 46329844, pluginId: NetWiki, methodName: addListener, options: Object}
 [webview] endGroup console.groupEnd
-[webview] startGroupCollapsed %cnative %cNetWiki.consumeLaunchAction (#58918271) font-weight: lighter; color: gray font-weight: bold; color: #000
-[webview] dir {callbackId: 58918271, pluginId: NetWiki, methodName: consumeLaunchAction, options: Object}
+[webview] startGroupCollapsed %cnative %cNetWiki.consumeLaunchAction (#46329845) font-weight: lighter; color: gray font-weight: bold; color: #000
+[webview] dir {callbackId: 46329845, pluginId: NetWiki, methodName: consumeLaunchAction, options: Object}
 [webview] endGroup console.groupEnd
-[webview] startGroupCollapsed %cresult %cNetWiki.consumeLaunchAction (#58918271) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+[webview] startGroupCollapsed %cresult %cNetWiki.consumeLaunchAction (#46329845) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
 [webview] dir {}
 [webview] endGroup console.groupEnd
-[webview] startGroupCollapsed %cnative %cNetWiki.requestNotifications (#58918272) font-weight: lighter; color: gray font-weight: bold; color: #000
-[webview] dir {callbackId: 58918272, pluginId: NetWiki, methodName: requestNotifications, options: Object}
+[webview] startGroupCollapsed %cnative %cNetWiki.requestNotifications (#46329846) font-weight: lighter; color: gray font-weight: bold; color: #000
+[webview] dir {callbackId: 46329846, pluginId: NetWiki, methodName: requestNotifications, options: Object}
 [webview] endGroup console.groupEnd
-[webview] startGroupCollapsed %cresult %cNetWiki.requestNotifications (#58918272) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+[webview] startGroupCollapsed %cresult %cNetWiki.requestNotifications (#46329846) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
 [webview] dir {granted: true}
 [webview] endGroup console.groupEnd
-[webview] startGroupCollapsed %cnative %cNetWiki.configureUpdates (#58918273) font-weight: lighter; color: gray font-weight: bold; color: #000
-[webview] dir {callbackId: 58918273, pluginId: NetWiki, methodName: configureUpdates, options: Object}
+[webview] startGroupCollapsed %cnative %cNetWiki.configureUpdates (#46329847) font-weight: lighter; color: gray font-weight: bold; color: #000
+[webview] dir {callbackId: 46329847, pluginId: NetWiki, methodName: configureUpdates, options: Object}
+[webview] endGroup console.groupEnd
+[webview] startGroupCollapsed %cresult %cNetWiki.configureUpdates (#46329847) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+[webview] dir undefined
+[webview] endGroup console.groupEnd
+[webview] startGroupCollapsed %cnative %cNetWiki.configureUpdates (#46329848) font-weight: lighter; color: gray font-weight: bold; color: #000
+[webview] dir {callbackId: 46329848, pluginId: NetWiki, methodName: configureUpdates, options: Object}
 [webview] endGroup console.groupEnd
 OK   Premier lancement : choix des mises à jour Mises à jour de NetWiki
-[webview] startGroupCollapsed %cresult %cNetWiki.configureUpdates (#58918273) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+[webview] error Failed to load resource: net::ERR_CONNECTION_REFUSED
+[webview] startGroupCollapsed %cresult %cNetWiki.configureUpdates (#46329848) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
 [webview] dir undefined
 [webview] endGroup console.groupEnd
-[webview] startGroupCollapsed %cnative %cNetWiki.configureUpdates (#58918274) font-weight: lighter; color: gray font-weight: bold; color: #000
-[webview] dir {callbackId: 58918274, pluginId: NetWiki, methodName: configureUpdates, options: Object}
-[webview] endGroup console.groupEnd
-[webview] startGroupCollapsed %cresult %cNetWiki.configureUpdates (#58918274) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
-[webview] dir undefined
-[webview] endGroup console.groupEnd
-[webview] startGroupCollapsed %cnative %cNetWiki.getInfo (#58918275) font-weight: lighter; color: gray font-weight: bold; color: #000
-[webview] dir {callbackId: 58918275, pluginId: NetWiki, methodName: getInfo, options: Object}
-[webview] endGroup console.groupEnd
-[webview] startGroupCollapsed %cresult %cNetWiki.getInfo (#58918275) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
-[webview] dir {version: 1.0.0, versionCode: 10000, selfUpdate: true, store: github, sdk: 34}
-[webview] endGroup console.groupEnd
-OK   Mise à jour proposée au démarrage (version de test 1.0.0) NetWiki 1.47.0 est disponible
-[webview] startGroupCollapsed %cresult %cNetWiki.addListener (#58918267) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+ÉCHEC Mise à jour proposée au démarrage (version de test 1.0.0) page.waitForSelector: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('#overlays .modal h3') to be visible
+
+  processus de l’application : 2094
+[webview] startGroupCollapsed %cresult %cNetWiki.addListener (#46329841) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
 [webview] dir {}
+[webview] endGroup console.groupEnd
+[webview] startGroupCollapsed %cnative %cNetWiki.exitApp (#46329849) font-weight: lighter; color: gray font-weight: bold; color: #000
+[webview] dir {callbackId: 46329849, pluginId: NetWiki, methodName: exitApp, options: Object}
+[webview] endGroup console.groupEnd
+[webview] startGroupCollapsed %cresult %cNetWiki.exitApp (#46329849) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+[webview] dir undefined
 [webview] endGroup console.groupEnd
 OK   Bouton Retour : ferme la fenêtre fermée
 OK   Écran d’accueil 
 OK   Ouverture d’un article Présentation et installation
-OK   Fenêtre Partager / exporter 
-[webview] startGroupCollapsed %cnative %cNetWiki.savePdf (#58918276) font-weight: lighter; color: gray font-weight: bold; color: #000
-[webview] dir {callbackId: 58918276, pluginId: NetWiki, methodName: savePdf, options: Object}
-[webview] endGroup console.groupEnd
-[webview] startGroupCollapsed %cresult %cNetWiki.savePdf (#58918276) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
-[webview] dir {uri: content://media/external/downloads/1000000019, location: Téléchargements/NetWiki/Présentation et installation.pdf}
-[webview] endGroup console.groupEnd
-[webview] startGroupCollapsed %cresult %cNetWiki.addListener (#58918267) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
-[webview] dir {}
-[webview] endGroup console.groupEnd
-OK   Enregistrer en PDF (Téléchargements) -rwxrwx--- 1 u0_a132 media_rw 664624 2026-12-22 16:03 Présentation\ et\ installation.pdf
-[webview] startGroupCollapsed %cnative %cNetWiki.savePdf (#58918277) font-weight: lighter; color: gray font-weight: bold; color: #000
-[webview] dir {callbackId: 58918277, pluginId: NetWiki, methodName: savePdf, options: Object}
-[webview] endGroup console.groupEnd
-[webview] startGroupCollapsed %cresult %cNetWiki.savePdf (#58918277) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
-[webview] dir {shared: true}
-[webview] endGroup console.groupEnd
-OK   Partager le PDF (sélecteur d’Android) 
-[webview] startGroupCollapsed %cnative %cNetWiki.printPage (#58918278) font-weight: lighter; color: gray font-weight: bold; color: #000
-[webview] dir {callbackId: 58918278, pluginId: NetWiki, methodName: printPage, options: Object}
-[webview] endGroup console.groupEnd
-[webview] startGroupCollapsed %cresult %cNetWiki.printPage (#58918278) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
-[webview] dir undefined
-[webview] endGroup console.groupEnd
-OK   Imprimer (boîte d’impression d’Android) 
-[webview] startGroupCollapsed %cnative %cNetWiki.shareText (#58918279) font-weight: lighter; color: gray font-weight: bold; color: #000
-[webview] dir {callbackId: 58918279, pluginId: NetWiki, methodName: shareText, options: Object}
-[webview] endGroup console.groupEnd
-[webview] startGroupCollapsed %cresult %cNetWiki.shareText (#58918279) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
-[webview] dir undefined
-[webview] endGroup console.groupEnd
-OK   Partager le texte (Markdown) 
-[webview] startGroupCollapsed %cnative %cNetWiki.setSystemBars (#58918280) font-weight: lighter; color: gray font-weight: bold; color: #000
-[webview] dir {callbackId: 58918280, pluginId: NetWiki, methodName: setSystemBars, options: Object}
-[webview] endGroup console.groupEnd
-[webview] startGroupCollapsed %cresult %cNetWiki.setSystemBars (#58918280) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
-[webview] dir undefined
-[webview] endGroup console.groupEnd
-[webview] startGroupCollapsed %cnative %cNetWiki.setSystemBars (#58918281) font-weight: lighter; color: gray font-weight: bold; color: #000
-[webview] dir {callbackId: 58918281, pluginId: NetWiki, methodName: setSystemBars, options: Object}
-[webview] endGroup console.groupEnd
-[webview] startGroupCollapsed %cresult %cNetWiki.setSystemBars (#58918281) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
-[webview] dir undefined
-[webview] endGroup console.groupEnd
-OK   Thème clair (barres système) 
-[webview] startGroupCollapsed %cresult %cNetWiki.addListener (#58918267) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
-[webview] dir {}
-[webview] endGroup console.groupEnd
+ÉCHEC Fenêtre Partager / exporter page.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('[data-act="share"]')
+    - locator resolved to <button class="icon-btn" data-act="share" data-tip="Partager ou exporter (PDF)">…</button>
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+
+  processus de l’application : 2094
+ÉCHEC Enregistrer en PDF (Téléchargements) page.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('[data-v="save"]')
+
+  processus de l’application : 2094
+ÉCHEC Partager le PDF (sélecteur d’Android) page.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('[data-act="share"]')
+    - locator resolved to <button class="icon-btn" data-act="share" data-tip="Partager ou exporter (PDF)">…</button>
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+
+  processus de l’application : 2094
+ÉCHEC Imprimer (boîte d’impression d’Android) page.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('[data-act="share"]')
+    - locator resolved to <button class="icon-btn" data-act="share" data-tip="Partager ou exporter (PDF)">…</button>
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+
+  processus de l’application : 2094
+ÉCHEC Partager le texte (Markdown) page.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('[data-act="share"]')
+    - locator resolved to <button class="icon-btn" data-act="share" data-tip="Partager ou exporter (PDF)">…</button>
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+
+  processus de l’application : 2094
+ÉCHEC Thème clair (barres système) page.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('#btn-theme')
+    - locator resolved to <button id="btn-theme" class="icon-btn" data-tip="Changer de thème">…</button>
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+
+  processus de l’application : 2094
 OK   Paramètres → Mises à jour 
-[webview] startGroupCollapsed %cnative %cNetWiki.configureUpdates (#58918282) font-weight: lighter; color: gray font-weight: bold; color: #000
-[webview] dir {callbackId: 58918282, pluginId: NetWiki, methodName: configureUpdates, options: Object}
+[webview] startGroupCollapsed %cnative %cNetWiki.configureUpdates (#46329850) font-weight: lighter; color: gray font-weight: bold; color: #000
+[webview] dir {callbackId: 46329850, pluginId: NetWiki, methodName: configureUpdates, options: Object}
 [webview] endGroup console.groupEnd
-[webview] startGroupCollapsed %cresult %cNetWiki.configureUpdates (#58918282) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+[webview] startGroupCollapsed %cresult %cNetWiki.configureUpdates (#46329850) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
 [webview] dir undefined
 [webview] endGroup console.groupEnd
-[webview] startGroupCollapsed %cnative %cNetWiki.runBackgroundCheck (#58918283) font-weight: lighter; color: gray font-weight: bold; color: #000
-[webview] dir {callbackId: 58918283, pluginId: NetWiki, methodName: runBackgroundCheck, options: Object}
+[webview] startGroupCollapsed %cnative %cNetWiki.runBackgroundCheck (#46329851) font-weight: lighter; color: gray font-weight: bold; color: #000
+[webview] dir {callbackId: 46329851, pluginId: NetWiki, methodName: runBackgroundCheck, options: Object}
 [webview] endGroup console.groupEnd
-[webview] startGroupCollapsed %cresult %cNetWiki.runBackgroundCheck (#58918283) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
-[webview] dir undefined
+[webview] startGroupCollapsed %cresult %cNetWiki.runBackgroundCheck (#46329851) font-style: italic; font-weight: lighter; color: red font-style: italic; font-weight: bold; color: #444
+[webview] error {message: Failed to connect to api.github.com/127.0.0.2:443}
 [webview] endGroup console.groupEnd
-[webview] startGroupCollapsed %cnative %cNetWiki.getInfo (#58918284) font-weight: lighter; color: gray font-weight: bold; color: #000
-[webview] dir {callbackId: 58918284, pluginId: NetWiki, methodName: getInfo, options: Object}
-[webview] endGroup console.groupEnd
-[webview] startGroupCollapsed %cresult %cNetWiki.getInfo (#58918284) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
-[webview] dir {version: 1.0.0, versionCode: 10000, selfUpdate: true, store: github, sdk: 34}
-[webview] endGroup console.groupEnd
-OK   Notification de nouvelle version (tâche de fond) notification affichée ; nouveaux articles : true
-[webview] startGroupCollapsed %cresult %cNetWiki.addListener (#58918270) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+ÉCHEC Notification de nouvelle version (tâche de fond) page.evaluate: Error: Failed to connect to api.github.com/127.0.0.2:443
+    at returnResult (<anonymous>:955:32)
+    at win.androidBridge.onmessage (<anonymous>:930:21)
+  processus de l’application : 2094
+[webview] startGroupCollapsed %cresult %cNetWiki.addListener (#46329844) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
 [webview] dir {action: app-update}
 [webview] endGroup console.groupEnd
-[webview] startGroupCollapsed %cnative %cNetWiki.getInfo (#58918285) font-weight: lighter; color: gray font-weight: bold; color: #000
-[webview] dir {callbackId: 58918285, pluginId: NetWiki, methodName: getInfo, options: Object}
-[webview] endGroup console.groupEnd
-[webview] startGroupCollapsed %cresult %cNetWiki.getInfo (#58918285) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
-[webview] dir {version: 1.0.0, versionCode: 10000, selfUpdate: true, store: github, sdk: 34}
-[webview] endGroup console.groupEnd
-OK   Notification touchée → fenêtre de mise à jour NetWiki 1.47.0 est disponible
-[webview] startGroupCollapsed %cresult %cNetWiki.addListener (#58918267) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+[webview] error Failed to load resource: net::ERR_CONNECTION_REFUSED
+OK   Notification touchée → fenêtre de mise à jour Paramètres
+[webview] startGroupCollapsed %cresult %cNetWiki.addListener (#46329841) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
 [webview] dir {}
 [webview] endGroup console.groupEnd
-[webview] startGroupCollapsed %cnative %cNetWiki.httpGet (#58918286) font-weight: lighter; color: gray font-weight: bold; color: #000
-[webview] dir {callbackId: 58918286, pluginId: NetWiki, methodName: httpGet, options: Object}
+[webview] error Failed to load resource: net::ERR_CONNECTION_REFUSED
+ÉCHEC Téléchargement vérifié (refus d’un APK signé par une autre clé) page.evaluate: TypeError: Failed to fetch
+    at eval (eval at evaluate (:290:30), <anonymous>:3:32)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+  processus de l’application : 2094
+[webview] startGroupCollapsed %cnative %cNetWiki.downloadUpdate (#46329852) font-weight: lighter; color: gray font-weight: bold; color: #000
+[webview] dir {callbackId: 46329852, pluginId: NetWiki, methodName: downloadUpdate, options: Object}
 [webview] endGroup console.groupEnd
-[webview] startGroupCollapsed %cresult %cNetWiki.httpGet (#58918286) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
-[webview] dir {status: 200, text: {
-  "format": "netwiki-signed",
-  "version": 1,
-  …CzieyAXVkGMNBiu8r2JyvAgqpowGyQ3NginxURXoixCw=="
-}}
+[webview] startGroupCollapsed %cresult %cNetWiki.addListener (#46329839) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+[webview] dir {received: 1378, total: 1915}
 [webview] endGroup console.groupEnd
-[webview] startGroupCollapsed %cnative %cNetWiki.downloadUpdate (#58918287) font-weight: lighter; color: gray font-weight: bold; color: #000
-[webview] dir {callbackId: 58918287, pluginId: NetWiki, methodName: downloadUpdate, options: Object}
+[webview] startGroupCollapsed %cresult %cNetWiki.addListener (#46329839) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+[webview] dir {received: 1915, total: 1915}
 [webview] endGroup console.groupEnd
-[webview] startGroupCollapsed %cresult %cNetWiki.downloadUpdate (#58918287) font-style: italic; font-weight: lighter; color: red font-style: italic; font-weight: bold; color: #444
-[webview] error {message: La nouvelle version est signée avec la clé officie…: les mises à jour suivantes seront automatiques., code: SIGNATURE}
-[webview] endGroup console.groupEnd
-OK   Téléchargement vérifié (refus d’un APK signé par une autre clé) SIGNATURE La nouvelle version est signée avec la clé officielle de JK-ASFC, différente de celle de l'application installée (ancienne version de test). Désinstallez NetWiki une seule fois puis installez la nouvelle version : les mises à jour suivantes seront automatiques.
-[webview] startGroupCollapsed %cnative %cNetWiki.downloadUpdate (#58918288) font-weight: lighter; color: gray font-weight: bold; color: #000
-[webview] dir {callbackId: 58918288, pluginId: NetWiki, methodName: downloadUpdate, options: Object}
-[webview] endGroup console.groupEnd
-[webview] startGroupCollapsed %cresult %cNetWiki.downloadUpdate (#58918288) font-style: italic; font-weight: lighter; color: red font-style: italic; font-weight: bold; color: #444
+[webview] startGroupCollapsed %cresult %cNetWiki.downloadUpdate (#46329852) font-style: italic; font-weight: lighter; color: red font-style: italic; font-weight: bold; color: #444
 [webview] error {message: Empreinte du fichier téléchargé incorrecte : mise à jour annulée.}
 [webview] endGroup console.groupEnd
 OK   Empreinte incorrecte refusée Empreinte du fichier téléchargé incorrecte : mise à jour annulée.
-[webview] startGroupCollapsed %cnative %cNetWiki.openInstallSettings (#58918289) font-weight: lighter; color: gray font-weight: bold; color: #000
-[webview] dir {callbackId: 58918289, pluginId: NetWiki, methodName: openInstallSettings, options: Object}
+[webview] startGroupCollapsed %cnative %cNetWiki.openInstallSettings (#46329853) font-weight: lighter; color: gray font-weight: bold; color: #000
+[webview] dir {callbackId: 46329853, pluginId: NetWiki, methodName: openInstallSettings, options: Object}
 [webview] endGroup console.groupEnd
-[webview] startGroupCollapsed %cresult %cNetWiki.openInstallSettings (#58918289) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+[webview] startGroupCollapsed %cresult %cNetWiki.openInstallSettings (#46329853) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
 [webview] dir undefined
 [webview] endGroup console.groupEnd
 OK   Autorisation « Installer des applications inconnues » 
-[webview] startGroupCollapsed %cresult %cNetWiki.addListener (#58918267) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+[webview] startGroupCollapsed %cresult %cNetWiki.addListener (#46329841) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
 [webview] dir {}
 [webview] endGroup console.groupEnd
-[webview] startGroupCollapsed %cresult %cNetWiki.addListener (#58918267) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+[webview] startGroupCollapsed %cresult %cNetWiki.addListener (#46329841) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
 [webview] dir {}
 [webview] endGroup console.groupEnd
-[webview] startGroupCollapsed %cresult %cNetWiki.addListener (#58918267) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+[webview] startGroupCollapsed %cresult %cNetWiki.addListener (#46329841) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
 [webview] dir {}
 [webview] endGroup console.groupEnd
-[webview] startGroupCollapsed %cnative %cNetWiki.exitApp (#58918290) font-weight: lighter; color: gray font-weight: bold; color: #000
-[webview] dir {callbackId: 58918290, pluginId: NetWiki, methodName: exitApp, options: Object}
+[webview] startGroupCollapsed %cnative %cNetWiki.exitApp (#46329854) font-weight: lighter; color: gray font-weight: bold; color: #000
+[webview] dir {callbackId: 46329854, pluginId: NetWiki, methodName: exitApp, options: Object}
 [webview] endGroup console.groupEnd
-[webview] startGroupCollapsed %cresult %cNetWiki.exitApp (#58918290) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+[webview] startGroupCollapsed %cresult %cNetWiki.exitApp (#46329854) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
 [webview] dir undefined
 [webview] endGroup console.groupEnd
 OK   Bouton Retour : article → accueil → sortie accueil puis application en arrière-plan
