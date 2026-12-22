@@ -105,7 +105,7 @@
    "lot": 48,
    "depot": "xcp-ng/xcp",
    "paquet": null,
-   "eol": null
+   "eol": "xcp-ng"
   },
   {
    "id": "kvm",
@@ -147,7 +147,7 @@
    "lot": null,
    "depot": null,
    "paquet": "nix:virtualbox",
-   "eol": null
+   "eol": "virtualbox"
   },
   {
    "id": "utm",
@@ -203,7 +203,7 @@
    "lot": 48,
    "depot": "oVirt/ovirt-engine",
    "paquet": null,
-   "eol": null
+   "eol": "ovirt"
   },
   {
    "id": "openstack",
@@ -329,7 +329,7 @@
    "lot": null,
    "depot": "containerd/containerd",
    "paquet": null,
-   "eol": null
+   "eol": "containerd"
   },
   {
    "id": "cri-o",
@@ -441,7 +441,7 @@
    "lot": 49,
    "depot": null,
    "paquet": null,
-   "eol": null
+   "eol": "openbsd"
   },
   {
    "id": "netbsd",
@@ -455,7 +455,7 @@
    "lot": 49,
    "depot": null,
    "paquet": null,
-   "eol": null
+   "eol": "netbsd"
   },
   {
    "id": "debian",
@@ -595,7 +595,7 @@
    "lot": 49,
    "depot": null,
    "paquet": null,
-   "eol": "alpine"
+   "eol": "alpine-linux"
   },
   {
    "id": "oracle-linux",
@@ -679,7 +679,7 @@
    "lot": 49,
    "depot": "truenas/middleware",
    "paquet": null,
-   "eol": null
+   "eol": "truenas"
   },
   {
    "id": "openmediavault",
@@ -847,7 +847,7 @@
    "lot": null,
    "depot": "samba-team/samba",
    "paquet": null,
-   "eol": null
+   "eol": "samba"
   },
   {
    "id": "keycloak",
@@ -875,7 +875,7 @@
    "lot": 50,
    "depot": "goauthentik/authentik",
    "paquet": null,
-   "eol": null
+   "eol": "authentik"
   },
   {
    "id": "authelia",
@@ -1225,7 +1225,7 @@
    "lot": null,
    "depot": null,
    "paquet": "nix:bind",
-   "eol": null
+   "eol": "bind-9"
   },
   {
    "id": "knot-dns",
@@ -1421,7 +1421,7 @@
    "lot": null,
    "depot": null,
    "paquet": null,
-   "eol": null
+   "eol": "isc-dhcp"
   },
   {
    "id": "open-dhcp-server",
@@ -1589,7 +1589,7 @@
    "lot": 51,
    "depot": "openwrt/openwrt",
    "paquet": null,
-   "eol": null
+   "eol": "openwrt"
   },
   {
    "id": "opnsense",
@@ -1603,7 +1603,7 @@
    "lot": null,
    "depot": "opnsense/core",
    "paquet": null,
-   "eol": null
+   "eol": "opnsense"
   },
   {
    "id": "pfsense-ce",
@@ -1715,7 +1715,7 @@
    "lot": null,
    "depot": "OpenVPN/openvpn",
    "paquet": null,
-   "eol": null
+   "eol": "openvpn"
   },
   {
    "id": "wireguard",
@@ -1953,7 +1953,7 @@
    "lot": null,
    "depot": "caddyserver/caddy",
    "paquet": null,
-   "eol": null
+   "eol": "caddy"
   },
   {
    "id": "traefik-proxy",
@@ -1981,7 +1981,7 @@
    "lot": 52,
    "depot": "envoyproxy/envoy",
    "paquet": null,
-   "eol": null
+   "eol": "envoy"
   },
   {
    "id": "varnish-cache",
@@ -1995,7 +1995,7 @@
    "lot": null,
    "depot": "varnishcache/varnish-cache",
    "paquet": null,
-   "eol": null
+   "eol": "varnish"
   },
   {
    "id": "squid",
@@ -2009,7 +2009,7 @@
    "lot": null,
    "depot": "squid-cache/squid",
    "paquet": null,
-   "eol": null
+   "eol": "squid"
   },
   {
    "id": "tinyproxy",
@@ -2163,7 +2163,7 @@
    "lot": 52,
    "depot": "apache/apisix",
    "paquet": null,
-   "eol": null
+   "eol": "apache-apisix"
   },
   {
    "id": "tyk-gateway-community",
@@ -2415,7 +2415,7 @@
    "lot": "agent-2026-11-02",
    "depot": "denoland/deno",
    "paquet": null,
-   "eol": null
+   "eol": "deno"
   },
   {
    "id": "bun",
@@ -2485,7 +2485,7 @@
    "lot": 53,
    "depot": "rust-lang/rust",
    "paquet": null,
-   "eol": null
+   "eol": "rust"
   },
   {
    "id": "openjdk",
@@ -2527,7 +2527,7 @@
    "lot": 53,
    "depot": "oracle/graal",
    "paquet": null,
-   "eol": null
+   "eol": "graalvm-ce"
   },
   {
    "id": "net-sdk",
@@ -2583,7 +2583,7 @@
    "lot": 53,
    "depot": null,
    "paquet": "nix:perl",
-   "eol": null
+   "eol": "perl"
   },
   {
    "id": "lua",
@@ -2597,7 +2597,7 @@
    "lot": 53,
    "depot": null,
    "paquet": "nix:lua5_5",
-   "eol": null
+   "eol": "lua"
   },
   {
    "id": "erlang-otp",
@@ -2611,7 +2611,7 @@
    "lot": 53,
    "depot": "erlang/otp",
    "paquet": null,
-   "eol": null
+   "eol": "erlang"
   },
   {
    "id": "elixir",
@@ -2625,7 +2625,7 @@
    "lot": 53,
    "depot": "elixir-lang/elixir",
    "paquet": null,
-   "eol": null
+   "eol": "elixir"
   },
   {
    "id": "gcc",
@@ -2638,8 +2638,8 @@
    "cible": "30-developpement-api",
    "lot": 53,
    "depot": null,
-   "paquet": null,
-   "eol": "gcc"
+   "paquet": "nix:gcc-unwrapped",
+   "eol": null
   },
   {
    "id": "clang-llvm",
@@ -2723,7 +2723,7 @@
    "lot": 53,
    "depot": "jetty/jetty.project",
    "paquet": null,
-   "eol": null
+   "eol": "eclipse-jetty"
   },
   {
    "id": "wildfly",
@@ -2891,7 +2891,7 @@
    "lot": 53,
    "depot": "argoproj/argo-workflows",
    "paquet": null,
-   "eol": null
+   "eol": "argo-workflows"
   },
   {
    "id": "dagger",
@@ -3003,7 +3003,7 @@
    "lot": null,
    "depot": null,
    "paquet": "nix:sqlite",
-   "eol": null
+   "eol": "sqlite"
   },
   {
    "id": "firebird",
@@ -3017,7 +3017,7 @@
    "lot": 54,
    "depot": "FirebirdSQL/firebird",
    "paquet": null,
-   "eol": "firebird"
+   "eol": null
   },
   {
    "id": "duckdb",
@@ -3031,7 +3031,7 @@
    "lot": 54,
    "depot": "duckdb/duckdb",
    "paquet": null,
-   "eol": null
+   "eol": "duckdb"
   },
   {
    "id": "cockroachdb",
@@ -3129,7 +3129,7 @@
    "lot": null,
    "depot": "influxdata/influxdb",
    "paquet": null,
-   "eol": null
+   "eol": "influxdb"
   },
   {
    "id": "apache-cassandra",
@@ -3143,7 +3143,7 @@
    "lot": 54,
    "depot": null,
    "paquet": null,
-   "eol": "cassandra"
+   "eol": "apache-cassandra"
   },
   {
    "id": "scylladb",
@@ -3199,7 +3199,7 @@
    "lot": null,
    "depot": "apache/couchdb",
    "paquet": null,
-   "eol": null
+   "eol": "apache-couchdb"
   },
   {
    "id": "couchbase-community",
@@ -3213,7 +3213,7 @@
    "lot": 54,
    "depot": null,
    "paquet": null,
-   "eol": null
+   "eol": "couchbase-server"
   },
   {
    "id": "ravendb-community",
@@ -3269,7 +3269,7 @@
    "lot": null,
    "depot": "valkey-io/valkey",
    "paquet": null,
-   "eol": null
+   "eol": "valkey"
   },
   {
    "id": "keydb",
@@ -3311,7 +3311,7 @@
    "lot": null,
    "depot": "memcached/memcached",
    "paquet": null,
-   "eol": null
+   "eol": "memcached"
   },
   {
    "id": "etcd",
@@ -3325,7 +3325,7 @@
    "lot": 54,
    "depot": "etcd-io/etcd",
    "paquet": null,
-   "eol": null
+   "eol": "etcd"
   },
   {
    "id": "consul",
@@ -3339,7 +3339,7 @@
    "lot": 54,
    "depot": "hashicorp/consul",
    "paquet": null,
-   "eol": null
+   "eol": "consul"
   },
   {
    "id": "foundationdb",
@@ -3353,7 +3353,7 @@
    "lot": 54,
    "depot": "apple/foundationdb",
    "paquet": null,
-   "eol": null
+   "eol": "foundationdb"
   },
   {
    "id": "badgerdb",
@@ -3437,7 +3437,7 @@
    "lot": 54,
    "depot": "arangodb/arangodb",
    "paquet": null,
-   "eol": null
+   "eol": "arangodb"
   },
   {
    "id": "orientdb",
@@ -3661,7 +3661,7 @@
    "lot": 55,
    "depot": null,
    "paquet": "maven:org.apache.hbase:hbase-server",
-   "eol": null
+   "eol": "hbase"
   },
   {
    "id": "apache-kudu",
@@ -3871,7 +3871,7 @@
    "lot": 56,
    "depot": "ceph/ceph",
    "paquet": null,
-   "eol": null
+   "eol": "ceph"
   },
   {
    "id": "glusterfs",
@@ -3927,7 +3927,7 @@
    "lot": 56,
    "depot": "openzfs/zfs",
    "paquet": null,
-   "eol": null
+   "eol": "openzfs"
   },
   {
    "id": "btrfs",
@@ -4123,7 +4123,7 @@
    "lot": 56,
    "depot": "longhorn/longhorn",
    "paquet": null,
-   "eol": null
+   "eol": "longhorn"
   },
   {
    "id": "openebs",
@@ -4529,7 +4529,7 @@
    "lot": null,
    "depot": "k3s-io/k3s",
    "paquet": null,
-   "eol": "k3s"
+   "eol": null
   },
   {
    "id": "microk8s",
@@ -4683,7 +4683,7 @@
    "lot": 57,
    "depot": "argoproj/argo-cd",
    "paquet": null,
-   "eol": null
+   "eol": "argo-cd"
   },
   {
    "id": "flux-cd",
@@ -4697,7 +4697,7 @@
    "lot": 57,
    "depot": "fluxcd/flux2",
    "paquet": null,
-   "eol": null
+   "eol": "flux"
   },
   {
    "id": "rancher",
@@ -4711,7 +4711,7 @@
    "lot": 57,
    "depot": "rancher/rancher",
    "paquet": null,
-   "eol": null
+   "eol": "rancher"
   },
   {
    "id": "portainer-ce",
@@ -4837,7 +4837,7 @@
    "lot": 58,
    "depot": "dapr/dapr",
    "paquet": null,
-   "eol": null
+   "eol": "dapr"
   },
   {
    "id": "knative",
@@ -4851,7 +4851,7 @@
    "lot": 58,
    "depot": "knative/serving",
    "paquet": null,
-   "eol": null
+   "eol": "knative"
   },
   {
    "id": "openfaas",
@@ -4893,7 +4893,7 @@
    "lot": 58,
    "depot": "kedacore/keda",
    "paquet": null,
-   "eol": null
+   "eol": "keda"
   },
   {
    "id": "crossplane",
@@ -4935,7 +4935,7 @@
    "lot": 58,
    "depot": "metallb/metallb",
    "paquet": null,
-   "eol": null
+   "eol": "metallb"
   },
   {
    "id": "cilium",
@@ -4949,7 +4949,7 @@
    "lot": 58,
    "depot": "cilium/cilium",
    "paquet": null,
-   "eol": null
+   "eol": "cilium"
   },
   {
    "id": "calico",
@@ -4963,7 +4963,7 @@
    "lot": 58,
    "depot": "projectcalico/calico",
    "paquet": null,
-   "eol": null
+   "eol": "calico"
   },
   {
    "id": "flannel",
@@ -5033,7 +5033,7 @@
    "lot": 58,
    "depot": "projectcontour/contour",
    "paquet": null,
-   "eol": null
+   "eol": "contour"
   },
   {
    "id": "nginx-ingress-controller",
@@ -5075,7 +5075,7 @@
    "lot": 58,
    "depot": "cert-manager/cert-manager",
    "paquet": null,
-   "eol": null
+   "eol": "cert-manager"
   },
   {
    "id": "externaldns",
@@ -5187,7 +5187,7 @@
    "lot": 58,
    "depot": "kyverno/kyverno",
    "paquet": null,
-   "eol": null
+   "eol": "kyverno"
   },
   {
    "id": "opa-gatekeeper",
@@ -5201,7 +5201,7 @@
    "lot": 58,
    "depot": "open-policy-agent/gatekeeper",
    "paquet": null,
-   "eol": null
+   "eol": "gatekeeper"
   },
   {
    "id": "open-policy-agent",
@@ -5341,7 +5341,7 @@
    "lot": 58,
    "depot": "hashicorp/packer",
    "paquet": null,
-   "eol": null
+   "eol": "hashicorp-packer"
   },
   {
    "id": "vagrant",
@@ -5369,7 +5369,7 @@
    "lot": null,
    "depot": "prometheus/prometheus",
    "paquet": null,
-   "eol": null
+   "eol": "prometheus"
   },
   {
    "id": "grafana-oss",
@@ -5481,7 +5481,7 @@
    "lot": null,
    "depot": "Icinga/icinga2",
    "paquet": null,
-   "eol": null
+   "eol": "icinga"
   },
   {
    "id": "nagios-core",
@@ -5509,7 +5509,7 @@
    "lot": null,
    "depot": null,
    "paquet": null,
-   "eol": null
+   "eol": "checkmk"
   },
   {
    "id": "librenms",
@@ -5621,7 +5621,7 @@
    "lot": null,
    "depot": "centreon/centreon",
    "paquet": null,
-   "eol": null
+   "eol": "centreon"
   },
   {
    "id": "prometheus-node-exporter",
@@ -5663,7 +5663,7 @@
    "lot": null,
    "depot": "influxdata/telegraf",
    "paquet": null,
-   "eol": null
+   "eol": "telegraf"
   },
   {
    "id": "collectd",
@@ -5719,7 +5719,7 @@
    "lot": 59,
    "depot": "jaegertracing/jaeger",
    "paquet": null,
-   "eol": null
+   "eol": "jaeger"
   },
   {
    "id": "zipkin",
@@ -5761,7 +5761,7 @@
    "lot": 59,
    "depot": "grafana/loki",
    "paquet": null,
-   "eol": null
+   "eol": "grafana-loki"
   },
   {
    "id": "promtail-deprecie",
@@ -5803,7 +5803,7 @@
    "lot": null,
    "depot": "fluent/fluent-bit",
    "paquet": null,
-   "eol": null
+   "eol": "fluent-bit"
   },
   {
    "id": "fluentd",
@@ -5859,7 +5859,7 @@
    "lot": null,
    "depot": "opensearch-project/OpenSearch",
    "paquet": null,
-   "eol": null
+   "eol": "opensearch"
   },
   {
    "id": "opensearch-dashboards",
@@ -5887,7 +5887,7 @@
    "lot": null,
    "depot": "Graylog2/graylog2-server",
    "paquet": null,
-   "eol": null
+   "eol": "graylog"
   },
   {
    "id": "wazuh",
@@ -6069,7 +6069,7 @@
    "lot": 60,
    "depot": "cachethq/cachet",
    "paquet": "packagist:cachethq/cachet",
-   "eol": null
+   "eol": "cachet"
   },
   {
    "id": "statping-ng",
@@ -6167,7 +6167,7 @@
    "lot": null,
    "depot": "wireshark/wireshark",
    "paquet": null,
-   "eol": null
+   "eol": "wireshark"
   },
   {
    "id": "tshark",
@@ -6797,7 +6797,7 @@
    "lot": 61,
    "depot": "hashicorp/vault",
    "paquet": null,
-   "eol": null
+   "eol": "hashicorp-vault"
   },
   {
    "id": "openbao",
@@ -6811,7 +6811,7 @@
    "lot": 61,
    "depot": "openbao/openbao",
    "paquet": null,
-   "eol": null
+   "eol": "openbao"
   },
   {
    "id": "infisical-open-source-core",
@@ -7049,7 +7049,7 @@
    "lot": null,
    "depot": "Cisco-Talos/clamav",
    "paquet": null,
-   "eol": null
+   "eol": "clamav"
   },
   {
    "id": "yara",
@@ -7231,7 +7231,7 @@
    "lot": null,
    "depot": "saltstack/salt",
    "paquet": null,
-   "eol": null
+   "eol": "salt"
   },
   {
    "id": "puppet-open-source",
@@ -7245,7 +7245,7 @@
    "lot": null,
    "depot": null,
    "paquet": "gem:puppet",
-   "eol": null
+   "eol": "puppet"
   },
   {
    "id": "chef-infra-community",
@@ -7273,7 +7273,7 @@
    "lot": 62,
    "depot": "cfengine/core",
    "paquet": null,
-   "eol": null
+   "eol": "cfengine"
   },
   {
    "id": "terraform",
@@ -7287,7 +7287,7 @@
    "lot": null,
    "depot": "hashicorp/terraform",
    "paquet": null,
-   "eol": null
+   "eol": "terraform"
   },
   {
    "id": "opentofu",
@@ -7301,7 +7301,7 @@
    "lot": null,
    "depot": "opentofu/opentofu",
    "paquet": null,
-   "eol": null
+   "eol": "opentofu"
   },
   {
    "id": "pulumi",
@@ -7385,7 +7385,7 @@
    "lot": 62,
    "depot": "theforeman/foreman",
    "paquet": null,
-   "eol": null
+   "eol": "foreman"
   },
   {
    "id": "katello",
@@ -7637,7 +7637,7 @@
    "lot": 63,
    "depot": "apache/airflow",
    "paquet": null,
-   "eol": null
+   "eol": "apache-airflow"
   },
   {
    "id": "prefect",
@@ -7861,7 +7861,7 @@
    "lot": 64,
    "depot": "mattermost/mattermost",
    "paquet": null,
-   "eol": null
+   "eol": "mattermost"
   },
   {
    "id": "rocketchat-community",
@@ -7875,7 +7875,7 @@
    "lot": 64,
    "depot": "RocketChat/Rocket.Chat",
    "paquet": null,
-   "eol": null
+   "eol": "rocket-chat"
   },
   {
    "id": "zulip",
@@ -8001,7 +8001,7 @@
    "lot": 64,
    "depot": null,
    "paquet": null,
-   "eol": null
+   "eol": "bigbluebutton"
   },
   {
    "id": "galene",
@@ -8155,7 +8155,7 @@
    "lot": 65,
    "depot": "RotherOSS/otobo",
    "paquet": null,
-   "eol": null
+   "eol": "otobo"
   },
   {
    "id": "znuny",
@@ -8281,7 +8281,7 @@
    "lot": 66,
    "depot": "redmine/redmine",
    "paquet": null,
-   "eol": null
+   "eol": "redmine"
   },
   {
    "id": "trac",
@@ -8491,7 +8491,7 @@
    "lot": 67,
    "depot": "wikimedia/mediawiki",
    "paquet": null,
-   "eol": null
+   "eol": "mediawiki"
   },
   {
    "id": "twiki",
@@ -8757,7 +8757,7 @@
    "lot": null,
    "depot": null,
    "paquet": "nix:postfix",
-   "eol": null
+   "eol": "postfix"
   },
   {
    "id": "exim",
@@ -8771,7 +8771,7 @@
    "lot": null,
    "depot": "Exim/exim",
    "paquet": null,
-   "eol": null
+   "eol": "exim"
   },
   {
    "id": "opensmtpd",
@@ -8799,7 +8799,7 @@
    "lot": null,
    "depot": "dovecot/core",
    "paquet": null,
-   "eol": null
+   "eol": "dovecot"
   },
   {
    "id": "rspamd",
@@ -9009,7 +9009,7 @@
    "lot": 70,
    "depot": "contao/contao",
    "paquet": null,
-   "eol": null
+   "eol": "contao"
   },
   {
    "id": "october-cms-community",
@@ -9037,7 +9037,7 @@
    "lot": 71,
    "depot": "strapi/strapi",
    "paquet": null,
-   "eol": null
+   "eol": "strapi"
   },
   {
    "id": "directus",
@@ -9107,7 +9107,7 @@
    "lot": 71,
    "depot": "wagtail/wagtail",
    "paquet": null,
-   "eol": null
+   "eol": "wagtail"
   },
   {
    "id": "mezzanine",
@@ -9135,7 +9135,7 @@
    "lot": 71,
    "depot": "plone/Products.CMFPlone",
    "paquet": null,
-   "eol": null
+   "eol": "plone"
   },
   {
    "id": "zope",
@@ -9331,7 +9331,7 @@
    "lot": 73,
    "depot": "odoo/odoo",
    "paquet": null,
-   "eol": "odoo"
+   "eol": null
   },
   {
    "id": "tryton",
@@ -9527,7 +9527,7 @@
    "lot": 74,
    "depot": "magento/magento2",
    "paquet": null,
-   "eol": null
+   "eol": "magento"
   },
   {
    "id": "woocommerce",
@@ -9583,7 +9583,7 @@
    "lot": 75,
    "depot": "Sylius/Sylius",
    "paquet": null,
-   "eol": null
+   "eol": "sylius"
   },
   {
    "id": "shopware-community",
@@ -9597,7 +9597,7 @@
    "lot": 75,
    "depot": "shopware/shopware",
    "paquet": null,
-   "eol": null
+   "eol": "shopware"
   },
   {
    "id": "bagisto",
@@ -9807,7 +9807,7 @@
    "lot": null,
    "depot": "git/git",
    "paquet": null,
-   "eol": null
+   "eol": "git"
   },
   {
    "id": "gitea",
@@ -9835,7 +9835,7 @@
    "lot": null,
    "depot": null,
    "paquet": "nix:forgejo",
-   "eol": null
+   "eol": "forgejo"
   },
   {
    "id": "gitlab-community-edition",
@@ -9933,7 +9933,7 @@
    "lot": 77,
    "depot": "GerritCodeReview/gerrit",
    "paquet": null,
-   "eol": null
+   "eol": "gerrit"
   },
   {
    "id": "review-board",
@@ -10017,7 +10017,7 @@
    "lot": 78,
    "depot": "goharbor/harbor",
    "paquet": null,
-   "eol": null
+   "eol": "harbor"
   },
   {
    "id": "distribution-registry",
@@ -10059,7 +10059,7 @@
    "lot": 78,
    "depot": "sonatype/nexus-public",
    "paquet": null,
-   "eol": null
+   "eol": "nexus"
   },
   {
    "id": "jfrog-artifactory-oss-legacy",
@@ -10101,7 +10101,7 @@
    "lot": null,
    "depot": "SonarSource/sonarqube",
    "paquet": null,
-   "eol": null
+   "eol": "sonarqube-community"
   },
   {
    "id": "sonarlint",
@@ -10199,7 +10199,7 @@
    "lot": 78,
    "depot": "eslint/eslint",
    "paquet": null,
-   "eol": null
+   "eol": "eslint"
   },
   {
    "id": "prettier",
@@ -10353,7 +10353,7 @@
    "lot": 80,
    "depot": "renovatebot/renovate",
    "paquet": null,
-   "eol": null
+   "eol": "renovate"
   },
   {
    "id": "dependabot-service-github",
@@ -11193,7 +11193,7 @@
    "lot": 85,
    "depot": "NixOS/nix",
    "paquet": null,
-   "eol": null
+   "eol": "nix"
   },
   {
    "id": "gnu-guix",
@@ -11781,7 +11781,7 @@
    "lot": 90,
    "depot": null,
    "paquet": "nix:kdePackages.plasma-workspace",
-   "eol": null
+   "eol": "kde-plasma"
   },
   {
    "id": "gnome",
@@ -12089,7 +12089,7 @@
    "lot": null,
    "depot": "notepad-plus-plus/notepad-plus-plus",
    "paquet": null,
-   "eol": null
+   "eol": "notepad-plus-plus"
   },
   {
    "id": "jellyfin",
@@ -12425,7 +12425,7 @@
    "lot": 98,
    "depot": null,
    "paquet": "nix:ffmpeg",
-   "eol": null
+   "eol": "ffmpeg"
   },
   {
    "id": "handbrake",
@@ -12887,7 +12887,7 @@
    "lot": 106,
    "depot": "mautic/mautic",
    "paquet": "packagist:mautic/core",
-   "eol": null
+   "eol": "mautic"
   },
   {
    "id": "phplist",
@@ -13251,7 +13251,7 @@
    "lot": 109,
    "depot": null,
    "paquet": "maven:org.apache.pulsar:pulsar-broker",
-   "eol": null
+   "eol": "apache-pulsar"
   },
   {
    "id": "rabbitmq",
@@ -13279,7 +13279,7 @@
    "lot": 109,
    "depot": null,
    "paquet": "maven:org.apache.activemq:activemq-broker",
-   "eol": null
+   "eol": "apache-activemq"
   },
   {
    "id": "activemq-artemis",
@@ -13293,7 +13293,7 @@
    "lot": 109,
    "depot": null,
    "paquet": "maven:org.apache.artemis:artemis-server",
-   "eol": null
+   "eol": "apache-artemis"
   },
   {
    "id": "apache-rocketmq",
@@ -13545,7 +13545,7 @@
    "lot": 113,
    "depot": null,
    "paquet": "pypi:apache-flink",
-   "eol": null
+   "eol": "apache-flink"
   },
   {
    "id": "apache-spark",
@@ -13559,7 +13559,7 @@
    "lot": 113,
    "depot": "apache/spark",
    "paquet": "pypi:pyspark",
-   "eol": null
+   "eol": "apache-spark"
   },
   {
    "id": "apache-beam",
@@ -13615,7 +13615,7 @@
    "lot": 114,
    "depot": null,
    "paquet": "maven:org.apache.nifi:nifi-framework-core",
-   "eol": null
+   "eol": "apache-nifi"
   },
   {
    "id": "apache-seatunnel",
@@ -13853,7 +13853,7 @@
    "lot": 118,
    "depot": "dbt-labs/dbt-core",
    "paquet": "pypi:dbt-core",
-   "eol": null
+   "eol": "dbt-core"
   },
   {
    "id": "sqlmesh",
@@ -14987,7 +14987,7 @@
    "lot": 135,
    "depot": null,
    "paquet": "nix:libreoffice",
-   "eol": null
+   "eol": "libreoffice"
   },
   {
    "id": "apache-openoffice",
@@ -15239,7 +15239,7 @@
    "lot": 139,
    "depot": "jekyll/jekyll",
    "paquet": "gem:jekyll",
-   "eol": null
+   "eol": "jekyll"
   },
   {
    "id": "zola",
@@ -15295,7 +15295,7 @@
    "lot": 140,
    "depot": "meilisearch/meilisearch",
    "paquet": "nix:meilisearch",
-   "eol": null
+   "eol": "meilisearch"
   },
   {
    "id": "typesense",
@@ -15337,7 +15337,7 @@
    "lot": 141,
    "depot": null,
    "paquet": "maven:org.apache.solr:solr-core",
-   "eol": null
+   "eol": "solr"
   },
   {
    "id": "elasticsearch-license-changed",
@@ -18221,7 +18221,7 @@
    "lot": 187,
    "depot": null,
    "paquet": "nix:metabase",
-   "eol": null
+   "eol": "metabase"
   },
   {
    "id": "apache-superset",
@@ -18305,7 +18305,7 @@
    "lot": 188,
    "depot": null,
    "paquet": null,
-   "eol": null
+   "eol": "kibana"
   },
   {
    "id": "openobserve",

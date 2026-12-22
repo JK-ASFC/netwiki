@@ -164,6 +164,8 @@ if (erreurs.length) {
   for (const [err, noms] of parErreur) md += `- ${err} : ${noms.slice(0, 12).join(', ')}${noms.length > 12 ? ` et ${noms.length - 12} autres` : ''}\n`;
   md += `\n</details>\n\n`;
 }
+const avertis = resultats.filter((r) => r.avertissement);
+if (avertis.length) md += `<details><summary>Fin de support non lue (${avertis.length})</summary>\n\n${avertis.map((r) => `- ${r.nom} : ${r.avertissement}`).join('\n')}\n\n</details>\n\n`;
 if (sansSource.length) md += `<details><summary>Services sans source de version (${sansSource.length})</summary>\n\n${sansSource.map((s) => s.nom).join(', ')}\n\n</details>\n\n`;
 md += nouveautes.length
   ? `L'agent IA prépare une demande de fusion avec les mises à jour des fiches concernées (si la clé de l'agent est configurée). Rien n'est publié sans validation de JK-ASFC.\n`
