@@ -118,7 +118,7 @@ Alloy décrit un **graphe de composants** reliés par leurs références (`forwa
 | `pyroscope.*` | Profilage continu | `pyroscope.scrape`, `pyroscope.write` |
 | Utilitaires | Divers | `local.file_match`, `remote.http`, `declare` (composants personnalisés), `livedebugging` |
 
-Interface de débogage : `http://localhost:12345` (graphe des composants et leurs données, *live debugging*). Conversion : `alloy convert --source-format=promtail promtail.yaml -o config.alloy` (aussi `prometheus`, `static`, `otelcol`). Validation : `alloy fmt config.alloy` et `alloy run --dry-run`.
+Interface de débogage : `http://localhost:12345` (graphe des composants et leurs données, *live debugging*). Conversion : `alloy convert --source-format=promtail promtail.yaml -o config.alloy` (aussi `prometheus`, `static`, `otelcol`). Validation : `alloy fmt config.alloy` et `alloy validate config.alloy`.
 
 <!-- CAPTURE: Grafana Alloy — interface de débogage, graphe des composants | _assets/alloy-ui.png -->
 

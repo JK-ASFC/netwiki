@@ -1,0 +1,13 @@
+{
+  "apt": { "without-new-pkgs": "Forme négative acceptée par APT de --with-new-pkgs (apt-get(8))" },
+  "dnf": {
+    "add-repo": "dnf config-manager, extension dnf-plugins-core (DNF 4)",
+    "from-repofile": "dnf config-manager addrepo (DNF 5)"
+  },
+  "docker": { "only-severity": "Extension docker scout" },
+  "git": { "invert-paths": "Outil séparé git-filter-repo" },
+  "ginkgo": { "race": "Option de go test transmise par ginkgo", "cover": "Option de go test transmise par ginkgo" },
+  "ipa": { "ca-renewal-master-server": "ipa config-mod : option déclarée par le serveur FreeIPA (schéma distant)" },
+  "node": { "env-file": "Depuis Node.js 20.6 ; la référence porte sur Node.js 18" },
+  "vlc": { "rtsp-tcp": "Module live555 de VLC, paquet séparé" }
+}

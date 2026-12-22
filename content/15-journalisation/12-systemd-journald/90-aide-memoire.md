@@ -15,7 +15,7 @@ journalctl -f                      # suivre en direct ; -f -u nginx pour une uni
 journalctl -u nginx.service        # par unité (joker : -u 'ssh*') ; plusieurs -u cumulables
 journalctl -k                      # noyau (dmesg) ; -b amorçage courant, -b -1 précédent, --list-boots
 journalctl -p err                  # priorité >= err ; -p warning..notice pour une plage
-journalctl -g "Failed|refused"     # grep (regex) ; --case-sensitive=false par défaut
+journalctl -g "Failed|refused"     # grep (regex) ; --case-sensitive=yes|no pour forcer
 journalctl _SYSTEMD_UNIT=sshd.service _PID=1234    # filtres par champ (ET logique)
 journalctl /usr/sbin/sshd          # par exécutable
 journalctl --since "-1h" --until now ; journalctl --since "2026-11-25 08:00"

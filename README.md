@@ -19,10 +19,6 @@ NetWiki est gratuit, libre et sans publicité. Il est rédigé, vérifié et mai
 
 Vous pouvez aussi mettre une ⭐ au dépôt, signaler une erreur ou proposer un article dans les [Issues](https://github.com/JK-ASFC/netwiki/issues). Dans le logiciel, le bouton ♥ de la barre de titre (ou *Soutenir* en bas du panneau latéral) ouvre la même page, dans votre navigateur, uniquement quand vous cliquez.
 
-## Mises à jour
-
-Les mises à jour sont facultatives et nécessitent votre accord explicite. Vous pouvez les déclencher depuis l'application via le bouton dans la barre de titre ou en bas du panneau latéral (*Soutenir*), ou vérifier manuellement les nouvelles versions du logiciel dans *Paramètres → Mises à jour* (depuis les [Releases GitHub](https://github.com/JK-ASFC/netwiki/releases)). Le contenu du wiki est également mis à jour automatiquement si vous l'avez accepté, via des paquets hebdomadaires.
-
 ## Licence, propriété et confidentialité
 
 - **Licence MIT** — Copyright © 2026 **JK-ASFC** ([LICENSE](LICENSE)) : utilisation, modification et redistribution libres, à condition de conserver la mention de copyright et la licence. L'attribution est vérifiée au démarrage et affichée dans *Paramètres → À propos*.
@@ -173,6 +169,9 @@ Plus un guide d'utilisation (`content/00-bienvenue.md`) et la **feuille de route
 - **Éditeur Markdown** (CodeMirror) avec aperçu en direct, barre d'outils, métadonnées (titre, description, étiquettes, icône), collage d'images, modèles d'articles.
 - Rendu riche : coloration syntaxique (dont `named.conf`, `dhcpd.conf`, FreeRADIUS, Cisco IOS), encadrés `> [!NOTE]`, diagrammes **Mermaid**, liens wiki `[[Titre]]`, tableaux, table des matières flottante.
 - Gestion du contenu : créer, renommer, dupliquer, déplacer (glisser-déposer), supprimer (corbeille du système), propriétés de dossiers (icône, couleur), export **PDF**.
+- **Exemples personnalisés** : votre domaine et votre réseau remplacent `corp.exemple.fr` et `10.0.x.x` dans les commandes affichées et copiées, sans modifier les articles.
+- **Fiabilité affichée** : date, version et source du dernier contrôle de l'article, ou « Pas encore vérifié ».
+- **Version web installable et hors ligne** : après la première visite, le wiki complet s'ouvre sans connexion.
 - Les modifications faites hors de l'application (éditeur de texte, `git pull`) sont détectées et rechargées.
 
 ## Développement
@@ -184,6 +183,10 @@ npm install
 npm start            # construit le renderer (esbuild) et lance l'application
 npm run watch        # reconstruit le renderer à chaque modification (relancer ensuite l'application)
 npm run validate     # vérifie tout le contenu : liens cassés, langages de code, diagrammes Mermaid, icônes
+npm run commandes    # compare les options citées aux options réelles des outils
+npm test             # tests unitaires
+npm run test:app     # parcours de l'application réelle (recherche, éditeur, favoris, copie…)
+npm run test:web     # version web : installation, hors ligne, mise à jour
 ```
 
 > Sous npm 11+, les scripts d'installation peuvent être bloqués : si `node_modules/electron/dist` est vide, lancer `node node_modules/electron/install.js`.
@@ -198,7 +201,8 @@ src/js/            renderer : app, store, recherche (MiniSearch), Markdown (mark
 src/css/           thèmes, mise en page, rendu des articles, éditeur
 content/           contenu livré (copié dans le dossier de données au premier lancement)
 build/icon.png     icône (npm run icon pour la régénérer)
-scripts/           génération d'icône, validation du contenu, captures d'écran de test
+scripts/           génération d'icône, contrôles du contenu (validation, commandes, doublons), captures d'écran de test
+tests/             tests unitaires, de l'application et de la version web
 ```
 
 ## Construire les installateurs

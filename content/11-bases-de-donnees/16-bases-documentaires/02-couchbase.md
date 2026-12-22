@@ -36,4 +36,44 @@ CREATE INDEX idx_site ON inventaire(site);
 SELECT nom, site FROM inventaire WHERE type = "commutateur" AND site = "paris" LIMIT 10;
 ```
 
-Console web : `http://<hôte>:8091` ([[05-interface-graphique|interfaces graphiques]]). Commandes : [[90-aide-memoire|aide-mémoire]].
+Console web : `http://<hôte>:8091` ([[05-interface-graphique|interfaces graphiques]]).
+
+## Limites de l'édition Community
+
+| Point | Community |
+| --- | --- |
+| Taille | 5 nœuds au plus, 4 cœurs par nœud |
+| Services | Trois combinaisons seulement : *data* ; *data, index, query* ; *data, index, query, search* |
+| Index | Pas de réplicas d'index |
+| Réplication entre sites (**XDCR**) | Réservée à l'édition Enterprise |
+| Droits par rôle (RBAC) | Réservés à l'édition Enterprise ; gestion de comptes simple en Community |
+| Correctifs | Moins de tests et pas de support éditeur |
+
+Ces limites changent selon les versions : relire la page « Editions » avant un déploiement.
+
+## Scopes et collections
+
+Un bucket contient des **scopes**, qui contiennent des **collections** : l'équivalent de schémas et de tables. Mieux vaut un bucket et plusieurs collections que beaucoup de buckets.
+
+```bash
+couchbase-cli collection-manage -c localhost -u Administrator -p "$MDP" --bucket inventaire --create-scope reseau
+couchbase-cli collection-manage -c localhost -u Administrator -p "$MDP" --bucket inventaire --create-collection reseau.equipements
+couchbase-cli collection-manage -c localhost -u Administrator -p "$MDP" --bucket inventaire --list-scopes
+```
+
+La création est asynchrone : dans un script, réessayer si la collection est refusée juste après la création du scope.
+
+```sql
+CREATE PRIMARY INDEX ON inventaire.reseau.equipements;
+SELECT e.nom, e.site FROM inventaire.reseau.equipements AS e WHERE e.site = "paris";
+```
+
+Un index primaire parcourt **tous** les documents : pratique pour explorer, trop lent en production. Créez un index par type de recherche, et contrôlez avec `EXPLAIN`.
+
+## Panne et maintenance
+
+- Avec un réplica, la perte d'un nœud ne perd pas de données : le basculement (*failover*) active les copies, puis un **rééquilibrage** les répartit de nouveau.
+- Le basculement automatique se règle avec `couchbase-cli setting-autofailover`. Désactivez-le (`--enable-auto-failover 0`) pendant une mise à jour, puis réactivez-le.
+- Après ajout ou retrait d'un nœud, rien n'est déplacé tant que `rebalance` n'a pas été lancé.
+
+Commandes : [[90-aide-memoire|aide-mémoire]].

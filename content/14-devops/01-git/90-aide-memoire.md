@@ -194,7 +194,6 @@ git config --global merge.conflictstyle zdiff3
 git config --global rebase.autosquash true
 git config --global push.autoSetupRemote true
 git config --global diff.algorithm histogram
-git config --global maintenance.auto false
 # Identité conditionnelle par répertoire (perso vs pro)
 git config --global includeIf.gitdir:~/pro/.path ~/pro/.gitconfig
 ```

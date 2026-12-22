@@ -1,6 +1,7 @@
-// Veille des versions des services documentés : GitHub (releases ou tags) et endoflife.date.
+// Veille des versions des services documentés : GitHub (releases ou tags), index de paquets et endoflife.date.
 //   node scripts/veille.mjs   (GITHUB_TOKEN recommandé : 5 000 requêtes/h au lieu de 60)
-// Entrée  : docs/catalogue/suivi.json (champs depot = « propriétaire/dépôt », eol = produit endoflife.date)
+// Entrée  : docs/catalogue/suivi.json (champs depot = « propriétaire/dépôt », paquet = « registre:nom »,
+//           voir versions-paquets.mjs, eol = produit endoflife.date)
 // État    : $VEILLE_ETAT (par défaut .veille/etat.json) — dernière version vue de chaque service
 // Sorties : .veille/rapport.md (rapport lisible), .veille/nouveautes.json (pour l'agent IA), état mis à jour
 // Le premier passage enregistre les versions de référence sans rien signaler.
@@ -8,6 +9,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { cmp, depuisPaquet, registre } from './versions-paquets.mjs';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const outDir = path.join(root, '.veille');
@@ -23,8 +25,8 @@ const premier = Object.keys(etat).length === 0;
 const vus = new Set();
 const MAX = Number(process.env.VEILLE_MAX) || Infinity; // tests : limiter le nombre de sources
 const sources = suivi.services.filter((s) => {
-  if (s.statut === 'a-faire' || (!s.depot && !s.eol)) return false;
-  const k = `${s.depot || ''}|${s.eol || ''}`;
+  if (s.statut === 'a-faire' || (!s.depot && !s.eol && !s.paquet)) return false;
+  const k = `${s.depot || ''}|${s.eol || ''}|${s.paquet || ''}`;
   if (vus.has(k)) return false;
   vus.add(k);
   return true;
@@ -35,13 +37,6 @@ const gh = (url) =>
     headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'NetWiki-veille', ...(TOKEN ? { Authorization: `Bearer ${TOKEN}` } : {}) },
   });
 
-/** Compare deux versions « v1.2.10 », « release_3_2_7 », « V_9_9_P1 » (> 0 si a > b). */
-function cmp(a, b) {
-  const pa = String(a).match(/\d+/g)?.map(Number) || [];
-  const pb = String(b).match(/\d+/g)?.map(Number) || [];
-  for (let i = 0; i < Math.max(pa.length, pb.length); i++) if ((pa[i] || 0) !== (pb[i] || 0)) return (pa[i] || 0) - (pb[i] || 0);
-  return 0;
-}
 const PRE = /(alpha|beta|rc|pre|preview|nightly|dev|snapshot|canary|insider|test)/i;
 
 async function depuisGitHub(depot) {
@@ -58,6 +53,15 @@ async function depuisGitHub(depot) {
   if (!tags.length) throw new Error(`aucune version publiée (${depot})`);
   const best = tags.sort(cmp).at(-1);
   return { version: best, date: '', url: `https://github.com/${depot}/releases/tag/${encodeURIComponent(best)}`, notes: '' };
+}
+
+/** Notes de version GitHub d'une version trouvée dans un registre (vide si l'étiquette porte un autre nom). */
+async function notesDe(depot, version) {
+  for (const tag of [`v${version}`, version]) {
+    const r = await gh(`/repos/${depot}/releases/tags/${encodeURIComponent(tag)}`).catch(() => null);
+    if (r?.ok) return String((await r.json()).body || '').slice(0, 6000);
+  }
+  return '';
 }
 
 async function depuisEol(produit) {
@@ -80,9 +84,22 @@ function drapeaux(notes) {
 }
 
 async function verifier(s) {
-  const res = { id: s.id, nom: s.nom, wiki: s.wiki };
+  const res = { id: s.id, nom: s.nom, wiki: s.wiki, depot: s.depot };
   try {
-    const g = s.depot ? await depuisGitHub(s.depot) : null;
+    // Registre de l'éditeur, sinon GitHub, sinon index d'une distribution.
+    const essais = [s.depot && (() => depuisGitHub(s.depot)), s.paquet && (() => depuisPaquet(s.paquet))].filter(Boolean);
+    if (registre(s.paquet)) essais.reverse();
+    let g = null;
+    let echec = null;
+    for (const essai of essais) {
+      try {
+        g = await essai();
+        break;
+      } catch (err) {
+        echec ||= err;
+      }
+    }
+    if (!g && !s.eol) throw echec;
     const e = s.eol ? await depuisEol(s.eol).catch((err) => (g ? { erreurEol: err.message } : Promise.reject(err))) : null;
     const v = g || e;
     Object.assign(res, { version: v.version, date: v.date || e?.date || '', url: v.url, notes: v.notes || '', finProche: e?.finProche || [] });
@@ -97,6 +114,7 @@ async function verifier(s) {
 const resultats = [];
 for (let i = 0; i < sources.length; i += 8) resultats.push(...(await Promise.all(sources.slice(i, i + 8).map(verifier))));
 
+const sansSource = suivi.services.filter((s) => s.statut !== 'a-faire' && !s.depot && !s.eol && !s.paquet);
 const nouveautes = [];
 const finsDeVie = [];
 const erreurs = [];
@@ -106,7 +124,10 @@ for (const r of resultats) {
     continue;
   }
   const avant = etat[r.id]?.version;
-  if (avant && avant !== r.version && cmp(r.version, avant) > 0) nouveautes.push({ ...r, ancienne: avant, drapeaux: drapeaux(r.notes) });
+  if (avant && avant !== r.version && cmp(r.version, avant) > 0) {
+    if (!r.notes && r.depot) r.notes = await notesDe(r.depot, r.version);
+    nouveautes.push({ ...r, ancienne: avant, drapeaux: drapeaux(r.notes) });
+  }
   for (const f of r.finProche) finsDeVie.push({ nom: r.nom, wiki: r.wiki, ...f });
   etat[r.id] = { version: r.version, date: r.date, vu: new Date().toISOString().slice(0, 10) };
 }
@@ -137,13 +158,19 @@ if (finsDeVie.length) {
 }
 if (erreurs.length) {
   md += `<details><summary>Sources en erreur (${erreurs.length})</summary>\n\n`;
-  for (const e of erreurs) md += `- ${e.nom} : ${e.erreur}\n`;
+  // Une même panne (index indisponible, quota GitHub) ne prend qu'une ligne.
+  const parErreur = new Map();
+  for (const e of erreurs) parErreur.set(e.erreur, [...(parErreur.get(e.erreur) || []), e.nom]);
+  for (const [err, noms] of parErreur) md += `- ${err} : ${noms.slice(0, 12).join(', ')}${noms.length > 12 ? ` et ${noms.length - 12} autres` : ''}\n`;
   md += `\n</details>\n\n`;
 }
+const avertis = resultats.filter((r) => r.avertissement);
+if (avertis.length) md += `<details><summary>Fin de support non lue (${avertis.length})</summary>\n\n${avertis.map((r) => `- ${r.nom} : ${r.avertissement}`).join('\n')}\n\n</details>\n\n`;
+if (sansSource.length) md += `<details><summary>Services sans source de version (${sansSource.length})</summary>\n\n${sansSource.map((s) => s.nom).join(', ')}\n\n</details>\n\n`;
 md += nouveautes.length
   ? `L'agent IA prépare une demande de fusion avec les mises à jour des fiches concernées (si la clé de l'agent est configurée). Rien n'est publié sans validation de JK-ASFC.\n`
   : `Aucune nouvelle version depuis le dernier passage.\n`;
 fs.writeFileSync(path.join(outDir, 'rapport.md'), md);
 
-console.log(`Veille : ${resultats.length} sources · ${nouveautes.length} nouvelle(s) version(s) · ${finsDeVie.length} fin(s) de support proche(s) · ${erreurs.length} erreur(s)`);
+console.log(`Veille : ${resultats.length} sources · ${nouveautes.length} nouvelle(s) version(s) · ${finsDeVie.length} fin(s) de support proche(s) · ${erreurs.length} erreur(s) · ${sansSource.length} service(s) sans source`);
 if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `nouveautes=${nouveautes.length}\npremier=${premier}\n`);

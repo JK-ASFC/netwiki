@@ -17,6 +17,7 @@ const COMMANDS = () => [
   { label: 'Basculer le thème clair / sombre', icon: 'sun-moon', run: () => actions.toggleTheme() },
   { label: 'Afficher / masquer le panneau latéral', icon: 'panel-left', kbd: 'Ctrl B', run: () => actions.toggleSidebar() },
   { label: 'Paramètres', icon: 'settings', kbd: 'Ctrl ,', run: () => actions.openSettings() },
+  { label: 'Adapter les exemples à mon domaine et à mon réseau', icon: 'replace', run: () => actions.openSettings('exemples') },
   { label: 'Ouvrir le dossier des données', icon: 'folder-open', run: () => actions.openDataDir() },
   { label: 'Recharger le wiki depuis le disque', icon: 'refresh-cw', run: () => actions.reload(true) },
   { label: 'Rechercher une mise à jour du logiciel', icon: 'app-window', run: () => actions.checkAppUpdate() },

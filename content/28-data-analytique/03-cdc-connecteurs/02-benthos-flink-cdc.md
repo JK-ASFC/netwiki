@@ -48,6 +48,17 @@ docker run --rm -v $PWD/connect.yaml:/connect.yaml docker.redpanda.com/redpandad
 - **Accusés de bout en bout** : un message n'est validé à la source qu'une fois écrit en sortie — pas de perte sans disque intermédiaire.
 - Entrées et sorties très nombreuses : Kafka, NATS, MQTT, AMQP, HTTP, S3, bases SQL, Redis, fichiers ; métriques Prometheus sur `:4195/metrics`.
 
+### Composants par famille
+
+| Catégorie | Exemples |
+| --- | --- |
+| **Entrées** | `kafka_franz`, `amqp_1`/`amqp_0_9` (RabbitMQ), `nats_jetstream`, `mqtt`, `redis_streams`, `http_server`, `http_client`, `sql_select`, `file`, `aws_s3`, `gcp_pubsub`, `generate` |
+| **Processeurs** | `mapping` (Bloblang), `branch`, `cache`, `dedupe`, `group_by`, `split`/`archive`, `schema_registry_decode`, `jq`, `workflow`, `rate_limit`, `catch`/`try` |
+| **Sorties** | `kafka_franz`, `elasticsearch`, `sql_insert`, `nats`, `mqtt`, `redis_hash`, `aws_s3`, `http_client`, `drop`, `reject`, `switch` (routage), `broker` (fan-out) |
+| **Caches / ressources** | `redis`, `memory`, `sql` — pour la déduplication, l'agrégation, les jointures |
+
+Plusieurs pipelines dans un même processus : `rpk connect streams ./pipelines/*.yaml` (API pour ajouter ou retirer un flux à chaud). Tests unitaires des transformations : `rpk connect test ./...`.
+
 ## Flink CDC
 
 **Flink CDC** capture les changements des bases (MySQL, PostgreSQL, Oracle, SQL Server, MongoDB, TiDB…) **directement dans Flink**, sans Kafka ni Kafka Connect. Il combine instantané initial parallèle sans verrou et lecture du journal, avec la garantie « exactement une fois » de Flink.

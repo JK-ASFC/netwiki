@@ -105,4 +105,4 @@ traffic_logstats -f /var/log/trafficserver/access.log           # statistiques d
 traffic_server -C verify_config    # vérifier la configuration
 ```
 
-Taux de succès du cache : `proxy.process.http.cache_hit_ratio` (via `traffic_ctl metric get`). Commandes : [[90-aide-memoire|aide-mémoire]].
+Succès du cache : `traffic_top`, ou `traffic_ctl metric match proxy.process.http.transaction_counts.hit`. Commandes : [[90-aide-memoire|aide-mémoire]].

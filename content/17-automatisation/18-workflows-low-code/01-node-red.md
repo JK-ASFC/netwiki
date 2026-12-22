@@ -7,6 +7,17 @@ icon: info
 
 **Node-RED** relie des **nœuds** par glisser-déposer pour transformer et router des messages : capteurs MQTT ([[05-mosquitto/01-presentation-configuration|Mosquitto]]), API HTTP, bases de données, fichiers, commandes système. Très utilisé en IoT, domotique, supervision industrielle et pour des intégrations rapides. Pour des workflows métier avec de nombreuses applications SaaS, voir aussi [[05-ia-productivite/06-n8n|n8n]] et [[02-huginn-activepieces-windmill|Activepieces]].
 
+## Concepts
+
+| Notion | Rôle |
+| --- | --- |
+| **Nœud** | Une brique : entrée (`mqtt in`, `inject`, `http in`), traitement (`function`, `change`, `switch`), sortie (`mqtt out`, `debug`, `http response`) |
+| **Flux** (*flow*) | Un onglet de nœuds câblés ensemble |
+| **Message** (`msg`) | Objet qui circule entre nœuds ; charge utile dans `msg.payload`, topic dans `msg.topic` |
+| **Câble** | Relie une sortie à une (ou plusieurs) entrée(s) |
+| **Contexte** | Mémoire persistante : `context` (nœud), `flow` (onglet), `global` (instance) |
+| **Palette** | Catalogue des types de nœuds installés (extensible depuis la bibliothèque) |
+
 ## Installation
 
 ```bash
@@ -34,11 +45,47 @@ credentialSecret: process.env.NODE_RED_CREDENTIAL_SECRET,
 
 Sans `adminAuth`, n'importe qui accédant au port 1880 peut exécuter du code sur le serveur (nœuds *exec* et *function*).
 
+## Nœuds de base
+
+| Nœud | Usage |
+| --- | --- |
+| `inject` | Déclencher un flux (bouton, périodique, au démarrage) |
+| `debug` | Afficher `msg` dans le panneau de débogage |
+| `function` | Code JavaScript (`return msg;`) pour une logique sur mesure |
+| `change` | Modifier des propriétés de `msg` sans code (set, move, delete, jsonata) |
+| `switch` | Router selon une condition |
+| `template` | Mettre en forme (Mustache) |
+| `http in` / `http response` / `http request` | Créer une API ou appeler une API |
+| `mqtt in` / `mqtt out` | S'abonner / publier sur un courtier MQTT |
+| `exec` | Lancer une commande système |
+| `link in`/`link out` | Relier des flux entre onglets |
+
+## Palette : installer des nœuds
+
+```bash
+# Depuis l'interface : menu → « Manage palette » → onglet Install
+# ou en ligne de commande, dans le dossier de données :
+cd ~/.node-red && npm install node-red-dashboard node-red-contrib-home-assistant-websocket
+sudo systemctl restart nodered
+```
+
+Nœuds très utilisés : **node-red-dashboard** (tableau de bord web `/ui`, ou **Dashboard 2.0**), `node-red-contrib-home-assistant-websocket`, nœuds Modbus, SNMP, Telegram, e-mail, InfluxDB, PostgreSQL. L'IoT se câble typiquement ainsi : [[33-materiel-iot/06-zigbee-zwave/01-zigbee2mqtt-zwavejs|Zigbee2MQTT]] → MQTT → Node-RED (logique) → tableau de bord ou Home Assistant.
+
 ## Exemple de flux
 
 `mqtt in` (topic `usine/+/temperature`) → `change` (extraire la valeur) → `switch` (> 60 °C) → `http request` vers un webhook d'alerte (Teams, [[17-stackstorm/01-presentation-installation|StackStorm]]) ; en parallèle `influxdb out` vers [[10-influxdb/01-presentation-installation|InfluxDB]] pour les graphiques Grafana.
 
 Flux enregistrés dans `~/.node-red/flows.json` : sauvegarder ce fichier, `flows_cred.json` et `settings.js`, ou activer les **projets** (dépôt Git).
+
+## Dépannage
+
+| Symptôme | Cause | Solution |
+| --- | --- | --- |
+| Identifiants des nœuds perdus après restauration | `credentialSecret` manquant/différent | Restaurer la même clé dans `settings.js` |
+| Nœud absent après import d'un flux | Nœud de palette non installé | *Manage palette* → installer le `node-red-contrib-…` |
+| `mqtt in` reste « connecting » | Courtier injoignable, identifiants, TLS | Vérifier le courtier ([[12-recherche-messages/05-mosquitto/02-ponts-exploitation\|Mosquitto]]), port 1883/8883 |
+| Éditeur inaccessible | Service arrêté, port, lié à 127.0.0.1 | `systemctl status nodered`, reverse proxy |
+| Flux qui boucle / fuite mémoire | Câblage récursif, contexte non borné | Panneau de débogage, revoir les `function`/contexte |
 
 <!-- CAPTURE: Node-RED — éditeur de flux | _assets/node-red-editeur.png -->
 

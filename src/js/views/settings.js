@@ -4,10 +4,12 @@ import { $, $$, confirmDialog, esc, modal, toast } from '../ui.js';
 import { COLORS } from '../dialogs.js';
 import { actions, api, state } from '../state.js';
 import { openAbout } from '../legal.js';
+import { lireDomaine, lireReseau } from '../exemples.js';
 import { contentDate, setUpdateNotifications } from '../updates.js';
 
-export function openSettings() {
+export function openSettings(section) {
   const s = state.settings;
+  const ex = s.exemples || {};
   const themeBtn = (v, label, ic) => `<button data-theme-v="${v}" class="${s.theme === v ? 'on' : ''}">${icon(ic, 14)}${label}</button>`;
   modal({
     title: 'Paramètres',
@@ -28,6 +30,14 @@ export function openSettings() {
         <label class="toggle"><input type="checkbox" id="st-fx" ${s.effects !== false ? 'checked' : ''}><span></span></label></div></div>
       <div class="field"><div class="row"><div class="grow"><label>Écran de démarrage</label><div class="hint">Logo et terminal animé à l'ouverture de NetWiki.</div></div>
         <label class="toggle"><input type="checkbox" id="st-splash" ${s.showSplash !== false ? 'checked' : ''}><span></span></label></div></div>
+      <div class="field" id="st-exemples"><label>Exemples personnalisés</label>
+        <div class="st-ex">
+          <span>Domaine interne</span><input class="input" id="st-ex-interne" value="${esc(ex.interne || '')}" placeholder="corp.exemple.fr" spellcheck="false" autocapitalize="off" aria-label="Domaine interne">
+          <span>Domaine public</span><input class="input" id="st-ex-public" value="${esc(ex.public || '')}" placeholder="exemple.fr" spellcheck="false" autocapitalize="off" aria-label="Domaine public">
+          <span>Réseau</span><input class="input" id="st-ex-reseau" value="${ex.reseau ? `${esc(ex.reseau)}.0.0/16` : ''}" placeholder="10.0.0.0/16" spellcheck="false" aria-label="Réseau"></div>
+        <div class="hint" id="st-ex-hint">Les commandes affichées et copiées utilisent vos valeurs. Laissez vide pour garder l'exemple. Les articles ne sont pas modifiés et rien n'est envoyé.</div></div>
+      ${api.pwa ? `<div class="field"><label>Application installée et hors ligne</label>
+        <div class="row"><div class="hint grow" id="st-pwa-hint" style="margin:0"></div><button class="btn sm" id="st-pwa" hidden>${icon('download', 15)}Installer NetWiki</button></div></div>` : ''}
       ${state.info.mobile && !state.info.hostedWeb ? `      <div class="field"><label>Mises à jour</label>
         <div class="row"><div class="grow"><b style="font-size:13px">Application</b><div class="hint" style="margin:0">Version installée : ${esc(state.info.version)}.${state.info.selfUpdate ? ' Téléchargée et vérifiée (signature de JK-ASFC) avant installation.' : ''}</div></div>
           <button class="btn sm" id="st-check-app">${icon('refresh-cw', 15)}Rechercher</button></div>
@@ -98,6 +108,35 @@ export function openSettings() {
         actions.saveSettings({ showToc: e.target.checked });
         actions.rerender();
       };
+      for (const [cle, lire] of [['interne', lireDomaine], ['public', lireDomaine], ['reseau', lireReseau]]) {
+        const champ = $(`#st-ex-${cle}`, b);
+        champ.onchange = () => {
+          const v = lire(champ.value);
+          champ.classList.toggle('invalide', v === null);
+          if (v === null) return toast(cle === 'reseau' ? 'Réseau invalide : indiquez par exemple 172.20.0.0/16' : 'Domaine invalide : indiquez par exemple corp.monsite.fr', 'error');
+          champ.value = v && cle === 'reseau' ? `${v}.0.0/16` : v;
+          actions.saveSettings({ exemples: { ...state.settings.exemples, [cle]: v } });
+          if (state.view.type !== 'edit') actions.rerender();
+        };
+      }
+      if (api.pwa) {
+        const etat = api.pwa.etat();
+        const bouton = $('#st-pwa', b);
+        bouton.hidden = etat !== 'possible';
+        bouton.onclick = async () => {
+          if (await api.pwa.installer()) toast('NetWiki est installé');
+          bouton.hidden = true;
+        };
+        api.pwa.horsLigne().then((ok) => {
+          $('#st-pwa-hint', b).textContent =
+            (ok ? 'Le wiki complet est enregistré dans ce navigateur : il fonctionne sans connexion. ' : 'Enregistrement du wiki pour l’utilisation hors ligne en cours, ou indisponible dans ce navigateur. ') +
+            (etat === 'manuelle' ? 'Pour l’installer : menu du navigateur, « Installer » ou « Sur l’écran d’accueil ».' : '');
+        });
+      }
+      if (section === 'exemples') requestAnimationFrame(() => {
+        $('#st-exemples', b).scrollIntoView({ block: 'center' });
+        $('#st-ex-interne', b).focus();
+      });
       $('#st-fx', b).onchange = (e) => {
         actions.saveSettings({ effects: e.target.checked });
         actions.applyAppearance();

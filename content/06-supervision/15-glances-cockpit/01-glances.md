@@ -93,11 +93,11 @@ port_1_description=Passerelle
 port_2_host=intranet.exemple.fr
 port_2_port=443
 web_1_url=https://intranet.exemple.fr/health
-web_1_rtt_warning=2
+web_1_rtt_warning=2000        ; en ms
 
 [folders]
 folder_1_path=/var/log
-folder_1_warning=2000000000
+folder_1_warning=2000          ; en Mo
 
 [influxdb2]
 host=influx.exemple.fr
@@ -105,7 +105,7 @@ port=8086
 protocol=https
 org=exemple
 bucket=supervision
-token=${INFLUX_TOKEN}
+token=JETON_INFLUXDB
 
 [prometheus]
 host=0.0.0.0

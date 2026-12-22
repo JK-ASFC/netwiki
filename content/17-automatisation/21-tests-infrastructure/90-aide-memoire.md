@@ -8,7 +8,7 @@ icon: terminal
 Explications : [[01-molecule-testinfra|Molecule et Testinfra]] · [[02-inspec-serverspec-kitchen|InSpec, Serverspec et Test Kitchen]].
 
 ```bash
-molecule init scenario -d docker ; molecule list ; molecule test ; molecule test --destroy=never ; molecule converge ; molecule idempotence
+molecule init scenario ; molecule list ; molecule test ; molecule test --destroy=never ; molecule converge ; molecule idempotence
 molecule verify ; molecule login -h debian12 ; molecule destroy ; molecule reset ; molecule test -s ha
 pytest -v --hosts=ssh://admin@srv-web-01 tests/ ; pytest --hosts=ansible://all --ansible-inventory=inventaire/prod tests/ ; pytest --connection=docker --hosts=conteneur tests/
 cinc-auditor init profile corp-socle ; cinc-auditor check corp-socle ; cinc-auditor exec corp-socle -t ssh://admin@hote --reporter json:res.json

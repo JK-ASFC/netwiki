@@ -1,6 +1,6 @@
 ---
 title: Stalwart et Maddy
-description: Serveurs de messagerie tout-en-un modernes en un seul binaire — Stalwart (Rust, AGPL) : SMTP, IMAP4, POP3, JMAP, ManageSieve, filtre antispam et antiphishing intégré, DKIM/SPF/DMARC/ARC/MTA-STS/DANE, stockage RocksDB/PostgreSQL/FoundationDB/S3, chiffrement, interface web d'administration, mode cluster, installation Docker et binaire, stalwart-cli ; et Maddy (Go, GPLv3) : MTA et serveur IMAP compact configuré par maddy.conf, maddyctl. Installation, configuration, DNS, migration et comparaison avec les suites à base de Postfix/Dovecot.
+description: Serveurs de messagerie tout-en-un modernes en un seul binaire — Stalwart (Rust, AGPL) : SMTP, IMAP4, POP3, JMAP, ManageSieve, filtre antispam et antiphishing intégré, DKIM/SPF/DMARC/ARC/MTA-STS/DANE, stockage RocksDB/PostgreSQL/FoundationDB/S3, chiffrement, interface web d'administration, mode cluster, installation Docker et binaire, stalwart-cli ; et Maddy (Go, GPLv3) : MTA et serveur IMAP compact configuré par maddy.conf, maddy. Installation, configuration, DNS, migration et comparaison avec les suites à base de Postfix/Dovecot.
 tags: [stalwart, maddy, messagerie, smtp, imap, jmap, dkim, rust, go]
 icon: mails
 ---
@@ -28,13 +28,7 @@ docker logs stalwart 2>&1 | grep -i 'administrator'      # mot de passe admin in
 - **Configuration** : interface web (`http://hôte:8080`) ou fichier TOML `/opt/stalwart/etc/config.toml` ; tout est modifiable à chaud via l'API d'administration.
 - **DNS** : comme tout serveur de messagerie — `A`/`PTR`, `MX`, **SPF**, **DKIM** (clé générée par Stalwart), **DMARC**, et idéalement **MTA-STS**/**TLSA (DANE)**. L'interface donne les enregistrements exacts.
 
-```bash
-# CLI d'administration (comptes, domaines, files, DKIM)
-stalwart-cli -u https://mail.corp.exemple.fr -c admin:MDP account create jk jk@corp.exemple.fr -p 'MotDePasse'
-stalwart-cli -u https://mail.corp.exemple.fr -c admin:MDP domain create corp.exemple.fr
-stalwart-cli -u https://mail.corp.exemple.fr -c admin:MDP queue list          # file d'attente SMTP
-stalwart-cli -u https://mail.corp.exemple.fr -c admin:MDP import messages jk /sauvegarde/Maildir   # migration
-```
+Comptes, domaines, clés DKIM et file d'attente se gèrent dans l'interface web. L'outil `stalwart-cli` couvre les mêmes tâches, mais sa syntaxe a changé selon les versions : se fier à `stalwart-cli --help` de la version installée.
 
 > [!NOTE]
 > Stalwart évolue vite (changements de format de configuration entre versions majeures). Épinglez une version précise, lisez les notes de mise à jour, et sauvegardez le dossier de données (ou la base externe) avant toute montée de version.
@@ -47,9 +41,9 @@ stalwart-cli -u https://mail.corp.exemple.fr -c admin:MDP import messages jk /sa
 sudo useradd -r -M -s /sbin/nologin maddy
 # Binaire officiel (releases GitHub) ou paquet de la distribution
 sudo maddy -config /etc/maddy/maddy.conf run        # premier plan (test) ; sinon service systemd fourni
-maddyctl creds create jk@corp.exemple.fr            # créer un identifiant
-maddyctl imap-acct create jk@corp.exemple.fr        # créer la boîte IMAP
-maddyctl imap-mboxes list jk@corp.exemple.fr
+maddy creds create jk@corp.exemple.fr            # créer un identifiant
+maddy imap-acct create jk@corp.exemple.fr        # créer la boîte IMAP
+maddy imap-mboxes list jk@corp.exemple.fr
 ```
 
 Le fichier `/etc/maddy/maddy.conf` déclare les hôtes (`$(hostname)`, `$(primary_domain)`), les points d'écoute (`smtp tcp://0.0.0.0:25`, `submission tls://0.0.0.0:465`, `imap tls://0.0.0.0:993`), le stockage (`imapsql`), TLS (`tls file …`) et la signature DKIM (`modify { dkim }`). Maddy convient à un serveur personnel ou d'équipe ; pour de l'antispam avancé, on l'associe à [[04-rspamd/01-presentation-installation|Rspamd]].

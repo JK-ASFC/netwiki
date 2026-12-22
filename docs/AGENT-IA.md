@@ -53,7 +53,8 @@ Les articles « Interface graphique » contiennent des emplacements invisibles `
 ## Coût et limites
 
 - Abonnement Pro/Max : les exécutions consomment le quota de l'abonnement ; API : facturation au nombre de jetons (un service complet rédigé ≈ quelques dizaines de milliers de jetons).
-- L'agent peut se tromper : la validation automatique contrôle la forme (liens, tableaux, code), **pas l'exactitude technique** — d'où la relecture obligatoire avant fusion.
+- L'agent peut se tromper : la validation contrôle la forme (liens, tableaux, code), les doublons et l'existence des options longues de plus de 400 outils, **pas toute l'exactitude technique** — d'où la relecture obligatoire avant fusion.
+- Les règles communes à tous les agents (workflow, autopilote local, sessions) sont dans [CLAUDE.md](../CLAUDE.md), lu automatiquement par Claude Code. Sur une branche `autopilot/` ou `agent/`, la vérification refuse tout fichier hors de `content/` et `docs/catalogue/`, un titre parasite (« ``` docs… ») et une section de README en double.
 - Durée maximale d'une exécution : 3 heures ; pour le catalogue, mieux vaut 3 à 10 services par demande de fusion.
 
 ## Alternative entièrement auto-hébergée

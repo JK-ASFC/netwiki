@@ -33,3 +33,53 @@ sudo cert-sync /etc/ssl/certs/ca-certificates.crt   # importer les CA du systèm
 1. Inventorier les dépendances Windows (registre, WCF serveur, WebForms, COM) avec l'**assistant de mise à niveau .NET** (`dotnet tool install -g upgrade-assistant`).
 2. Convertir le projet au format SDK, cibler `net8.0` ou plus récent, remplacer les API absentes.
 3. Publier en mode autonome pour Linux.
+
+## Applications web ASP.NET
+
+Les anciennes applications ASP.NET peuvent tourner derrière un serveur web, avec les paquets Debian et Ubuntu suivants :
+
+| Paquet | Usage |
+| --- | --- |
+| `mono-xsp4` | Petit serveur web de test |
+| `mono-fastcgi-server4` | Liaison FastCGI avec NGINX, lighttpd ou Apache |
+| `libapache2-mod-mono` | Module Apache |
+
+À réserver à une application interne en fin de vie, jamais à un nouveau service exposé.
+
+## Diagnostiquer
+
+```bash
+MONO_LOG_LEVEL=debug MONO_LOG_MASK=dll mono OutilAncien.exe     # bibliothèque native introuvable
+MONO_LOG_LEVEL=info MONO_LOG_MASK=asm mono OutilAncien.exe      # quels assemblages sont chargés, et d'où
+mono --debug OutilAncien.exe                                    # numéros de ligne dans les traces d'erreur
+mono --trace=N:System.Net OutilAncien.exe                       # appels d'un espace de noms
+monodis --assemblyref OutilAncien.exe                           # dépendances déclarées
+monodis --assembly OutilAncien.exe                              # nom et version
+```
+
+| Erreur | Cause probable |
+| --- | --- |
+| `System.DllNotFoundException` | Bibliothèque Windows appelée directement, ou bibliothèque Linux à installer |
+| `System.IO.FileNotFoundException` sur un assemblage | Fichier `.dll` manquant à côté du programme |
+| Échec de certificat TLS | Magasin de Mono vide : relancer `cert-sync` |
+| Échec de connexion TLS 1.2 | `MONO_TLS_PROVIDER=legacy` défini : cette pile s'arrête à TLS 1.0 |
+| `Could not load file or assembly System.Windows.Forms` | Installation partielle : prendre `mono-complete` |
+
+## Certificats
+
+```bash
+sudo certmgr -list -c -m Trust                                  # autorités reconnues par la machine
+sudo certmgr -add -c -m Trust ac-corp.cer                       # ajouter l'autorité interne
+```
+
+Mono n'utilise pas directement le magasin du système : après l'ajout d'une autorité à Linux, relancer `cert-sync`.
+
+## Livrer un exécutable unique
+
+```bash
+mkbundle --simple --deps -o outil-ancien OutilAncien.exe        # programme, bibliothèques et moteur Mono réunis
+```
+
+Le résultat s'exécute sans installer Mono, mais seulement sur la même architecture. Cette copie ne recevra plus de correctifs : notez-la dans l'inventaire.
+
+Commandes : [[90-aide-memoire|aide-mémoire]].

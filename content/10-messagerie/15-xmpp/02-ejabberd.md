@@ -115,7 +115,7 @@ modules:
 | --- | --- |
 | Historique / multi-appareils | `mod_mam`, `mod_carboncopy`, `mod_stream_mgmt`, `mod_offline` |
 | Salons | `mod_muc`, `mod_muc_admin`, `mod_muc_log`, `mod_mix` (canaux MIX) |
-| Présence / profil | `mod_roster`, `mod_vcard`, `mod_vcard_xupdate`, `mod_last`, `mod_privacy`, `mod_blocking`, `mod_pubsub`, `mod_pep` |
+| Présence / profil | `mod_roster`, `mod_vcard`, `mod_vcard_xupdate`, `mod_last`, `mod_privacy`, `mod_blocking`, `mod_pubsub` (PEP : greffon `pep` de ce module) |
 | Fichiers / HTTP | `mod_http_upload`, `mod_http_upload_quota`, `mod_http_api`, `mod_bosh`, `ejabberd_http_ws` |
 | Mobile | `mod_push`, `mod_push_keepalive`, `mod_client_state` |
 | Appels A/V | `mod_stun_disco`, `mod_proxy65` (relais de fichiers), STUN/TURN intégré |

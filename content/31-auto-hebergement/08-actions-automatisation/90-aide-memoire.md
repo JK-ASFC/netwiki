@@ -19,10 +19,10 @@ docker run -d -p 1337:1337 -v /srv/olivetin/config.yaml:/config/config.yaml \
 # config : actions[].shell, arguments[].type (ascii_identifier…), choices, popupOnStart
 
 # Semaphore
-docker run -d -p 3000:3000 -e SEMAPHORE_DB_DIALECT=bolt \
+docker run -d -p 3000:3000 -e SEMAPHORE_DB_DIALECT=sqlite -e SEMAPHORE_DB_PATH=/var/lib/semaphore \
   -e SEMAPHORE_ADMIN=admin -e SEMAPHORE_ADMIN_PASSWORD='…' \
   -e SEMAPHORE_ADMIN_NAME="Admin" -e SEMAPHORE_ADMIN_EMAIL=admin@exemple.fr \
-  -v /srv/semaphore:/etc/semaphore semaphoreui/semaphore:latest
+  -v semaphore-data:/var/lib/semaphore -v semaphore-conf:/etc/semaphore semaphoreui/semaphore:latest
 # puis : Projet → Dépôt (Git) → Inventaire → Clés → Modèle de tâche → Lancer
 ```
 

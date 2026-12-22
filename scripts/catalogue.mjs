@@ -3,7 +3,7 @@
 //   node scripts/catalogue.mjs --suivant 10 → affiche les 10 prochains services à rédiger (ordre du catalogue)
 //
 // suivi.json est la source de vérité de l'avancement : les champs saisis à la main ou par l'agent
-// (statut « fait » / « ameliore », lot, wiki, cible, depot, eol) sont conservés à chaque exécution.
+// (statut « fait » / « ameliore », lot, wiki, cible, depot, paquet, eol) sont conservés à chaque exécution.
 // Statuts : existant (déjà dans le wiki avant le catalogue) · a-faire · fait (nouvelle fiche) · ameliore (fiche existante enrichie).
 // Copyright (c) 2026 JK-ASFC — licence MIT (voir LICENSE).
 import fs from 'node:fs';
@@ -23,14 +23,6 @@ const norm = (s) =>
     .replace(/[^a-z0-9.+#]+/g, ' ')
     .trim();
 
-/** Normalise un titre pour l'affichage et la cohérence (supervision des données). */
-export function normalizeTitle(title) {
-  if (!title) return '';
-  // Supprime les préfixes de numérotation standardisés
-  let t = title.replace(/^(\d+)[\.\-\s]+/, '');
-  // Capitalisation correcte (première lettre majuscule, reste minuscule sauf mots-clés techniques si besoin)
-  return t.charAt(0).toUpperCase() + t.slice(1);
-}
 const slug = (s) => norm(s).replace(/[.+#]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '');
 
 // ---------------------------------------------------------------- catalogue
@@ -166,9 +158,9 @@ export const NOUVELLES_CATEGORIES = {
   '24-systemes-exploitation': { title: "Systèmes d'exploitation", icon: 'hard-drive', color: '#f97316', description: 'Distributions Linux, BSD, NAS et plateformes d’auto-hébergement : installation, administration et mises à jour.' },
   '25-web-cms-portails': { title: 'Web : CMS, e-commerce & portails', icon: 'layout-template', color: '#0ea5e9', description: 'CMS, wikis publics, e-commerce, LMS et portails : installation, sécurisation et administration.' },
   '26-gestion-parc': { title: 'Gestion de parc & services Windows', icon: 'monitor-cog', color: '#64748b', description: 'Inventaire, déploiement, impression, assistance et outils d’administration du poste de travail.' },
-  '27-data-analytique': { title: 'Data, big data & streaming', icon: 'chart-network', color: '#14b8a6', description: 'Traitement et analyse de données, entrepôts, orchestration de flux et streaming.' },
-  '28-ia-machine-learning': { title: 'IA & machine learning', icon: 'brain-circuit', color: '#a855f7', description: 'Inférence locale, LLM auto-hébergés, MLOps et bases vectorielles.' },
-  '29-documentation-ged': { title: 'Documentation, GED & connaissance', icon: 'book-open-text', color: '#eab308', description: 'Wikis, gestion électronique de documents, moteurs de recherche et bases de connaissances.' },
+  '28-data-analytique': { title: 'Data, big data & streaming', icon: 'chart-network', color: '#14b8a6', description: 'Traitement et analyse de données, entrepôts, orchestration de flux et streaming.' },
+  '29-ia-machine-learning': { title: 'IA & machine learning', icon: 'brain-circuit', color: '#a855f7', description: 'Inférence locale, LLM auto-hébergés, MLOps et bases vectorielles.' },
+  '32-documentation-ged': { title: 'Documentation, GED & connaissance', icon: 'book-open-text', color: '#eab308', description: 'Wikis, gestion électronique de documents, moteurs de recherche et bases de connaissances.' },
   '30-developpement-api': { title: 'Développement, API & tests', icon: 'code-xml', color: '#3b82f6', description: 'Passerelles d’API, outils de test, environnements de développement et qualité.' },
   '31-auto-hebergement': { title: 'Services auto-hébergés', icon: 'house-wifi', color: '#22c55e', description: 'Tableaux de bord, outils personnels et services de plateforme à héberger soi-même.' },
 };
@@ -221,11 +213,11 @@ function cible(e) {
     case 18:
       return has('dns') ? '02-dns' : '10-messagerie';
     case 19:
-      return has('broker', 'message', 'file', 'mqtt', 'queue', 'evenement', 'event') ? '12-recherche-messages' : '27-data-analytique';
+      return has('broker', 'message', 'file', 'mqtt', 'queue', 'evenement', 'event') ? '12-recherche-messages' : '28-data-analytique';
     case 20:
-      return '28-ia-machine-learning';
+      return '29-ia-machine-learning';
     case 21:
-      return has('recherche', 'search', 'index') ? '12-recherche-messages' : '29-documentation-ged';
+      return has('recherche', 'search', 'index') ? '12-recherche-messages' : '32-documentation-ged';
     case 22:
       if (has('vpn', 'acces distant', 'bureau a distance', 'ssh', 'transfert', 'ftp')) return '08-acces-distant-vpn';
       return '21-outils';
@@ -265,6 +257,7 @@ const services = parseCatalogue().map((e) => {
     cible: prev?.cible || (wiki ? wiki.split('/')[0] : cible(e)),
     lot: prev?.lot ?? null,
     depot: prev?.depot ?? null,
+    paquet: prev?.paquet ?? null,
     eol: prev?.eol ?? null,
     _sectionTitre: e.sectionTitre,
   };
@@ -281,7 +274,7 @@ const opt = (k) => {
   const i = args.indexOf(k);
   return i >= 0 ? args[i + 1] : undefined;
 };
-// node scripts/catalogue.mjs --marquer id1,id2 --wiki 13-conteneurs/14-kvm --lot 48 [--statut ameliore] [--depot o/r] [--eol produit]
+// node scripts/catalogue.mjs --marquer id1,id2 --wiki 13-conteneurs/14-kvm --lot 48 [--statut ameliore] [--depot o/r] [--paquet registre:nom] [--eol produit]
 if (args[0] === '--marquer') {
   const ids = String(args[1] || '').split(',').filter(Boolean);
   for (const id of ids) {
@@ -296,6 +289,7 @@ if (args[0] === '--marquer') {
     if (opt('--wiki')) s.cible = opt('--wiki').split('/')[0];
     if (opt('--lot')) s.lot = /^\d+$/.test(opt('--lot')) ? Number(opt('--lot')) : opt('--lot');
     if (opt('--depot')) s.depot = opt('--depot');
+    if (opt('--paquet')) s.paquet = opt('--paquet');
     if (opt('--eol')) s.eol = opt('--eol');
   }
 }

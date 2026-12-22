@@ -35,7 +35,7 @@ journalctl _PID=1               # par champ (filtre exact, combinable)
 journalctl /usr/sbin/sshd       # par exécutable
 journalctl -k                   # messages du noyau uniquement (dmesg)
 journalctl -p err               # priorité err et au-dessus (emerg..err) ; -p warning..notice pour une plage
-journalctl -g "Failed|refused"  # grep (expression rationnelle, --case-sensitive=false par défaut)
+journalctl -g "Failed|refused"  # grep (expression rationnelle ; casse ignorée si le motif est en minuscules)
 ```
 
 ### Par intervalle et par amorçage

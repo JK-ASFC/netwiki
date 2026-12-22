@@ -134,7 +134,7 @@ Git distingue les commandes de **porcelaine** (usage courant) et de **plomberie*
 | Organiser | `submodule`, `worktree`, `sparse-checkout`, `notes`, `archive`, `bundle` |
 | Maintenance | `gc`, `fsck`, `maintenance`, `prune`, `repack`, `count-objects` |
 | Réécrire | `rebase -i`, `commit --amend`, `filter-repo`, `replace` |
-| Config / extensions | `config`, `remote-helper`, `credential`, `lfs`, `hook` |
+| Config / extensions | `config`, `credential`, `lfs`, `hook` |
 
 ```bash
 git help -a            # toutes les commandes ; git help <commande> pour la page de manuel

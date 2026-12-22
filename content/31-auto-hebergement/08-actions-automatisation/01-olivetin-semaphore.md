@@ -46,12 +46,12 @@ Parfait pour un **tableau d'actions du quotidien** partagé avec une équipe sup
 
 ```bash
 docker run -d --name semaphore -p 127.0.0.1:3000:3000 \
-  -e SEMAPHORE_DB_DIALECT=bolt \
+  -e SEMAPHORE_DB_DIALECT=sqlite -e SEMAPHORE_DB_PATH=/var/lib/semaphore \
   -e SEMAPHORE_ADMIN=admin -e SEMAPHORE_ADMIN_PASSWORD='…' \
   -e SEMAPHORE_ADMIN_NAME="Administrateur" -e SEMAPHORE_ADMIN_EMAIL=admin@exemple.fr \
-  -v /srv/semaphore:/etc/semaphore \
+  -v semaphore-data:/var/lib/semaphore -v semaphore-conf:/etc/semaphore \
   semaphoreui/semaphore:latest
-# En production : base PostgreSQL/MySQL plutôt que BoltDB
+# En production : base PostgreSQL/MySQL plutôt que SQLite (BoltDB est déprécié)
 ```
 
 | Notion | Rôle |

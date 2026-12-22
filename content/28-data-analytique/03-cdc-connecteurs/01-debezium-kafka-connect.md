@@ -11,6 +11,14 @@ La **capture de changements** (*Change Data Capture*, CDC) lit le **journal de t
 
 Kafka Connect exécute des **connecteurs** : *source* (vers Kafka) ou *sink* (depuis Kafka vers une base, S3, Elasticsearch…). En mode **distribué**, plusieurs *workers* partagent la charge et stockent leur état dans trois topics Kafka.
 
+| Notion | Rôle |
+| --- | --- |
+| **Connecteur** | Définition d'une intégration (classe + configuration) ; source ou sink |
+| **Tâche** (*task*) | Unité de parallélisme d'un connecteur, répartie sur les workers |
+| **Convertisseur** | Sérialisation : JSON, **Avro**/**Protobuf**/**JSON Schema** avec un *Schema Registry* |
+| **SMT** (*Single Message Transform*) | Transformations légères par message (renommer, router, masquer, extraire une clé) |
+| **DLQ** | *Dead letter queue* : topic où sont envoyés les messages en erreur |
+
 ```properties config/connect-distributed.properties
 bootstrap.servers=kafka1:9092,kafka2:9092,kafka3:9092
 group.id=connect-grappe

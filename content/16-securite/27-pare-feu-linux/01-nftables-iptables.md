@@ -74,7 +74,7 @@ table inet filtre {
     type filter hook input priority filter; policy drop;
     ct state established,related accept
     tcp dport 22 meter ssh-flood { ip saddr limit rate 10/minute } accept   # anti-force-brute par IP
-    counter comment "paquets refusés" drop
+    counter drop comment "paquets refusés"
   }
 }
 ```

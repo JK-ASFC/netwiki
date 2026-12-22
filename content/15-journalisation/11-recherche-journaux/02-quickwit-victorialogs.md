@@ -33,7 +33,7 @@ curl -XPOST "http://localhost:7280/api/v1/journaux-nginx/ingest" --data-binary @
 ./quickwit index search --index journaux-nginx --query "status:500 AND chemin:/api*"
 ```
 
-Les traces OpenTelemetry peuvent aussi y être stockées et consultées avec Jaeger ou Grafana.
+Les traces OpenTelemetry peuvent aussi y être stockées et consultées avec Jaeger ou Grafana. Composants, configuration d'index, recherche et exploitation : [[03-quickwit-detail|Quickwit en détail]].
 
 ## VictoriaLogs
 

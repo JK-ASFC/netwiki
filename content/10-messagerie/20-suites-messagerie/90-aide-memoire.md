@@ -25,15 +25,11 @@ cd iRedMail-1.8.9 && sudo bash iRedMail.sh
 ## Stalwart et Maddy
 
 ```bash
-# Stalwart (stalwart-cli ; -c utilisateur:mot_de_passe d'administration)
-stalwart-cli -u https://mail.corp.exemple.fr -c admin:MDP account create jk jk@corp.exemple.fr -p 'Mdp'
-stalwart-cli -u https://mail.corp.exemple.fr -c admin:MDP domain create corp.exemple.fr
-stalwart-cli -u https://mail.corp.exemple.fr -c admin:MDP dkim create corp.exemple.fr
-stalwart-cli -u https://mail.corp.exemple.fr -c admin:MDP queue list
-stalwart-cli -u https://mail.corp.exemple.fr -c admin:MDP import messages jk /sauvegarde/Maildir
-# Maddy (maddyctl)
-maddyctl creds create jk@corp.exemple.fr ; maddyctl imap-acct create jk@corp.exemple.fr
-maddyctl imap-mboxes list jk@corp.exemple.fr ; maddy -config /etc/maddy/maddy.conf run
+stalwart-cli --help                       # Stalwart : syntaxe variable selon la version
+# Maddy
+maddy verify-config                      # contrôler la configuration
+maddy creds create jk@corp.exemple.fr ; maddy imap-acct create jk@corp.exemple.fr
+maddy imap-mboxes list jk@corp.exemple.fr ; maddy -config /etc/maddy/maddy.conf run
 ```
 
 ## Tests

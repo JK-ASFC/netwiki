@@ -93,7 +93,7 @@ sudo ipsec reload && sudo ipsec rereadsecrets
 
 ```bash
 sudo journalctl -u strongswan -f
-sudo swanctl --log --level 2
+sudo swanctl --log
 sudo tcpdump -ni eth0 udp port 500 or udp port 4500 or esp
 ```
 

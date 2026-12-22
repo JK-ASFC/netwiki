@@ -126,6 +126,8 @@ jobs:
               consigne)
                 echo "Mission : $CONSIGNE" ;;
             esac
+            echo "Lis aussi CLAUDE.md (règles des agents). Avant toute nouvelle fiche : node scripts/doublons.mjs --cherche \"nom du service\" ; si le service existe déjà, enrichis sa fiche."
+            echo "Contrôle ensuite les commandes des articles modifiés : node scripts/commandes.mjs <fichiers> ; corrige chaque option inconnue ou justifie-la avec sa source dans docs/catalogue/commandes-exceptions.json."
             echo "Valide le wiki avec : node build.mjs && xvfb-run -a npx electron --no-sandbox scripts/validate.js (doit afficher « Aucun problème détecté. ») et corrige les erreurs."
             echo "Ne modifie que content/ et docs/catalogue/. N'exécute ni git commit ni git push : le workflow s'en charge."
             echo "Termine en écrivant agent-resume.md : fiches créées ou modifiées, sources consultées, points que JK-ASFC doit vérifier, captures d'écran à fournir."

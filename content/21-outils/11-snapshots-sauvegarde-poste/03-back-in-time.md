@@ -42,7 +42,7 @@ Lancer `backintime-qt` : *Paramètres* → mode, dossiers à inclure/exclure, pl
 
 ```bash
 backintime backup
-backintime backup --background
+backintime backup-job
 backintime --profile-id 2 backup
 ```
 

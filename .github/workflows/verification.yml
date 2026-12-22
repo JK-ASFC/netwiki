@@ -6,17 +6,63 @@ name: Vérification du wiki
 
 on:
   pull_request:
-    paths:
-      - 'content/**'
-      - 'docs/catalogue/**'
-      - 'src/**'
-      - 'scripts/validate.js'
   workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
+  # Rapide et sans installation : garde-fous des propositions, doublons, options de commandes, tests unitaires.
+  controles:
+    name: Contrôler la demande
+    runs-on: ubuntu-latest
+    env:
+      BASE: origin/${{ github.base_ref || 'main' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Titre, commits, périmètre des agents, README
+        if: github.event_name == 'pull_request'
+        run: node scripts/controle-pr.mjs "$BASE"
+        env:
+          BRANCHE: ${{ github.head_ref }}
+          TITRE: ${{ github.event.pull_request.title }}
+      - name: Doublons ajoutés
+        if: '!cancelled()'
+        run: node scripts/doublons.mjs --depuis "$BASE"
+      # Avertissements seulement : une option récente peut manquer à la référence.
+      - name: Options de commandes inconnues
+        if: '!cancelled()'
+        run: node scripts/commandes.mjs --depuis "$BASE" --annotations
+      - name: Tests unitaires
+        if: '!cancelled()'
+        run: node --test tests/unitaires/*.test.mjs
+
+  application:
+    name: Tester l'application
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { nom: bureau, construire: node build.mjs, test: tests/application.js }
+          - { nom: web hors ligne, construire: node scripts/build-web.mjs --pwa --out _site_test/app, test: tests/web-hors-ligne.js }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: ${{ matrix.construire }}
+      - name: ${{ matrix.nom }}
+        run: xvfb-run -a npx electron --no-sandbox --disable-gpu ${{ matrix.test }}
+
   valider:
     name: Valider les articles
     runs-on: ubuntu-latest

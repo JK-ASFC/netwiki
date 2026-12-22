@@ -69,10 +69,7 @@ Au-delà de `go.d`, d'autres greffons collectent : **`ebpf.plugin`** (appels sys
 
 Les **Functions** exposent des tables en direct interrogeables depuis le tableau de bord :
 
-```bash
-sudo netdatacli functions                                   # lister les fonctions disponibles
-# Exemples : processes (top live), systemd-journal, systemd-list-units, streaming, block-devices
-```
+Onglet **Top** (ou *Functions*) du tableau de bord : processus en direct, journal systemd, unités, connexions réseau, streaming, périphériques de blocs.
 
 Le collecteur `systemd-journal` rend les journaux `journald` consultables et filtrables dans Netdata (recherche plein texte, facettes par unité, priorité, hôte) — pratique sur un parent qui centralise plusieurs serveurs.
 

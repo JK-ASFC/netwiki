@@ -493,7 +493,7 @@ window.netwiki = {
       attributionOk: await attributionOk(),
       mobile: true,
       // Vrai uniquement dans un navigateur (version GitHub Pages), faux dans l'app Capacitor installée :
-      // désactive les vérifications de mise à jour, inutiles sur une page toujours servie à jour.
+      // désactive les vérifications de mise à jour : le service worker s'en charge.
       hostedWeb: PLATFORM === 'web',
       selfUpdate: !!appInfo?.selfUpdate,
       store: appInfo?.store || '',
@@ -650,6 +650,48 @@ window.netwiki = {
   onChanged: () => {},
 };
 let lastContent = null;
+
+// ------------------------------------------------------------------ version navigateur : hors ligne et installation
+
+let invite = null; // proposition d'installation du navigateur (Chrome, Edge, Android)
+if (document.querySelector('link[rel="manifest"]') && !native()) {
+  addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    invite = e;
+  });
+  window.netwiki.pwa = {
+    // 'installee' | 'possible' (bouton du navigateur disponible) | 'manuelle' (menu du navigateur)
+    etat: () => (matchMedia('(display-mode: standalone)').matches || navigator.standalone ? 'installee' : invite ? 'possible' : 'manuelle'),
+    installer: async () => {
+      const e = invite;
+      invite = null;
+      e?.prompt();
+      return e ? (await e.userChoice).outcome === 'accepted' : false;
+    },
+    horsLigne: async () => !!(await navigator.serviceWorker?.getRegistration())?.active,
+  };
+  if ('serviceWorker' in navigator && isSecureContext) {
+    const demarrer = async () => {
+      const reg = await navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' });
+      const premiere = !navigator.serviceWorker.controller;
+      const signaler = (w) =>
+        w?.addEventListener('statechange', () => {
+          if (w.state === 'installed' && !premiere) dispatchEvent(new CustomEvent('netwiki:nouvelle-version'));
+          if (w.state === 'activated' && premiere) dispatchEvent(new CustomEvent('netwiki:hors-ligne'));
+        });
+      signaler(reg.installing);
+      reg.addEventListener('updatefound', () => signaler(reg.installing));
+      if (reg.waiting && !premiere) dispatchEvent(new CustomEvent('netwiki:nouvelle-version'));
+      window.netwiki.pwa.appliquer = () => {
+        navigator.serviceWorker.addEventListener('controllerchange', () => location.reload(), { once: true });
+        (reg.waiting || reg.installing)?.postMessage('activer');
+      };
+      navigator.storage?.persist?.().catch(() => {});
+    };
+    // Après l'affichage du wiki : la mise en cache ne ralentit pas la première ouverture.
+    addEventListener('load', () => setTimeout(() => demarrer().catch((e) => console.warn('Hors ligne indisponible :', e)), 3000));
+  }
+}
 
 // Sur petit écran, le panneau latéral se referme après le choix d'un article.
 document.addEventListener('click', (e) => {

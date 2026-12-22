@@ -42,4 +42,62 @@ skopeo sync --src yaml --dest docker images-a-synchroniser.yaml registry.corp.ex
 skopeo delete docker://registry.corp.exemple.fr/infra/inventaire:ancien
 ```
 
+### Secrets, cache et architectures multiples
+
+```bash
+# Secret disponible pendant un RUN, jamais enregistré dans l'image
+buildah build --secret id=pypi,src=$HOME/.pypirc -t inventaire .
+#   dans le Containerfile : RUN --mount=type=secret,id=pypi,target=/root/.pypirc ./publier.sh
+
+# Cache des couches, local puis partagé entre machines de CI
+buildah build --layers --cache-from registry.corp.exemple.fr/cache/inventaire --cache-to registry.corp.exemple.fr/cache/inventaire -t inventaire .
+
+# Image pour amd64 et arm64, réunie dans un index
+buildah build --jobs 2 --platform linux/amd64,linux/arm64 --manifest inventaire:1.8.2 .
+buildah manifest inspect inventaire:1.8.2
+buildah manifest push --all inventaire:1.8.2 docker://registry.corp.exemple.fr/infra/inventaire:1.8.2
+```
+
+`--layers` est désactivé par défaut dans Buildah, contrairement à Docker : sans lui, chaque construction repart de zéro. `--timestamp 0` fixe la date de création, utile pour des images reproductibles, et `--squash` fusionne toutes les couches.
+
+### Construire depuis une image vide
+
+`buildah mount` donne accès au système de fichiers du conteneur : on y installe des paquets **depuis l'hôte**, sans gestionnaire de paquets dans l'image finale. Sans root, la commande doit être lancée dans `buildah unshare`.
+
+```bash
+buildah unshare sh -c '
+  c=$(buildah from scratch); m=$(buildah mount $c)
+  cp ./outil "$m/outil"
+  buildah config --entrypoint "[\"/outil\"]" $c
+  buildah umount $c; buildah commit $c outil:1.0; buildah rm $c'
+```
+
+## Miroir d'images avec Skopeo
+
+```yaml images-a-synchroniser.yaml
+docker.io:
+  images:
+    library/nginx: ["1.27", "1.28"]          # étiquettes précises ; [] = toutes
+  images-by-tag-regex:
+    library/postgres: ^16\.[0-9]+-alpine$
+quay.io:
+  images-by-semver:
+    prometheus/prometheus: ">= 3.0.0"
+```
+
+```bash
+skopeo sync --dry-run --src yaml --dest docker images-a-synchroniser.yaml registry.corp.exemple.fr/miroir
+skopeo sync --all --scoped --keep-going --src yaml --dest docker images-a-synchroniser.yaml registry.corp.exemple.fr/miroir
+```
+
+| Option | Rôle |
+| --- | --- |
+| `--all` | Copier toutes les architectures, pas seulement celle de la machine |
+| `--scoped` | Garder le chemin d'origine : évite que deux images de même nom s'écrasent |
+| `--keep-going` | Continuer après une erreur sur une image |
+| `--preserve-digests` | Échouer si l'empreinte devait changer (images signées ou épinglées) |
+| `--dry-run` | Afficher ce qui serait copié |
+
+Sans `--all`, `skopeo copy` ne prend que l'image correspondant au système courant : c'est la cause habituelle d'un miroir inutilisable sur des nœuds ARM.
+
 Suite : [[02-analyse-images|Dive, Hadolint et Dockle]] · [[03-kompose|Kompose]] · [[90-aide-memoire|aide-mémoire]].
