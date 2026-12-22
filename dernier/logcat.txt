@@ -1,62 +1,122 @@
 --------- beginning of main
-12-22 16:28:48.326  2094  2094 D Capacitor: Starting BridgeActivity
-12-22 16:28:48.369  2094  2094 D Capacitor: Registering plugin instance: CapacitorCookies
-12-22 16:28:48.371  2094  2094 D Capacitor: Registering plugin instance: WebView
-12-22 16:28:48.378  2094  2094 D Capacitor: Registering plugin instance: CapacitorHttp
-12-22 16:28:48.380  2094  2094 D Capacitor: Registering plugin instance: NetWiki
-12-22 16:28:48.401  2094  2094 D Capacitor: Registering plugin instance: Browser
-12-22 16:28:48.468  2094  2094 W Capacitor: Unable to read file at path public/plugins
-12-22 16:28:48.481  2094  2094 D Capacitor: Loading app at https://localhost
-12-22 16:28:48.526  2094  2094 D Capacitor: App started
-12-22 16:28:48.586  2094  2094 D Capacitor: App resumed
-12-22 16:28:48.665  2094  2271 D Capacitor: Handling local request: https://localhost/
-12-22 16:28:49.957  2094  2270 D Capacitor: Handling local request: https://localhost/dist/styles.css
-12-22 16:28:49.981  2094  2271 D Capacitor: Handling local request: https://localhost/dist/platform.js
-12-22 16:28:49.983  2094  2275 D Capacitor: Handling local request: https://localhost/dist/app.js
-12-22 16:28:50.321  2094  2271 D Capacitor: Handling local request: https://localhost/dist/inter-latin-wght-normal-NRMW37G5.woff2
-12-22 16:28:50.466  2094  2094 V Capacitor: callback: 46329839, pluginId: NetWiki, methodName: addListener, methodData: {"eventName":"updateProgress"}
-12-22 16:28:53.098  2094  2094 V Capacitor: callback: 46329840, pluginId: NetWiki, methodName: getInfo, methodData: {}
-12-22 16:28:53.114  2094  2270 D Capacitor: Handling local request: https://localhost/icon.png
-12-22 16:28:53.467  2094  2270 D Capacitor: Handling local request: https://localhost/LICENSE.txt
-12-22 16:28:53.750  2094  2270 D Capacitor: Handling local request: https://localhost/content.json
-12-22 16:28:54.053  2094  2094 V Capacitor: callback: 46329841, pluginId: NetWiki, methodName: addListener, methodData: {"eventName":"backButton"}
-12-22 16:28:54.055  2094  2094 V Capacitor: callback: 46329842, pluginId: NetWiki, methodName: setBackHandler, methodData: {"enabled":true}
-12-22 16:28:54.074  2094  2094 V Capacitor: callback: 46329843, pluginId: NetWiki, methodName: setSystemBars, methodData: {"dark":true,"color":"#0b0d14"}
-12-22 16:28:55.201  2094  2094 I Capacitor/Console: File:  - Line 333 - Msg: undefined
-12-22 16:28:55.399  2094  2094 I Capacitor/Console: File:  - Line 333 - Msg: undefined
-12-22 16:29:05.369  2094  2094 V Capacitor: callback: 46329844, pluginId: NetWiki, methodName: addListener, methodData: {"eventName":"launchAction"}
-12-22 16:29:05.375  2094  2094 V Capacitor: callback: 46329845, pluginId: NetWiki, methodName: consumeLaunchAction, methodData: {}
-12-22 16:29:20.795  2094  2094 V Capacitor: callback: 46329846, pluginId: NetWiki, methodName: requestNotifications, methodData: {}
-12-22 16:29:21.742  2094  2094 V Capacitor: callback: 46329847, pluginId: NetWiki, methodName: configureUpdates, methodData: {"notify":true,"contentNotify":true}
-12-22 16:29:22.435  2094  2094 I Capacitor/Console: File:  - Line 333 - Msg: undefined
-12-22 16:29:22.437  2094  2094 V Capacitor: callback: 46329848, pluginId: NetWiki, methodName: configureUpdates, methodData: {"notify":true,"contentVersion":"2026.12.22.1625"}
-12-22 16:29:23.196  2094  2094 I Capacitor/Console: File:  - Line 333 - Msg: undefined
-12-22 16:29:54.736  2094  2094 V Capacitor: callback: 46329849, pluginId: NetWiki, methodName: exitApp, methodData: {}
-12-22 16:29:55.051  2094  2094 I Capacitor/Console: File:  - Line 333 - Msg: undefined
-12-22 16:29:55.492  2094  2094 D Capacitor: App paused
-12-22 16:29:58.002  2094  2094 D Capacitor: App stopped
-12-22 16:29:58.003  2094  2094 D Capacitor: Saving instance state!
-12-22 16:29:58.091  2094  2270 D Capacitor: Handling local request: https://localhost/dist/mermaid.min.js
-12-22 16:29:58.116  2094  2270 D Capacitor: Handling local request: https://localhost/dist/jetbrains-mono-latin-wght-normal-VBS632QH.woff2
-12-22 16:33:08.077  2094  2094 V Capacitor: callback: 46329850, pluginId: NetWiki, methodName: configureUpdates, methodData: {"notify":true,"contentVersion":"2000.01.01.0000"}
-12-22 16:33:08.081  2094  2094 I Capacitor/Console: File:  - Line 333 - Msg: undefined
-12-22 16:33:08.082  2094  2094 V Capacitor: callback: 46329851, pluginId: NetWiki, methodName: runBackgroundCheck, methodData: {}
-12-22 16:33:08.107  2094  4672 D Capacitor: Sending plugin error: {"save":false,"callbackId":"46329851","pluginId":"NetWiki","methodName":"runBackgroundCheck","success":false,"error":{"message":"Failed to connect to api.github.com\/127.0.0.2:443"}}
-12-22 16:33:08.924  2094  2094 D Capacitor: App restarted
-12-22 16:33:08.925  2094  2094 D Capacitor: App started
-12-22 16:33:08.938  2094  2094 D Capacitor: App resumed
-12-22 16:33:18.951  2094  2094 V Capacitor: callback: 46329852, pluginId: NetWiki, methodName: downloadUpdate, methodData: {"url":"https:\/\/github.com\/JK-ASFC\/netwiki\/releases\/download\/v1.45.0\/netwiki-update.json","sha256":"0000000000000000000000000000000000000000000000000000000000000000","name":"x.apk"}
-12-22 16:33:20.617  2094  4672 D Capacitor: Sending plugin error: {"save":false,"callbackId":"46329852","pluginId":"NetWiki","methodName":"downloadUpdate","success":false,"error":{"message":"Empreinte du fichier téléchargé incorrecte : mise à jour annulée."}}
-12-22 16:33:21.325  2094  2094 V Capacitor: callback: 46329853, pluginId: NetWiki, methodName: openInstallSettings, methodData: {}
-12-22 16:33:21.800  2094  2094 I Capacitor/Console: File:  - Line 333 - Msg: undefined
-12-22 16:33:21.806  2094  2094 D Capacitor: App paused
-12-22 16:33:25.926  2094  2094 D Capacitor: App stopped
-12-22 16:33:25.927  2094  2094 D Capacitor: Saving instance state!
-12-22 16:33:26.094  2094  2094 D Capacitor: App restarted
-12-22 16:33:26.095  2094  2094 D Capacitor: App started
-12-22 16:33:26.099  2094  2094 D Capacitor: App resumed
-12-22 16:33:35.822  2094  2094 V Capacitor: callback: 46329854, pluginId: NetWiki, methodName: exitApp, methodData: {}
-12-22 16:33:36.620  2094  2094 I Capacitor/Console: File:  - Line 333 - Msg: undefined
-12-22 16:33:36.629  2094  2094 D Capacitor: App paused
-12-22 16:33:38.145  2094  2094 D Capacitor: App stopped
-12-22 16:33:38.145  2094  2094 D Capacitor: Saving instance state!
+12-22 19:26:59.279  2356  2432 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/io.netwiki.app/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-22 19:26:59.279  2356  2432 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-22 19:26:59.279  2356  2432 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/io.netwiki.app/cache/WebView/Default/HTTP Cache/Code Cache/webui_js: No such file or directory (2)
+12-22 19:26:59.279  2356  2432 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-22 19:26:59.286  2356  2454 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/io.netwiki.app/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-22 19:26:59.286  2356  2454 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-22 19:26:59.439  2356  2356 D Capacitor: Starting BridgeActivity
+12-22 19:26:59.458  2356  2356 D Capacitor: Registering plugin instance: CapacitorCookies
+12-22 19:26:59.462  2356  2356 D Capacitor: Registering plugin instance: WebView
+12-22 19:26:59.466  2356  2356 D Capacitor: Registering plugin instance: CapacitorHttp
+12-22 19:26:59.470  2356  2356 D Capacitor: Registering plugin instance: NetWiki
+12-22 19:26:59.478  2356  2356 D Capacitor: Registering plugin instance: Browser
+12-22 19:26:59.508  2356  2356 W Capacitor: Unable to read file at path public/plugins
+12-22 19:26:59.510  2356  2356 D Capacitor: Loading app at https://localhost
+12-22 19:26:59.539  2356  2356 D Capacitor: App started
+12-22 19:26:59.569  2356  2356 D Capacitor: App resumed
+12-22 19:26:59.634  2356  2431 D Capacitor: Handling local request: https://localhost/
+12-22 19:27:00.008  2356  2432 D Capacitor: Handling local request: https://localhost/dist/styles.css
+12-22 19:27:00.009  2356  2431 D Capacitor: Handling local request: https://localhost/dist/platform.js
+12-22 19:27:00.016  2356  2433 D Capacitor: Handling local request: https://localhost/dist/app.js
+12-22 19:27:00.155  2356  2356 V Capacitor: callback: 63251399, pluginId: NetWiki, methodName: addListener, methodData: {"eventName":"updateProgress"}
+12-22 19:27:00.162  2356  2433 D Capacitor: Handling local request: https://localhost/dist/inter-latin-wght-normal-NRMW37G5.woff2
+12-22 19:27:02.764  2356  2356 V Capacitor: callback: 63251400, pluginId: NetWiki, methodName: getInfo, methodData: {}
+12-22 19:27:02.774  2356  2431 D Capacitor: Handling local request: https://localhost/icon.png
+12-22 19:27:03.103  2356  2431 D Capacitor: Handling local request: https://localhost/LICENSE.txt
+12-22 19:27:03.373  2356  2431 D Capacitor: Handling local request: https://localhost/content.json
+12-22 19:27:03.624  2356  2356 V Capacitor: callback: 63251401, pluginId: NetWiki, methodName: addListener, methodData: {"eventName":"backButton"}
+12-22 19:27:03.625  2356  2356 V Capacitor: callback: 63251402, pluginId: NetWiki, methodName: setBackHandler, methodData: {"enabled":true}
+12-22 19:27:03.626  2356  2356 V Capacitor: callback: 63251403, pluginId: NetWiki, methodName: setSystemBars, methodData: {"dark":true,"color":"#0b0d14"}
+12-22 19:27:04.896  2356  2356 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-22 19:27:04.897  2356  2356 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-22 19:27:15.475  2356  2356 V Capacitor: callback: 63251404, pluginId: NetWiki, methodName: addListener, methodData: {"eventName":"launchAction"}
+12-22 19:27:15.475  2356  2356 V Capacitor: callback: 63251405, pluginId: NetWiki, methodName: consumeLaunchAction, methodData: {}
+12-22 19:27:30.007  2356  2356 V Capacitor: callback: 63251406, pluginId: NetWiki, methodName: requestNotifications, methodData: {}
+12-22 19:27:31.105  2356  2356 V Capacitor: callback: 63251407, pluginId: NetWiki, methodName: configureUpdates, methodData: {"notify":true,"contentNotify":true}
+12-22 19:27:31.806  2356  2356 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-22 19:27:31.811  2356  2356 V Capacitor: callback: 63251408, pluginId: NetWiki, methodName: configureUpdates, methodData: {"notify":true,"contentVersion":"2026.12.22.1924"}
+12-22 19:27:32.157  2356  2356 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-22 19:27:33.194  2356  2356 V Capacitor: callback: 63251409, pluginId: NetWiki, methodName: getInfo, methodData: {}
+12-22 19:27:46.083  2356  2431 D Capacitor: Handling local request: https://localhost/dist/mermaid.min.js
+12-22 19:27:46.091  2356  2431 D Capacitor: Handling local request: https://localhost/dist/jetbrains-mono-latin-wght-normal-VBS632QH.woff2
+12-22 19:28:05.553  2356  2356 V Capacitor: callback: 63251410, pluginId: NetWiki, methodName: savePdf, methodData: {"name":"Présentation et installation","action":"save"}
+12-22 19:28:05.557  2356  2488 I NetWiki : PDF : save « Présentation et installation.pdf »
+12-22 19:28:06.712  2356  2431 D Capacitor: Handling local request: https://localhost/icon.png
+12-22 19:28:06.713  2356  2431 D Capacitor: Handling local request: https://localhost/icon.png
+12-22 19:28:06.717  2356  2432 D Capacitor: Handling local request: https://localhost/icon.png
+12-22 19:28:06.718  2356  2431 D Capacitor: Handling local request: https://localhost/icon.png
+12-22 19:28:06.819  2356  2431 D Capacitor: Handling local request: https://localhost/icon.png
+12-22 19:28:06.827  2356  2455 D Capacitor: Handling local request: https://localhost/icon.png
+12-22 19:28:08.857  2356  2431 D Capacitor: Handling local request: https://localhost/icon.png
+12-22 19:28:09.276  2356  2431 D Capacitor: Handling local request: https://localhost/icon.png
+12-22 19:28:09.280  2356  2431 D Capacitor: Handling local request: https://localhost/icon.png
+12-22 19:28:09.282  2356  2431 D Capacitor: Handling local request: https://localhost/icon.png
+12-22 19:28:09.283  2356  2431 D Capacitor: Handling local request: https://localhost/icon.png
+12-22 19:28:09.285  2356  2431 D Capacitor: Handling local request: https://localhost/icon.png
+12-22 19:28:26.312  2356  2356 V Capacitor: callback: 63251411, pluginId: NetWiki, methodName: savePdf, methodData: {"name":"Présentation et installation","action":"share"}
+12-22 19:28:26.313  2356  2488 I NetWiki : PDF : share « Présentation et installation.pdf »
+12-22 19:28:27.540  2356  2431 D Capacitor: Handling local request: https://localhost/icon.png
+12-22 19:28:27.550  2356  2431 D Capacitor: Handling local request: https://localhost/icon.png
+12-22 19:28:27.601  2356  2431 D Capacitor: Handling local request: https://localhost/icon.png
+12-22 19:28:27.604  2356  2431 D Capacitor: Handling local request: https://localhost/icon.png
+12-22 19:28:29.370  2356  2431 D Capacitor: Handling local request: https://localhost/icon.png
+12-22 19:28:29.376  2356  2431 D Capacitor: Handling local request: https://localhost/icon.png
+12-22 19:28:29.425  2356  2356 D Capacitor: App paused
+12-22 19:28:31.072  2356  2431 D Capacitor: Handling local request: https://localhost/icon.png
+12-22 19:28:31.088  2356  2454 D Capacitor: Handling local request: https://localhost/icon.png
+12-22 19:28:31.089  2356  2455 D Capacitor: Handling local request: https://localhost/icon.png
+12-22 19:28:31.090  2356  2432 D Capacitor: Handling local request: https://localhost/icon.png
+12-22 19:28:31.090  2356  2433 D Capacitor: Handling local request: https://localhost/icon.png
+12-22 19:28:31.091  2356  2456 D Capacitor: Handling local request: https://localhost/icon.png
+12-22 19:28:32.507  2356  2356 D Capacitor: App resumed
+12-22 19:28:47.603  2356  2356 V Capacitor: callback: 63251412, pluginId: NetWiki, methodName: printPage, methodData: {"name":"Présentation et installation"}
+12-22 19:28:48.116  2356  2356 D Capacitor: App paused
+12-22 19:28:51.094  2356  2431 D Capacitor: Handling local request: https://localhost/icon.png
+12-22 19:28:51.099  2356  2431 D Capacitor: Handling local request: https://localhost/icon.png
+12-22 19:28:51.103  2356  2431 D Capacitor: Handling local request: https://localhost/icon.png
+12-22 19:28:51.105  2356  2431 D Capacitor: Handling local request: https://localhost/icon.png
+12-22 19:28:51.114  2356  2431 D Capacitor: Handling local request: https://localhost/icon.png
+12-22 19:28:51.115  2356  2431 D Capacitor: Handling local request: https://localhost/icon.png
+12-22 19:28:53.703  2356  2431 D Capacitor: Handling local request: https://localhost/icon.png
+12-22 19:28:53.706  2356  2431 D Capacitor: Handling local request: https://localhost/icon.png
+12-22 19:28:53.714  2356  2431 D Capacitor: Handling local request: https://localhost/icon.png
+12-22 19:28:53.715  2356  2431 D Capacitor: Handling local request: https://localhost/icon.png
+12-22 19:28:53.717  2356  2431 D Capacitor: Handling local request: https://localhost/icon.png
+12-22 19:28:53.719  2356  2431 D Capacitor: Handling local request: https://localhost/icon.png
+12-22 19:28:54.572  2356  2356 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-22 19:28:54.577  2356  2356 D Capacitor: App resumed
+12-22 19:29:09.441  2356  2356 V Capacitor: callback: 63251413, pluginId: NetWiki, methodName: shareText, methodData: {"title":"Présentation et installation","text":"Présentation et installation\n\n\nUn **conteneur** exécute une application avec ses dépendances dans un environnement isolé (espaces de noms, cgroups) qui partage le noyau de l'hôte. Une **image** est le modèle en lecture seule, constitué de couches, à partir duquel on crée des conteneurs. **Docker** a popularisé ce modèle et reste l'outil de référence pour construire et exécuter des conteneurs.\n\n## Architecture\n\n```mermaid\nflowchart LR\n  CLI[\"docker (client)<br\/>docker compose\"] -- \"API (socket \/var\/run\/docker.sock)\" --> D[\"dockerd<br\/>(réseaux, volumes, images)\"]\n  D --> C[\"containerd\"] --> R[\"runc<br\/>(création du conteneur)\"]\n  D -- \"pull \/ push\" --> REG[(\"Registres<br\/>Docker Hub, Harbor, GitLab…\")]\n```\n\n| Notion | Description |\n| --- | --- |\n| Image | Couches empilées, identifiées par `nom:tag` et un condensat `sha256` |\n| Conteneur | Instance d'une image avec une couche inscriptible |\n| Registre | Stockage et distribution des images |\n| Volume | Données persistantes hors du cycle de vie du conteneur |\n| Réseau | Réseaux virtuels (bridge, host, macvlan, overlay) |\n\n## Docker Engine ou Docker Desktop ?\n\n| Produit | Plate-forme | Licence |\n| --- | --- | --- |\n| **Docker Engine** | Linux (serveurs) | Libre (Apache 2.0) |\n| **Docker Desktop** | Windows, macOS, Linux (poste) | Gratuit pour usage personnel, éducation et petites entreprises (< 250 salariés et < 10 M$ de CA) ; **payant** sinon |\n\n## Installation sous Linux (dépôt officiel)\n\n### Debian \/ Ubuntu\n\n```bash\nsudo apt install ca-certificates curl\nsudo install -m 0755 -d \/etc\/apt\/keyrings\nsudo curl -fsSL https:\/\/download.docker.com\/linux\/debian\/gpg -o \/etc\/apt\/keyrings\/docker.asc     # …\/linux\/ubuntu\/gpg pour Ubuntu\necho \"deb [arch=$(dpkg --print-architecture) signed-by=\/etc\/apt\/keyrings\/docker.asc] https:\/\/download.docker.com\/linux\/debian $(. \/etc\/os-release && echo \"$VERSION_CODENAME\") stable\" \\\n  | sudo tee \/etc\/apt\/sources.list.d\/docker.list\nsudo apt update\nsudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin\nsudo systemctl enable --now docker\nsudo docker run --rm hello-world\n```\n\nLe paquet `docker.io` de la distribution existe aussi (version plus ancienne, sans le greffon Compose v2 sur certaines versions).\n\n### RHEL \/ Rocky \/ Alma\n\n```bash\nsudo dnf remove -y podman buildah runc 2>\/dev\/null     # RHEL fournit Podman par défaut\nsudo dnf config-manager --add-repo https:\/\/download.docker.com\/linux\/rhel\/docker-ce.repo\nsudo dnf install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin\nsudo systemctl enable --now docker\n```\n\nSous RHEL, [[02-podman\/01-presentation-installation|Podman]] est l'outil natif et largement compatible.\n\n### Accès sans sudo\n\n```bash\nsudo usermod -aG docker alice          # effectif à la prochaine connexion\n```\n\n> [!WARNING]\n> Être membre du groupe **docker** équivaut à être **root** sur l'hôte (monter `\/` dans un conteneur privilégié, par exemple). Réservez-le aux administrateurs ou utilisez le mode *rootless* (voir [[05-securite-exploitation]]).\n\n## Windows\n\n| Besoin | Solution |\n| --- | --- |\n| Poste de développement (conteneurs Linux) | **Docker Desktop** avec moteur **WSL 2** : `winget install Docker.DockerDesktop` |\n| Conteneurs **Windows** sur Windows Server | Docker Engine (script Microsoft `install-docker-ce.ps1`, Mirantis Container Runtime) ou containerd + nerdctl ; images `mcr.microsoft.com\/windows\/servercore` |\n| Sans Docker Desktop | Docker Engine dans une distribution WSL 2 |\n\nLes conteneurs Windows exigent une version d'image compatible avec la version de l'hôte (isolation processus) ou l'isolation Hyper-V.\n\n## macOS\n\n| Solution | Remarque |\n| --- | --- |\n| **Docker Desktop** | `brew install --cask docker` 
+12-22 19:29:09.882  2356  2356 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-22 19:29:09.886  2356  2356 D Capacitor: App paused
+12-22 19:29:15.328  2356  2356 D Capacitor: App resumed
+12-22 19:29:19.631  2356  2356 V Capacitor: callback: 63251414, pluginId: NetWiki, methodName: setSystemBars, methodData: {"dark":false,"color":"#f4f5f9"}
+12-22 19:29:20.132  2356  2356 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-22 19:29:26.450  2356  2356 V Capacitor: callback: 63251415, pluginId: NetWiki, methodName: setSystemBars, methodData: {"dark":true,"color":"#0b0d14"}
+12-22 19:29:26.994  2356  2356 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-22 19:29:32.560  2356  2356 V Capacitor: callback: 63251416, pluginId: NetWiki, methodName: configureUpdates, methodData: {"notify":true,"contentVersion":"2000.01.01.0000"}
+12-22 19:29:33.164  2356  2356 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-22 19:29:33.166  2356  2356 V Capacitor: callback: 63251417, pluginId: NetWiki, methodName: runBackgroundCheck, methodData: {}
+12-22 19:29:35.525  2356  2356 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-22 19:29:35.528  2356  2356 V Capacitor: callback: 63251418, pluginId: NetWiki, methodName: getInfo, methodData: {}
+12-22 19:29:41.163  2356  2356 D Capacitor: App paused
+12-22 19:29:41.172  2356  2356 D Capacitor: App resumed
+12-22 19:29:42.340  2356  2356 V Capacitor: callback: 63251419, pluginId: NetWiki, methodName: getInfo, methodData: {}
+12-22 19:29:50.795  2356  2356 V Capacitor: callback: 63251420, pluginId: NetWiki, methodName: httpGet, methodData: {"url":"https:\/\/github.com\/JK-ASFC\/netwiki\/releases\/download\/v1.45.0\/netwiki-update.json"}
+12-22 19:29:52.648  2356  2356 V Capacitor: callback: 63251421, pluginId: NetWiki, methodName: downloadUpdate, methodData: {"url":"https:\/\/github.com\/JK-ASFC\/netwiki\/releases\/download\/v1.45.0\/app-debug.apk","sha256":"6b954bd93c28fd1a522971320672797834cafb5f578b1f74882730e1cbc77679","name":"test.apk"}
+12-22 19:29:54.436  2356  3950 D Capacitor: Sending plugin error: {"save":false,"callbackId":"63251421","pluginId":"NetWiki","methodName":"downloadUpdate","success":false,"error":{"message":"La nouvelle version est signée avec la clé officielle de JK-ASFC, différente de celle de l'application installée (ancienne version de test). Désinstallez NetWiki une seule fois puis installez la nouvelle version : les mises à jour suivantes seront automatiques.","code":"SIGNATURE"}}
+12-22 19:29:55.125  2356  2356 V Capacitor: callback: 63251422, pluginId: NetWiki, methodName: downloadUpdate, methodData: {"url":"https:\/\/github.com\/JK-ASFC\/netwiki\/releases\/download\/v1.45.0\/netwiki-update.json","sha256":"0000000000000000000000000000000000000000000000000000000000000000","name":"x.apk"}
+12-22 19:29:55.255  2356  3950 D Capacitor: Sending plugin error: {"save":false,"callbackId":"63251422","pluginId":"NetWiki","methodName":"downloadUpdate","success":false,"error":{"message":"Empreinte du fichier téléchargé incorrecte : mise à jour annulée."}}
+12-22 19:29:56.057  2356  2356 V Capacitor: callback: 63251423, pluginId: NetWiki, methodName: openInstallSettings, methodData: {}
+12-22 19:29:56.294  2356  2356 D Capacitor: App paused
+12-22 19:29:56.297  2356  2356 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-22 19:30:00.214  2356  2356 D Capacitor: App stopped
+12-22 19:30:00.215  2356  2356 D Capacitor: Saving instance state!
+12-22 19:30:00.451  2356  2356 D Capacitor: App restarted
+12-22 19:30:00.451  2356  2356 D Capacitor: App started
+12-22 19:30:00.456  2356  2356 D Capacitor: App resumed
+12-22 19:30:10.084  2356  2356 V Capacitor: callback: 63251424, pluginId: NetWiki, methodName: exitApp, methodData: {}
+12-22 19:30:10.430  2356  2356 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-22 19:30:10.811  2356  2356 D Capacitor: App paused
+12-22 19:30:13.190  2356  2356 D Capacitor: App stopped
+12-22 19:30:13.191  2356  2356 D Capacitor: Saving instance state!
