@@ -49,4 +49,57 @@ server package inventaire --include=minify     # archive autonome pour déploiem
 
 Développement : `mvn liberty:dev` (rechargement à chaud). Santé MicroProfile : `/health/ready`, métriques : `/metrics` (format Prometheus).
 
+## Commandes du serveur
+
+| Commande | Effet |
+| --- | --- |
+| `server run inventaire` | Lance au premier plan : conteneur ou service systemd |
+| `server debug inventaire` | Lance avec le débogueur Java |
+| `server dump inventaire` | Archive de diagnostic : configuration, journaux, état |
+| `server javadump inventaire` | État de la machine virtuelle Java, pour un blocage |
+| `server list` | Serveurs définis |
+| `featureUtility installServerFeatures inventaire` | Installe les fonctionnalités citées dans `server.xml` |
+
+`featureUtility` vérifie la signature des fonctionnalités téléchargées depuis la version 23.0.0.10. Ne désactivez pas ce contrôle avec `--verify=skip`, même derrière un proxy.
+
+## Image de conteneur minimale
+
+```dockerfile
+FROM icr.io/appcafe/open-liberty:kernel-slim-java21-openj9-ubi-minimal
+COPY --chown=1001:0 server.xml /config/
+RUN features.sh
+COPY --chown=1001:0 inventaire.war /config/apps/
+COPY --chown=1001:0 postgresql.jar /opt/ol/wlp/usr/shared/resources/jdbc/
+RUN configure.sh
+```
+
+`features.sh` n'installe que les fonctionnalités de `server.xml`, `configure.sh` prépare le cache de classes. Copier `server.xml` **avant** l'application garde l'étape la plus longue en cache d'une construction à l'autre. Les mots de passe se passent au démarrage, par variables ou secrets, jamais dans l'image.
+
+### Démarrage très rapide : InstantOn
+
+InstantOn enregistre l'état du serveur déjà démarré dans l'image, puis le restaure. Il demande :
+
+- Linux avec un noyau **5.9** ou plus récent ;
+- la machine virtuelle Java **IBM Semeru**, seule prise en charge ;
+- les capacités `CHECKPOINT_RESTORE` et `SETPCAP` accordées au conteneur.
+
+Intéressant pour une mise à l'échelle depuis zéro ([[13-conteneurs/34-serverless-keda/01-knative|Knative]]), inutile pour un service toujours actif.
+
+## Sondes Kubernetes
+
+```yaml
+startupProbe:   { httpGet: { path: /health/started, port: 9080 }, failureThreshold: 30, periodSeconds: 2 }
+readinessProbe: { httpGet: { path: /health/ready, port: 9080 } }
+livenessProbe:  { httpGet: { path: /health/live, port: 9080 } }
+```
+
+## Dépannage
+
+| Symptôme | Piste |
+| --- | --- |
+| Page 404 sur l'application | Attendre `CWWKT0016I` dans `messages.log`, qui donne l'adresse exacte |
+| Fonctionnalité introuvable | Absente du noyau minimal : lancer `featureUtility` ou `features.sh` |
+| Accès impossible depuis une autre machine | `host="*"` manquant dans `httpEndpoint` : l'écoute se limite à `localhost` |
+| Erreur de source de données | Pilote JDBC absent du dossier `shared/resources/jdbc` |
+
 Interface : [[04-interface-graphique|Admin Center]] · commandes : [[90-aide-memoire|aide-mémoire]].

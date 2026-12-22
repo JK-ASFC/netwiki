@@ -40,4 +40,44 @@ gremlin> g.V().has('equipement','nom','sw-coeur-01').in('uplink').values('nom')
 
 Définir le **schéma** et les **index** avant de charger les données (`mgmt = graph.openManagement()`, `buildIndex(...)`) : un parcours sans index sur un grand graphe parcourt tout le stockage. Sauvegarde : celle du stockage et de l'index sous-jacents.
 
+## Schéma et index
+
+```groovy
+graph.tx().rollback()                                      // aucune transaction ouverte
+mgmt = graph.openManagement()
+nom  = mgmt.makePropertyKey('nom').dataType(String.class).make()
+desc = mgmt.makePropertyKey('description').dataType(String.class).make()
+mgmt.makeEdgeLabel('uplink').multiplicity(MULTI).make()
+mgmt.buildIndex('parNom', Vertex.class).addKey(nom).buildCompositeIndex()
+mgmt.buildIndex('rechercheTexte', Vertex.class).addKey(desc).buildMixedIndex('search')
+mgmt.commit()
+```
+
+| Index | Usage | Stockage |
+| --- | --- | --- |
+| **Composite** | Égalité exacte sur toutes les clés | Cassandra ou ScyllaDB |
+| **Mixte** | Texte, intervalles, tris, clés au choix | Elasticsearch ou OpenSearch |
+
+Le nom `search` correspond au préfixe `index.search` du fichier de configuration.
+
+### Indexer des données déjà présentes
+
+Un index ajouté sur une clé déjà utilisée ne contient pas les anciens éléments. Il faut attendre son enregistrement, puis réindexer :
+
+```groovy
+ManagementSystem.awaitGraphIndexStatus(graph, 'parNom').status(SchemaStatus.REGISTERED).call()
+mgmt = graph.openManagement()
+mgmt.updateIndex(mgmt.getGraphIndex('parNom'), SchemaAction.REINDEX).get()
+mgmt.commit()
+```
+
+Vérifiez l'état obtenu : selon la version, la réindexation active l'index ou le laisse dans son état. S'il n'est pas à `ENABLED`, activez-le avec `SchemaAction.ENABLE_INDEX`. N'activez jamais un index désactivé **sans** le réindexer : les requêtes pourraient renvoyer des sommets déjà supprimés.
+
+## Exploitation
+
+- **Index bloqué à l'état `INSTALLED`** : une instance arrêtée brutalement est encore considérée comme ouverte. `mgmt.getOpenInstances()` les liste, `mgmt.forceCloseInstance('ID')` puis `mgmt.commit()` retire celle qui n'existe plus.
+- **Cohérence** : le stockage et l'index sont deux systèmes. Après une panne, un élément peut exister dans l'un et pas dans l'autre. Réindexer ajoute les entrées manquantes, mais ne retire pas celles d'éléments supprimés ; depuis la 1.2, `SchemaAction.REMOVE_STALE_ENTRIES` s'en charge.
+- **Sauvegarde** : sauvegarder le stockage suffit, à condition de reconstruire les index mixtes après restauration.
+- **Sommets très connectés** : un sommet avec des millions d'arêtes ralentit tous les parcours qui le traversent. Revoir le modèle avant d'ajouter des serveurs.
+
 Suite : [[03-dgraph|Dgraph]] · [[90-aide-memoire|aide-mémoire]].

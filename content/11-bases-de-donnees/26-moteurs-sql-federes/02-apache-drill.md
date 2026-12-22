@@ -18,4 +18,47 @@ SELECT site, count(*) FROM dfs.`/srv/exports/inventaire.json` GROUP BY site;
 SELECT * FROM dfs.`/srv/journaux/2026/11/*.parquet` LIMIT 10;
 ```
 
-Plugins de stockage (`dfs`, `s3`, `mongo`, `hbase`, `rdbms`) configurés depuis l'interface web `http://<hôte>:8047` (onglet *Storage*). Interface : [[03-interface-graphique|interfaces graphiques]].
+Plugins de stockage (`dfs`, `s3`, `mongo`, `hbase`, `rdbms`) configurés depuis l'interface web `http://<hôte>:8047` (onglet *Storage*).
+
+## Espaces de travail
+
+Un **espace de travail** (*workspace*) donne un nom court à un dossier et dit si Drill peut y écrire. Il se déclare dans la configuration du greffon `dfs` :
+
+```json
+"workspaces": {
+  "exports": { "location": "/srv/exports", "writable": false },
+  "resultats": { "location": "/srv/resultats", "writable": true }
+}
+```
+
+```sql
+SELECT * FROM dfs.exports.`inventaire.json` LIMIT 5;
+```
+
+Le même greffon lit HDFS ou S3 : la connexion se règle alors dans `core-site.xml`, comme pour Hadoop.
+
+## Convertir des fichiers
+
+`CREATE TABLE AS` écrit en **Parquet** par défaut, bien plus rapide à relire que du JSON ou du CSV :
+
+```sql
+CREATE TABLE dfs.resultats.`flux-novembre` AS
+SELECT ts, equipement, CAST(octets AS BIGINT) AS octets FROM dfs.exports.`flux-2026-11.json`;
+
+ALTER SESSION SET `store.format` = 'json';      -- autre format de sortie pour cette session
+```
+
+L'espace de travail de destination doit avoir `writable` à `true`.
+
+## Mémoire
+
+Les limites se règlent dans `conf/drill-env.sh`, puis demandent un redémarrage :
+
+```bash
+export DRILL_HEAP=${DRILL_HEAP:-"4G"}
+export DRILL_MAX_DIRECT_MEMORY=${DRILL_MAX_DIRECT_MEMORY:-"8G"}
+```
+
+Les tris et agrégations utilisent la mémoire **directe**. Si une requête échoue par manque de mémoire, augmentez `DRILL_MAX_DIRECT_MEMORY`, puis l'option `planner.memory.max_query_memory_per_node` (2 Gio par requête et par nœud par défaut), ou réduisez le nombre de requêtes simultanées.
+
+Interface : [[03-interface-graphique|interfaces graphiques]].

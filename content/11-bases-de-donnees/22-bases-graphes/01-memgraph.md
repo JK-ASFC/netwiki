@@ -32,4 +32,40 @@ CALL pagerank.get() YIELD node, rank RETURN node.nom, rank ORDER BY rank DESC LI
 CREATE SNAPSHOT;
 ```
 
-Le premier utilisateur créé active l'authentification. Sauvegarde : `CREATE SNAPSHOT;` puis copier `/var/lib/memgraph/snapshots`. Interface : [[04-interface-graphique|Memgraph Lab]] · suite : [[02-janusgraph|JanusGraph]] · [[90-aide-memoire|aide-mémoire]].
+Le premier utilisateur créé active l'authentification.
+
+## Durabilité et sauvegarde
+
+Le graphe vit en mémoire, mais deux mécanismes le protègent :
+
+| Mécanisme | Rôle |
+| --- | --- |
+| **Instantané** | Copie complète, toutes les 300 secondes et à l'arrêt par défaut ; les trois derniers sont gardés |
+| **Journal** (WAL) | Modifications depuis le dernier instantané, actif par défaut ; il exige les instantanés périodiques |
+
+Au démarrage, Memgraph charge l'instantané le plus récent, puis rejoue le journal.
+
+```text
+CREATE SNAPSHOT;
+SHOW SNAPSHOTS;
+```
+
+Copiez ensuite `/var/lib/memgraph/snapshots` vers un autre serveur : des instantanés locaux ne protègent pas d'une panne de disque. `--storage-snapshot-interval` règle la fréquence en secondes ; une valeur vide désactive les instantanés.
+
+## Mode analytique
+
+```text
+STORAGE MODE IN_MEMORY_ANALYTICAL;      -- chargement massif ou calcul, sans transactions
+STORAGE MODE IN_MEMORY_TRANSACTIONAL;   -- retour au mode normal
+```
+
+Le mode analytique charge plus vite et consomme moins, mais n'écrit **ni journal ni instantané périodique** : une coupure perd tout ce qui a été ajouté. Revenez au mode normal dès la fin du chargement : Memgraph écrit alors un instantané avant de changer de mode. Le changement est refusé si des réplicas sont enregistrés.
+
+## Dimensionner et indexer
+
+- La mémoire doit contenir le graphe **et** les requêtes en cours. Fixez `--memory-limit` (en Mio) sous la mémoire physique, pour que Memgraph refuse une requête au lieu d'être arrêté par le noyau.
+- Créez un index sur chaque propriété de départ : `CREATE INDEX ON :Equipement(nom);`. Memgraph n'en crée pas seul.
+- Vérifiez avec `EXPLAIN` qu'une requête commence par l'index, et non par `ScanAll`.
+- Bornez les parcours (`*1..3`) : un parcours sans limite sur un graphe dense épuise la mémoire.
+
+Interface : [[04-interface-graphique|Memgraph Lab]] · suite : [[02-janusgraph|JanusGraph]] · [[90-aide-memoire|aide-mémoire]].

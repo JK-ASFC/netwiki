@@ -39,4 +39,48 @@ SELECT equipement, count(*) FROM journaux WHERE jour = '2026-11-01' GROUP BY equ
 
 Sécurité en production : Kerberos ([[04-kerberos/01-presentation-installation|Kerberos]]), autorisations Apache Ranger, TLS sur HiveServer2.
 
+## Tables transactionnelles (ACID)
+
+Les commandes `UPDATE`, `DELETE` et `MERGE` demandent une table gérée avec `transactional=true` et le gestionnaire de transactions suivant :
+
+```xml
+<!-- hive-site.xml -->
+<property><name>hive.support.concurrency</name><value>true</value></property>
+<property><name>hive.txn.manager</name><value>org.apache.hadoop.hive.ql.lockmgr.DbTxnManager</value></property>
+<property><name>hive.exec.dynamic.partition.mode</name><value>nonstrict</value></property>
+```
+
+```sql
+CREATE TABLE equipements (id INT, nom STRING, site STRING) STORED AS ORC TBLPROPERTIES ('transactional'='true');
+ALTER TABLE equipements COMPACT 'major' AND WAIT;     -- fusionner les petits fichiers de modifications
+SHOW COMPACTIONS;
+```
+
+Chaque modification ajoute de petits fichiers ; la **compaction** les fusionne. Hive la déclenche seul en temps normal : la commande manuelle sert après un gros chargement, ou si elle est désactivée sur la table. Avec `DbTxnManager`, des verrous sont posés sur **toutes** les tables, même non transactionnelles.
+
+## Tables Iceberg
+
+Hive 4 prend en charge **Iceberg** sans bibliothèque à ajouter. C'est le meilleur choix quand Spark ou Trino écrivent dans les mêmes tables.
+
+```sql
+CREATE TABLE flux (ts TIMESTAMP, equipement STRING, octets BIGINT) STORED BY ICEBERG TBLPROPERTIES ('format-version'='2');
+ALTER TABLE journaux CONVERT TO ICEBERG;              -- table externe existante
+```
+
+## Statistiques
+
+```sql
+ANALYZE TABLE equipements COMPUTE STATISTICS;
+ANALYZE TABLE equipements COMPUTE STATISTICS FOR COLUMNS;
+DESCRIBE FORMATTED equipements site;                  -- statistiques de la colonne « site »
+```
+
+Sans statistiques à jour, l'optimiseur choisit mal l'ordre des jointures : première chose à vérifier quand une requête est devenue lente.
+
+## Exploitation
+
+- **Sauvegarde** : la base PostgreSQL ou MySQL du Metastore contient tout le catalogue. La perdre rend les fichiers illisibles comme tables, même s'ils sont intacts.
+- **Mise à jour** : sauvegarder cette base, puis mettre à niveau son schéma avec `schematool`. Hive vérifie que la version du schéma correspond à celle du programme.
+- **Table externe** : `DROP TABLE` retire la définition et laisse les fichiers. Sur une table **gérée**, les données sont supprimées aussi.
+
 Suite : [[02-apache-hbase|HBase]] · [[03-apache-kudu|Kudu]] · [[90-aide-memoire|aide-mémoire]].

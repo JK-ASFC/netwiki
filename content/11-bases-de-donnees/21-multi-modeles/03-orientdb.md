@@ -25,8 +25,41 @@ orientdb> CREATE CLASS Equipement EXTENDS V
 orientdb> CREATE CLASS Uplink EXTENDS E
 orientdb> CREATE VERTEX Equipement SET nom = 'sw-coeur-01'
 orientdb> MATCH {class: Equipement, as: a}-Uplink->{as: c} RETURN a.nom, c.nom
-orientdb> BACKUP DATABASE /sauv/inventaire.zip
 orientdb> EXPORT DATABASE /sauv/inventaire.json.gz
+```
+
+## Sauvegarde
+
+L'édition Community ne sauvegarde **pas** une base ouverte à distance : `BACKUP DATABASE` demande une connexion locale (`plocal`), sur le serveur.
+
+```text
+orientdb> CONNECT plocal:/opt/orientdb/databases/inventaire admin ****
+orientdb> BACKUP DATABASE /sauv/inventaire.zip
+```
+
+Pour restaurer, créer une base **vide** puis lancer `RESTORE DATABASE /sauv/inventaire.zip` : la fusion avec une base existante n'est pas possible.
+
+| Commande | Usage |
+| --- | --- |
+| `BACKUP DATABASE` | Copie complète et cohérente, compressée en ZIP |
+| `EXPORT DATABASE` | Fichier JSON, sans verrou : les écritures faites pendant l'export peuvent le rendre incohérent |
+| `IMPORT DATABASE` | Recharger un export, par exemple après un changement de version |
+
+## Comptes
+
+Avant la version 3.2, chaque nouvelle base recevait trois comptes dont le mot de passe était **identique au nom** : `admin`, `reader` et `writer`. Sur une base ancienne, changez-les ou supprimez-les en priorité :
+
+```sql
+SELECT name, status FROM OUser;
+UPDATE OUser SET password = 'NouveauMdp2026' WHERE name = 'admin';
+UPDATE OUser SET status = 'SUSPENDED' WHERE name IN ['reader', 'writer'];
+```
+
+Depuis la 3.2, aucun compte n'est créé par défaut : ils se déclarent à la création de la base.
+
+```text
+orientdb> CONNECT ENV remote:localhost root ****
+orientdb> CREATE DATABASE inventaire plocal users (admin identified by 'MdpAdmin2026' role admin, lecture identified by 'MdpLecture2026' role reader)
 ```
 
 Interface : [[04-interface-graphique|interfaces graphiques]] · commandes : [[90-aide-memoire|aide-mémoire]].

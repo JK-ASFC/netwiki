@@ -33,4 +33,43 @@ SELECT equipement, SUM(octets) AS volume FROM flux WHERE __time > CURRENT_TIMEST
 
 Ingestion continue : *supervisor* Kafka créé depuis la console (*Load data → Apache Kafka*). Rétention : règles du Coordinator (`loadByPeriod`, `dropForever`).
 
+## Services
+
+| Service | Rôle |
+| --- | --- |
+| **Router** | Console web et point d'entrée |
+| **Broker** | Reçoit les requêtes et assemble les résultats |
+| **Coordinator** | Place les segments et applique la rétention |
+| **Overlord** | Répartit les tâches d'ingestion |
+| **Middle Manager** ou **Indexer** | Exécute l'ingestion |
+| **Historical** | Garde les segments en cache et les interroge |
+
+Les données sont découpées en **segments** par période. Le stockage profond est la copie de référence : perdre un Historical ne perd aucune donnée.
+
+## Rétention
+
+Les règles sont lues **dans l'ordre** ; la première qui correspond s'applique. Pour garder 90 jours :
+
+```json
+[
+  { "type": "loadByPeriod", "period": "P90D", "includeFuture": true, "tieredReplicants": { "_default_tier": 2 } },
+  { "type": "dropForever" }
+]
+```
+
+```bash
+curl -s -X POST -H 'Content-Type: application/json' -d @regles.json \
+  http://druid.corp.exemple.fr:8888/druid/coordinator/v1/rules/flux
+```
+
+Sans `dropForever` à la fin, la règle par défaut `loadForever` garde tout. Les segments retirés restent dans le stockage profond, marqués « inutilisés » : une tâche **kill** les efface définitivement. Sans elle, l'espace S3 continue d'augmenter.
+
+## Modéliser
+
+- **`__time`** est obligatoire et sert de premier filtre : toujours limiter la période dans une requête.
+- **Rollup** : agréger à la minute ou à l'heure dès l'ingestion divise souvent le volume, mais le détail est perdu.
+- **Taille des segments** : beaucoup de petits segments ralentissent tout. La compaction automatique, réglée dans la console, les fusionne.
+- **Mises à jour** : Druid remplace une période entière (`REPLACE INTO … OVERWRITE WHERE`), pas une ligne isolée. Pour des données souvent modifiées, choisir une autre base.
+- **Jointures** : dénormaliser avant l'ingestion ; les jointures entre deux grandes tables restent coûteuses.
+
 Interface : [[04-interface-graphique|interfaces graphiques]] · commandes : [[90-aide-memoire|aide-mémoire]].
