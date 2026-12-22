@@ -40,7 +40,8 @@ RHEL : dépôt ntop pour EL ; Windows : installeur ; Docker : `ntop/ntopng` (en 
 | `-w=3000` / `-W=3001` | Port HTTP / HTTPS de l'interface |
 | `-m=10.0.0.0/8` | Réseaux considérés comme locaux (distingue interne/externe) |
 | `-F="clickhouse;..."` | Export des flux vers ClickHouse (historique, édition Pro/Ent.) |
-| `-g` / `--local-networks-only` | Ne garder que les hôtes locaux |
+| `-S=local` | Conserver en mémoire les seuls hôtes locaux (`all`, `remote`, `none`) |
+| `-g=0` | Affinité CPU des interfaces |
 | `-n=1` | Résolution DNS des hôtes |
 | `--disable-login=1` | Désactiver l'authentification (à éviter) |
 

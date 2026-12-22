@@ -52,7 +52,7 @@ Découverte automatique : `config.php` ou interface (*Global Settings → Discov
 ## Mise à l'échelle
 
 - **RRDCached** : regroupe les écritures RRD (indispensable au-delà de quelques centaines d'équipements).
-- **Pollers distribués** : plusieurs *pollers* partageant une base MySQL/Redis via le *dispatcher* Python (`librenms/dispatcher`), répartissant les équipements par groupe.
+- **Pollers distribués** : plusieurs *pollers* partageant une base MySQL/Redis via le service *dispatcher* (`librenms-service.py`), répartissant les équipements par groupe.
 - **Redis** sert de verrou et de file de collecte partagée entre pollers.
 
 ## API

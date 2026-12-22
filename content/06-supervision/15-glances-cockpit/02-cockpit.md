@@ -34,12 +34,12 @@ Cockpit est modulaire : chaque fonction est un paquet activé à la demande.
 | Machines virtuelles | `cockpit-machines` | VM **libvirt/KVM** (création, console VNC/SPICE, réseaux, pools) |
 | SELinux | `cockpit-selinux` | État, alertes et suggestions de correction |
 | Terminal | *(base)* | Shell du serveur dans le navigateur |
-| Diagnostics | `cockpit-storaged`, `sosreport` | Génération d'un rapport `sos` pour le support |
+| Diagnostics | `cockpit-sosreport` | Génération d'un rapport `sos` pour le support |
 | Kdump | `cockpit-kdump` | Configuration du vidage mémoire sur panique noyau |
 
 ## Plusieurs serveurs et métriques
 
-- **Tableau de bord multi-hôtes** : ajoutez des serveurs depuis le sélecteur d'hôte (connexion SSH sortante depuis le serveur Cockpit principal ; aucun agent à installer sur les cibles).
+- **Tableau de bord multi-hôtes** : ajoutez des serveurs depuis le sélecteur d'hôte (connexion SSH depuis le serveur Cockpit principal ; les paquets `cockpit-bridge` et `cockpit-system` doivent être présents sur les cibles). Les versions récentes désactivent ce sélecteur par défaut : `AllowMultiHost=yes` dans la section `[WebService]` de `/etc/cockpit/cockpit.conf`.
 - **Historique de performance** : avec `cockpit-pcp` (*Performance Co-Pilot*), l'onglet « Affichage des métriques » conserve plusieurs jours de CPU, mémoire, disque et réseau, avec repérage des pics et des processus responsables.
 
 ## Sécurité

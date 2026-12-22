@@ -69,7 +69,7 @@ Pour MySQL/PostgreSQL : `ROUNDCUBEMAIL_DB_TYPE`, `ROUNDCUBEMAIL_DB_HOST`, `ROUND
 
 | Option | Rôle |
 | --- | --- |
-| `default_host`, `smtp_host` | Serveurs IMAP/SMTP (préremplis, non modifiables si une seule valeur) |
+| `imap_host`, `smtp_host` | Serveurs IMAP/SMTP (préremplis, non modifiables si une seule valeur) |
 | `session_lifetime` | Durée d'inactivité avant déconnexion (minutes) |
 | `enable_installer` | **Mettre à `false`** après installation (sinon `/installer` accessible) |
 | `log_driver`, `log_dir`, `per_user_logging` | Journalisation (fichier, syslog) |
@@ -80,7 +80,7 @@ Pour MySQL/PostgreSQL : `ROUNDCUBEMAIL_DB_TYPE`, `ROUNDCUBEMAIL_DB_HOST`, `ROUND
 | `trusted_host_patterns` | Noms d'hôtes autorisés (anti-injection d'en-tête `Host`) |
 | `smtp_conn_options` / `imap_conn_options` | Options TLS (vérification du certificat) |
 
-Les réglages par défaut d'un **nouvel** utilisateur (tri, aperçu, signature HTML…) se placent dans `config['default_*']` et `config['dont_override']` pour les verrouiller.
+Les réglages par défaut d'un **nouvel** utilisateur (tri, aperçu, signature HTML…) se fixent avec les options du même nom dans `config.inc.php` ; `$config['dont_override']` liste celles que l'utilisateur ne peut pas modifier.
 
 ## Sécurité, sauvegarde, mise à jour
 

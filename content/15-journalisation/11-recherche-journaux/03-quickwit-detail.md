@@ -1,11 +1,11 @@
 ---
-title: Quickwit
+title: Quickwit en détail
 description: Quickwit — moteur de recherche open source (Rust, Apache 2.0) pour les journaux, les traces et les données d'observabilité, stockées sur un stockage objet (S3, MinIO, GCS, Azure) : séparation calcul/stockage, recherche en moins d'une seconde sur des pétaoctets, composants (indexeur, searcher, métastore PostgreSQL, control plane, janitor), sources d'ingestion (API d'ingestion, Kafka, Pulsar, Kinesis, fichiers), configuration d'index (doc mapping, champ timestamp), API REST compatible Elasticsearch, backend Jaeger et OpenTelemetry, source de données Grafana, CLI quickwit et exploitation.
 tags: [quickwit, recherche, journaux, traces, observabilité, stockage objet, rust]
-icon: search
+icon: info
 ---
 
-**Quickwit** indexe et recherche des **journaux et des traces** directement sur un **stockage objet** (S3, MinIO, GCS, Azure) : le calcul et le stockage sont séparés, ce qui permet une recherche en moins d'une seconde sur des téraoctets à un coût très bas, sans grappe à dimensionner comme [[01-elasticsearch/01-presentation-installation|Elasticsearch]]. Il vise l'**observabilité** (remplaçant économique d'ELK pour les logs), sert de **backend de traces Jaeger** et s'intègre à [[06-supervision/18-tracage-distribue/02-tempo|OpenTelemetry]] et [[06-supervision/03-grafana/01-presentation-installation|Grafana]].
+**Quickwit** indexe et recherche des **journaux et des traces** directement sur un **stockage objet** (S3, MinIO, GCS, Azure) : le calcul et le stockage sont séparés, ce qui permet une recherche en moins d'une seconde sur des téraoctets à un coût très bas, sans grappe à dimensionner comme [[12-recherche-messages/01-elasticsearch/01-presentation-installation|Elasticsearch]]. Il vise l'**observabilité** (remplaçant économique d'ELK pour les logs), sert de **backend de traces Jaeger** et s'intègre à [[06-supervision/18-tracage-distribue/02-tempo|OpenTelemetry]] et [[06-supervision/03-grafana/01-presentation-installation|Grafana]].
 
 ```mermaid
 flowchart LR
@@ -99,7 +99,7 @@ curl -X POST "http://localhost:7280/api/v1/logs/search" -H 'Content-Type: applic
 ./quickwit index list
 ./quickwit index describe --index logs            # taille, nombre de documents, splits
 ./quickwit split list --index logs                # fichiers d'index sur l'objet
-./quickwit index gc --index logs                  # nettoyage des splits obsolètes
+./quickwit tool gc --index logs                   # nettoyage des splits obsolètes
 ./quickwit index clear --index logs               # vider sans supprimer la définition
 ```
 
@@ -109,4 +109,4 @@ curl -X POST "http://localhost:7280/api/v1/logs/search" -H 'Content-Type: applic
 
 Face à Elasticsearch/OpenSearch, Quickwit est **spécialisé append-only** (journaux, traces, événements) : pas de mises à jour document par document ni de recherche transactionnelle, mais un coût et une exploitation très inférieurs à gros volume.
 
-Voir aussi : [[01-meilisearch-typesense-sonic|Meilisearch et Typesense]] (recherche applicative) et [[02-solr-manticore-zinc-tantivy|Solr et Manticore]]. Commandes : [[90-aide-memoire|aide-mémoire]].
+Comparaison avec VictoriaLogs : [[02-quickwit-victorialogs|Quickwit et VictoriaLogs]]. Commandes : [[90-aide-memoire|aide-mémoire]].

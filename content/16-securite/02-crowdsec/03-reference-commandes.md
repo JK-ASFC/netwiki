@@ -1,146 +1,211 @@
 ---
 title: Référence complète des commandes
-description: Référence exhaustive de cscli (CrowdSec) — drapeaux globaux, décisions et alertes, hub et objets (collections, parseurs, scénarios, postoverflows, contexts, appsec-configs, appsec-rules), bouncers et machines, métriques, LAPI/CAPI/PAPI, console, notifications, config, hubtest, explain, simulation, setup, allowlists, support et dashboard, avec la syntaxe et les drapeaux de chaque sous-commande.
-tags: [crowdsec, cscli, référence, commandes, hub, décisions, bouncers, appsec]
+description: Référence exhaustive de cscli (CrowdSec 1.8) établie d'après l'aide intégrée de l'outil — options globales, décisions, alertes, hub et objets (collections, parseurs, scénarios, postoverflows, contexts, appsec-configs, appsec-rules), listes d'autorisation, bouncers, machines, LAPI, CAPI, PAPI, console, métriques, notifications, simulation, setup, explain, hubtest, bot et support.
+tags: [crowdsec, cscli, référence, commandes, hub, décisions, bouncers, appsec, allowlists]
 icon: terminal
 ---
 
-Référence exhaustive de **`cscli`** (CrowdSec 1.6–1.8). Certains groupes ont évolué selon la version (gestion du hub, **AppSec**, **allowlists**, abandon du *dashboard* Metabase) : `cscli <groupe> --help` donne l'arbre exact de votre version. Explications : [[01-presentation-installation|CrowdSec]] ; remédiation : [[02-remediation-exploitation|bouncers]].
+Référence de **`cscli`**, relevée sur la version **1.8.3** (aide intégrée de l'outil). Explications : [[01-presentation-installation|CrowdSec]] · remédiation : [[02-remediation-exploitation|bouncers]]. Sur une version plus ancienne, certaines commandes manquent : `cscli <groupe> --help` fait foi.
 
-## Drapeaux globaux
+## Options globales
 
-| Drapeau | Rôle |
+| Option | Rôle |
 | --- | --- |
-| `-o, --output <human\|json\|raw>` | Format de sortie (scripting : `json`/`raw`) |
-| `-c, --config <FICHIER>` | Fichier de configuration (`/etc/crowdsec/config.yaml`) |
-| `--debug` / `--info` / `--warning` / `--error` / `--trace` | Niveau de journalisation |
-| `--help` · `completion <shell>` · `version` | Aide · complétion shell · version |
+| `-c, --config <fichier>` | Configuration (défaut `/etc/crowdsec/config.yaml`) |
+| `-o, --output human\|json\|raw` | Format de sortie (`json` et `raw` pour les scripts) |
+| `--color yes\|no\|auto` | Couleurs |
+| `--trace` · `--debug` · `--info` · `--warning` · `--error` | Niveau de journalisation |
+
+`cscli version` affiche la version et les options de compilation ; `cscli completion bash` (ou `zsh`, `powershell`, `fish`) génère la complétion.
 
 ## Décisions
 
+Une **décision** est une sanction en cours (bannissement, captcha) appliquée par les bouncers.
+
 ```bash
-cscli decisions list [--ip <IP>|--range <CIDR>|--scope <SCOPE>|--value <V>|--type <ban|captcha>|--origin <O>] [-a] [-o json]
-cscli decisions add --ip 203.0.113.50 --duration 24h --reason "scan" [--type ban]
-cscli decisions add --range 198.51.100.0/24 --duration 4h
-cscli decisions add --scope Username --value alice --duration 1h
-cscli decisions delete --ip 203.0.113.50        # ou --range / --id <ID> / --all / --scenario
-cscli decisions import -i blocklist.txt [--format values|json|csv] [--duration 24h] [--reason ...]
+cscli decisions list
+cscli decisions add --ip 203.0.113.50                                  # bannissement de 4 h (défaut)
+cscli decisions add --ip 203.0.113.50 --duration 24h --type captcha --reason "robot suspect"
+cscli decisions add --range 198.51.100.0/24 --duration 48h
+cscli decisions add --scope username --value alice --duration 1h
+cscli decisions delete --ip 203.0.113.50
+cscli decisions delete --origin lists --scenario nom_de_la_liste       # retirer toute une liste importée
+cscli decisions import -i decisions.csv
+echo "203.0.113.7" | cscli decisions import -i - --format values --duration 24h
 ```
 
-| Drapeau (`add`/`list`) | Rôle |
+| Option de `add` | Rôle |
 | --- | --- |
-| `--ip` / `--range` | Adresse / sous-réseau |
-| `--scope` / `--value` | Portée (`Ip`, `Range`, `Country`, `AS`, `Username`…) et valeur |
-| `--type` | `ban` (défaut), `captcha`, ou type personnalisé |
-| `--duration` | Durée (`4h`, `24h`, `168h`) |
-| `--reason` | Motif affiché |
-| `--origin` | Filtrer par origine (`crowdsec`, `cscli`, `lists`, `CAPI`…) |
+| `-i, --ip` · `-r, --range` | Adresse · sous-réseau |
+| `--scope` · `-v, --value` | Portée (`ip`, `range`, `username`…) et valeur |
+| `-d, --duration` | Durée (`30m`, `4h`, `24h` ; défaut `4h`) |
+| `-t, --type` | `ban` (défaut), `captcha`, `throttle` |
+| `-R, --reason` | Motif |
+| `-B, --bypass-allowlist` | Appliquer même si la valeur figure dans une liste d'autorisation |
+
+`delete` accepte `--ip`, `--range`, `--value`, `--type`, `--scenario`, `--origin`, `--id`, `--contained` et `--all`. `import` lit du CSV (`duration,scope,value`), du JSON ou une valeur par ligne (`--format csv|json|values`, obligatoire sur l'entrée standard) ; `--batch N` découpe les gros fichiers.
 
 ## Alertes
 
-```bash
-cscli alerts list [--since 24h] [--until 1h] [--scope Ip] [--value <IP>] [--scenario <S>] [--range <CIDR>] [-o json]
-cscli alerts inspect <ID> [-d|--details]
-cscli alerts delete [--scope ... --value ... | --scenario ... | --range ... | --all]
-cscli alerts flush                         # purge selon la rétention
-```
-
-## Hub et objets
+Une **alerte** est la trace d'un scénario déclenché ; elle survit à la décision.
 
 ```bash
-cscli hub list [-a] ; cscli hub update ; cscli hub upgrade [--force] ; cscli hub types
+cscli alerts list --since 24h --limit 0                    # 0 = sans limite (50 par défaut)
+cscli alerts list --scenario crowdsecurity/ssh-bf --type ban
+cscli alerts list --origin lists --all                     # --all : inclure l'API centrale
+cscli alerts inspect 123 --details                         # événements à l'origine de l'alerte
+cscli alerts delete --range 198.51.100.0/24
+cscli alerts flush --max-items 1000 --max-age 7d           # purge de la base
 ```
 
-Chaque type d'objet partage `list`, `install`, `remove`, `upgrade`, `inspect` :
+Filtres de `list` : `--since`, `--until`, `--ip`, `--range`, `--scope`, `--value`, `--scenario`, `--type`, `--origin` (`cscli`, `crowdsec`, `console`, `cscli-import`, `lists`, `CAPI`…), `--kind` (`crowdsec`, `waf`, `bot-detection`, `capi`…), `--contained`, `--machine`.
+
+## Hub
 
 ```bash
-cscli collections list ; cscli collections install crowdsecurity/nginx [--force] [--ignore]
-cscli collections inspect crowdsecurity/sshd [--diff] [--rev] ; cscli collections remove crowdsecurity/nginx [--purge] [--all]
-cscli parsers install crowdsecurity/syslog-logs
-cscli scenarios inspect crowdsecurity/ssh-bf [-o json]
-cscli postoverflows list ; cscli contexts list
-# WAF (AppSec, versions récentes)
-cscli appsec-configs list ; cscli appsec-rules install crowdsecurity/vpatch-* [--force]
+cscli hub update                       # télécharger l'index (--with-content : avec le contenu)
+cscli hub upgrade --dry-run            # montrer ce qui serait mis à jour
+cscli hub upgrade --interactive
+cscli hub list --status outdated,tainted
+cscli hub search nginx                 # rechercher un objet
+cscli hub types ; cscli hub branch
 ```
 
-| Sous-commande | Rôle | Drapeaux |
-| --- | --- | --- |
-| `list` | Objets installés (ou `-a` tous) | `-a/--all`, `-o json` |
-| `install <auteur/nom>` | Installer depuis le hub | `--force`, `--ignore`, `--download-only` |
-| `remove <nom>` | Désinstaller | `--purge`, `--all`, `--force` |
-| `upgrade [<nom>]` | Mettre à jour | `--all`, `--force` |
-| `inspect <nom>` | Détails et métriques | `--diff`, `--rev`, `--no-metrics`, `-o json` |
+États possibles pour `--status` : `installed`, `not-installed`, `up-to-date`, `outdated`, `tainted` (modifié localement), `local`.
+
+### Objets du hub
+
+`collections`, `parsers`, `scenarios`, `postoverflows`, `contexts`, `appsec-configs` et `appsec-rules` partagent les mêmes sous-commandes :
+
+```bash
+cscli collections list -a                                    # -a : y compris non installées
+cscli collections install crowdsecurity/nginx crowdsecurity/sshd
+cscli scenarios inspect crowdsecurity/ssh-bf                 # état, dépendances, métriques
+cscli parsers inspect crowdsecurity/sshd-logs --diff         # écart avec la version du hub
+cscli appsec-rules install crowdsecurity/crs --dry-run
+cscli collections upgrade --all
+cscli collections remove crowdsecurity/nginx --purge
+sudo systemctl reload crowdsec                               # appliquer
+```
+
+| Sous-commande | Options |
+| --- | --- |
+| `install` | `-d, --download-only`, `--dry-run`, `--force`, `--ignore`, `-i, --interactive` |
+| `remove` | `--all`, `--purge` (supprime aussi le fichier), `--force`, `--dry-run`, `-i` |
+| `upgrade` | `-a, --all`, `--force`, `--dry-run`, `-i` |
+| `inspect` | `--diff`, `--rev`, `--no-metrics`, `-u, --url` |
+| `list` | `-a, --all` |
+
+`--force` écrase un objet **modifié localement** : sauvegardez vos adaptations avant.
+
+## Listes d'autorisation
+
+Gérées dans la base, elles s'appliquent à toutes les machines reliées à l'API locale, sans redémarrage.
+
+```bash
+cscli allowlists create admins -d "Réseaux d'administration"
+cscli allowlists add admins 10.0.99.0/24 192.0.2.10 -d "bastion"
+cscli allowlists add admins 198.51.100.4 -e 24h              # expiration automatique
+cscli allowlists import admins -i admins.csv                 # colonnes value,expiration,comment
+cscli allowlists check 10.0.99.12                            # l'adresse est-elle couverte ?
+cscli allowlists list ; cscli allowlists inspect admins
+cscli allowlists remove admins 192.0.2.10 ; cscli allowlists delete admins
+```
 
 ## Bouncers et machines
 
 ```bash
-cscli bouncers list ; cscli bouncers add <nom> [--key <CLE>]      # affiche la clé d'API
-cscli bouncers delete <nom> ; cscli bouncers prune [--duration 60m] ; cscli bouncers inspect <nom>
-cscli machines list ; cscli machines add <nom> [--auto|--password <MDP>|--file <f>] [--force]
-cscli machines delete <nom> ; cscli machines prune ; cscli machines validate <nom> ; cscli machines inspect <nom>
+cscli bouncers add pare-feu-01                   # affiche la clé d'API une seule fois
+cscli bouncers list ; cscli bouncers inspect pare-feu-01
+cscli bouncers delete ancien --ignore-missing
+cscli bouncers prune -d 45m                      # sans contact depuis 45 min (défaut 1 h)
+
+cscli machines add srv-web-01 --auto             # mot de passe généré
+cscli machines add srv-web-02 --auto -f- > identifiants.yaml
+cscli machines list ; cscli machines inspect srv-web-01 --hub
+cscli machines validate srv-web-01
+cscli machines prune --duration 1h --not-validated-only --force
 ```
 
-## API locale, centrale et de polling
+> [!WARNING]
+> Sans `-f`, `machines add` écrit dans `/etc/crowdsec/local_api_credentials.yaml` : sur le serveur central, précisez toujours un autre fichier pour ne pas remplacer ses propres identifiants.
+
+## API locale, centrale et de scrutation
 
 ```bash
-cscli lapi status                          # l'agent joint-il la LAPI ?
-cscli lapi register [--machine <nom>] [--url <URL>]
-cscli lapi context detect <type> ; cscli lapi context status    # contexte d'alerte envoyé
-cscli capi status ; cscli capi register    # API centrale CrowdSec (signaux communautaires)
-cscli papi status                          # Polling API (décisions poussées depuis la console)
+cscli lapi status
+cscli lapi register -u http://10.0.98.40:8080 --machine srv-web-01        # --token : inscription automatique
+cscli lapi context detect crowdsecurity/sshd-logs                         # champs disponibles
+cscli lapi context add --key source_ip --value evt.Meta.source_ip
+cscli lapi context status ; cscli lapi context delete
+cscli capi register ; cscli capi status                                   # renseignement communautaire
+cscli papi status ; cscli papi sync                                       # ordres venant de la console
 ```
 
-## Console (SaaS CrowdSec)
+## Console
 
 ```bash
-cscli console enroll <JETON> [--name <nom>] [--tags <t1,t2>] [--overwrite]
-cscli console enable <option>|--all ; cscli console disable <option>|--all ; cscli console status
+cscli console enroll --name srv-web-01 --tags production CLE_D_INSCRIPTION
+cscli console enroll --quick                       # inscription par lien, sans clé
+cscli console enable context manual ; cscli console disable tainted
+cscli console status
 ```
 
-Options d'échange avec la console : `console_management`, `context`, `manual`, `tainted`, `custom` (partage des décisions manuelles, du contexte, etc.).
+Données partagées, activables séparément : `custom` (scénarios maison), `manual` (décisions manuelles), `tainted` (scénarios modifiés), `context` (contexte des alertes), `console_management` (gestion depuis la console).
 
 ## Métriques, notifications, simulation
 
 ```bash
-cscli metrics                              # tableau : lignes lues/analysées, buckets, décisions, bouncers
-cscli metrics show acquisition parsers scenarios lapi [-o json]
-cscli notifications list ; cscli notifications inspect <nom> ; cscli notifications test <nom> ; cscli notifications reinject <ID>
-cscli simulation enable [<scénario>|--global] ; cscli simulation disable ... ; cscli simulation status
+cscli metrics                                      # vue d'ensemble
+cscli metrics list                                 # familles disponibles
+cscli metrics show acquisition parsers scenarios -o json
+cscli metrics show engine --url http://10.0.98.40:6060/metrics
+
+cscli notifications list ; cscli notifications inspect email_default
+cscli notifications test email_default             # envoyer une alerte factice
+cscli notifications reinject 123                   # renvoyer une alerte existante
+
+cscli simulation enable crowdsecurity/ssh-bf       # détecter sans bannir
+cscli simulation enable --global ; cscli simulation status
 ```
 
-## Configuration, diagnostic, mise au point
+## Installation assistée
 
 ```bash
-cscli config show [-o json] ; cscli config show-yaml ; cscli config backup <dir> ; cscli config restore <dir>
-cscli config feature-flags
-cscli explain --file /var/log/nginx/access.log --type nginx [-v] [--crowdsec /usr/bin/crowdsec]
-cscli explain --log "Failed password for root from 203.0.113.50 ..." --type syslog
-cscli explain -i --type syslog             # depuis l'entrée standard ; --dsn pour une source
-cscli support dump -f support.zip          # archive de diagnostic pour le support
-cscli version
+cscli setup interactive                            # détecte, demande, installe
+cscli setup unattended                             # sans question
+cscli setup detect --yaml > setup.yaml             # ou étape par étape
+cscli setup validate setup.yaml
+cscli setup install-hub setup.yaml --dry-run
+cscli setup install-acquisition setup.yaml --acquis-dir /etc/crowdsec/acquis.d
+cscli setup detect --list-supported-services
 ```
 
-## Hubtest (tests de parseurs/scénarios)
+## Diagnostic
 
 ```bash
-cscli hubtest create <nom> --parsers crowdsecurity/syslog-logs --scenarios crowdsecurity/ssh-bf
-cscli hubtest run <nom>|--all [--clean] ; cscli hubtest info <nom> ; cscli hubtest list
-cscli hubtest coverage ; cscli hubtest eval <nom> --expr '...' ; cscli hubtest clean <nom>
-```
-
-## Setup et allowlists (versions récentes)
-
-```bash
-# Détection automatique des services et des sources de journaux
-cscli setup detect [--detect-config <f>] ; cscli setup install-hub detected.yaml ; cscli setup datasources detected.yaml
-cscli setup unattended ; cscli setup validate detected.yaml
-# Listes d'autorisation centralisées (remplacent le parseur whitelist pour beaucoup de cas)
-cscli allowlists create <nom> -d "admins" ; cscli allowlists add <nom> 10.0.99.0/24 [-d "raison"] [-e 720h]
-cscli allowlists list ; cscli allowlists inspect <nom> ; cscli allowlists check <IP>
-cscli allowlists remove <nom> <IP> ; cscli allowlists delete <nom>
+cscli explain --file /var/log/nginx/access.log --type nginx
+cscli explain --log "Failed password for root from 203.0.113.50 port 51234 ssh2" --type syslog -v
+tail -n 5 access.log | cscli explain --type nginx -f -
+cscli explain --dsn "file:///var/log/auth.log" --type syslog --failures     # lignes non reconnues
+cscli config show ; cscli config show --key Config.API.Server.ListenURI
+cscli config show-yaml ; cscli config feature-flags
+cscli bot match --ip 66.249.66.1 --user-agent "Googlebot/2.1"               # robot légitime ?
+cscli support dump -f /tmp/crowdsec-support.zip                             # --fast : sans profilage
 ```
 
 > [!NOTE]
-> Le *dashboard* Metabase (`cscli dashboard setup/start/stop/remove`) est **déprécié** dans les versions récentes au profit de la console SaaS et des exports Prometheus (`cscli metrics`). La liste blanche par parseur (`parsers/s02-enrich`) reste valable mais les **allowlists** centralisées sont préférées à partir de 1.6.5.
+> `cscli config backup`, `cscli config restore` et `cscli dashboard` ont disparu des versions actuelles. Sauvegardez `/etc/crowdsec/` et la base (`/var/lib/crowdsec/data/`), et utilisez les métriques Prometheus pour les tableaux de bord.
 
-Remédiation, bouncers prêts à l'emploi et exploitation : [[02-remediation-exploitation|remédiation]] · aide-mémoire condensé : [[90-aide-memoire|aide-mémoire]].
+## Tester ses parseurs et scénarios
+
+```bash
+cscli hubtest create mon-test --type syslog
+cscli hubtest create mon-scenario --parsers crowdsecurity/nginx --scenarios crowdsecurity/http-probing
+cscli hubtest run mon-test ; cscli hubtest run --all --max-jobs 4
+cscli hubtest explain mon-test -v ; cscli hubtest eval mon-test -e 'results["s00-raw"]'
+cscli hubtest list ; cscli hubtest info mon-test
+cscli hubtest coverage --percent ; cscli hubtest clean mon-test
+```
+
+Aide-mémoire condensé : [[90-aide-memoire|aide-mémoire]].

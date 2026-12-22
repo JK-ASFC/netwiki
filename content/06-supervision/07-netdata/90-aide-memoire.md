@@ -25,10 +25,9 @@ sudo netdatacli reload-labels               # recharger les étiquettes d'hôte
 sudo netdatacli version
 sudo netdatacli aclk-state                  # état de la connexion à Netdata Cloud (ACLK)
 sudo netdatacli dumpconfig                  # configuration effective (toutes sections résolues)
-sudo netdatacli functions                   # lister les fonctions en direct disponibles
-sudo netdatacli function processes          # exécuter une fonction (ex. table des processus)
-sudo netdatacli health-cmdapi-command DISABLE ALL    # désactiver temporairement toutes les alertes
-sudo netdatacli reload-health               # (réactive après maintenance)
+sudo netdatacli reload-claiming-state       # relire l'état de rattachement au Cloud
+sudo netdatacli reopen-logs                 # rouvrir les journaux (rotation)
+sudo netdatacli help                        # toutes les commandes de la version installée
 ```
 
 ## Configuration

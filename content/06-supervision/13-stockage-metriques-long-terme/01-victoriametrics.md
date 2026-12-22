@@ -68,9 +68,10 @@ Il accepte aussi le *push* : `remote_write` Prometheus, protocoles **InfluxDB** 
 
 ```bash
 vmalert -datasource.url=http://vm:8428 \
-  -remoteWrite.url=http://vm:8428 \          # où écrire les règles d'enregistrement
+  -remoteWrite.url=http://vm:8428 \
   -notifier.url=http://alertmanager:9093 \
-  -rule=/etc/vmalert/*.yml                    # mêmes fichiers de règles que Prometheus
+  -rule="/etc/vmalert/*.yml"
+# remoteWrite : où écrire le résultat des règles d'enregistrement ; rule : mêmes fichiers que Prometheus
 ```
 
 Les fichiers de règles sont **identiques** à ceux de Prometheus (`groups: [{ rules: [...] }]`). `-external.url` permet des liens cliquables depuis Alertmanager vers vmui.

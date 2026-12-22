@@ -49,7 +49,7 @@ sudo zmap -p 3389 10.0.0.0/8 -B 50M -o rdp.csv && zgrab2 tls --port 443 < https-
 
 | Option ZMap | Rôle |
 | --- | --- |
-| `-p <port>` | Port cible (un seul par passe, ZMap étant mono-port) |
+| `-p <port>` | Port cible ; un seul par passe jusqu'à ZMap 3, listes et plages à partir de ZMap 4 |
 | `-B <débit>` | Bande passante (`10M`, `50M`) — alternative à `-r` (pps) |
 | `-b <fichier>` | Liste d'exclusion (*blocklist*) |
 | `-o <fichier>` | Sortie (CSV par défaut) |

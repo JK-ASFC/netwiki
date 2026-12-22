@@ -116,11 +116,11 @@ Les modules s'activent dans `modules_enabled` de la section globale (le fichier 
 | Historique / multi-appareils | `mam` (archive), `carbons`, `smacks` (reprise de session), `offline` |
 | Présence / profil | `pep`, `vcard4`, `vcard_legacy`, `blocklist`, `lastactivity` |
 | HTTP / web | `bosh`, `websocket`, `http`, `http_file_share`, `http_files` |
-| Salons | `muc`, `muc_mam` (historique des salons), `muc_mention_notifications` |
+| Salons | `muc`, `muc_mam` (historique des salons), `muc_mention_notifications` (communautaire) |
 | Mobile | `csi_simple` (économie de batterie), `cloud_notify` (push, communautaire) |
 | Sécurité / limites | `limits`, `firewall` (règles, communautaire), `s2s_bidi`, `tombstones`, `watchregistrations` |
-| Administration | `admin_adhoc`, `admin_shell`, `admin_telnet`, `announce` |
-| Authentification | `auth_internal_hashed` (défaut), `auth_ldap` (communautaire), `auth_sql`, `auth_oauthbearer` |
+| Administration | `admin_adhoc`, `admin_shell`, `announce` |
+| Authentification | `auth_internal_hashed` (défaut), `auth_internal_plain`, `auth_anonymous`, `auth_ldap` (livré par certains paquets, sinon communautaire) |
 | Appels (A/V) | `turn_external` (coturn), `external_services` |
 
 ```bash
