@@ -40,4 +40,4 @@ docker compose up -d
 <!-- CAPTURE: Passbolt — liste des mots de passe et partage par groupe | _assets/passbolt-liste.png -->
 <!-- CAPTURE: Psono — coffre et dossiers partagés | _assets/psono-coffre.png -->
 
-Commandes : [[90-aide-memoire|aide-mémoire]].
+Commandes : [[90-aide-memoire|aide-mémoire]] · [[02-reference-commandes|Référence complète des commandes]].

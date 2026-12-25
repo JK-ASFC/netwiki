@@ -5,7 +5,7 @@ tags: [aide-mémoire, ossec, hids]
 icon: terminal
 ---
 
-Explications : [[01-presentation-installation|OSSEC]].
+Explications : [[01-presentation-installation|OSSEC]]. Toutes les options : [[02-reference-commandes|Référence complète des commandes]].
 
 ```bash
 sudo /var/ossec/bin/ossec-control status ; sudo /var/ossec/bin/ossec-control restart

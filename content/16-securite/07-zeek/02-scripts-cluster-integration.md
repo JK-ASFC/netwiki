@@ -117,3 +117,5 @@ La rétention locale se règle dans `zeekctl.cfg` (`LogExpireInterval = 30day`, 
 | Champs `local_orig` faux | `networks.cfg` incomplet | Déclarer tous les réseaux internes |
 | Disque plein | Rétention trop longue, `files` extraits | `LogExpireInterval`, extraction ciblée |
 | `weird.log` très volumineux | Délestages actifs sur la carte (paquets « géants »), trafic tronqué | `ethtool -K … gro off lro off` |
+
+Toutes les options : [[03-reference-commandes|Référence complète des commandes]].

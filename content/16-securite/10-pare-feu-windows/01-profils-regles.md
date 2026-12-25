@@ -85,4 +85,4 @@ New-NetFirewallRule -DisplayName "Sortant WSUS/proxy" -Direction Outbound -Proto
 
 Testez en **mode audit** (journalisation des paquets bloqués) avant de bloquer, sur une préproduction représentative.
 
-Suite : [[02-gpo-ipsec-journalisation|GPO, IPsec, journalisation et dépannage]].
+Suite : [[02-gpo-ipsec-journalisation|GPO, IPsec, journalisation et dépannage]] · [[03-reference-commandes|Référence complète des commandes]].

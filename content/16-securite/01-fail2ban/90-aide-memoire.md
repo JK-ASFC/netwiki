@@ -5,7 +5,7 @@ tags: [aide-mémoire, fail2ban, fail2ban-client, fail2ban-regex, sécurité, ssh
 icon: terminal
 ---
 
-Référence rapide ; les explications sont dans [[01-presentation-configuration|fail2ban]].
+Référence rapide ; les explications sont dans [[01-presentation-configuration|fail2ban]]. Toutes les options : [[03-reference-commandes|Référence complète des commandes]].
 
 ## fail2ban-client
 

@@ -5,7 +5,7 @@ tags: [aide-mémoire, sops]
 icon: terminal
 ---
 
-Explications : [[01-presentation-utilisation|SOPS]].
+Explications : [[01-presentation-utilisation|SOPS]]. Toutes les options : [[02-reference-commandes|Référence complète des commandes]].
 
 ```bash
 sops --version ; sops edit f.yaml ; sops encrypt -i --age age1… f.yaml ; sops encrypt --input-type dotenv --output-type dotenv .env > .env.enc

@@ -21,7 +21,7 @@ Clients : dans l'interface, *Server Artifacts → Server.Utils.CreateMSI* génè
 
 ### Collectes et chasses
 
-- **Collect** sur un poste : artefacts `Windows.System.Pslist`, `Windows.Network.Netstat`, `Windows.Persistence.PermanentWMIEvents`, `Windows.EventLogs.EvtxHunter`, `Windows.KapeFiles.Targets` (collecte type KAPE).
+- **Collect** sur un poste : artefacts `Windows.System.Pslist`, `Windows.Network.Netstat`, `Windows.Persistence.PermanentWMIEvents`, `Windows.EventLogs.EvtxHunter`, `Windows.Triage.Targets` (collecte type KAPE, à importer d'abord avec l'artefact serveur `Server.Import.Extras`).
 - **Hunt** sur tout le parc : par exemple chercher un hachage, un nom de fichier, une clé de registre ou une connexion vers une IP malveillante.
 - **Notebooks** : analyser les résultats en VQL ; **Event monitoring** : surveillance continue (création de processus, journaux).
 - **Collecteur hors ligne** : exécutable autonome pour une machine isolée du réseau.
@@ -40,4 +40,4 @@ Déploiement par conteneurs (Docker Compose du projet) avec une base MySQL et **
 <!-- CAPTURE: Velociraptor — résultats d'une chasse sur le parc | _assets/velociraptor-chasse.png -->
 <!-- CAPTURE: Velociraptor — vue d'un client et collecte d'artefacts | _assets/velociraptor-client.png -->
 
-Commandes : [[90-aide-memoire|aide-mémoire]].
+Commandes : [[90-aide-memoire|aide-mémoire]] · [[02-reference-commandes|Référence complète des commandes]].

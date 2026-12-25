@@ -3,9 +3,12 @@ title: Référence complète des commandes
 description: Référence exhaustive des outils ClamAV — clamscan (toutes les options : sélection, actions, formats scannés, alertes heuristiques, limites de ressources, PUA, DLP), clamdscan (client du démon : multiscan, fdpass, stream, ping), freshclam (mise à jour des bases, démon, hooks), sigtool (hachages, signatures, CVD, cdiff, signatures détachées), clamd, clamconf, clamonacc, clamdtop et clambc.
 tags: [clamav, clamscan, clamdscan, freshclam, sigtool, référence, antivirus]
 icon: terminal
+verifie: 2026-12-25
+version_testee: ClamAV 1.5.5
+source: https://docs.clamav.net/manual/Usage/Scanning.html
 ---
 
-Référence exhaustive des outils **ClamAV** (1.x). Explications et intégrations : [[01-presentation-installation|ClamAV]] · [[02-integrations-exploitation|intégrations]]. Codes de retour des scanners : **0** rien, **1** virus trouvé, **2** erreur.
+Référence relevée avec l'aide de chaque outil **ClamAV 1.5**. Explications et intégrations : [[01-presentation-installation|ClamAV]] · [[02-integrations-exploitation|intégrations]]. Codes de retour des scanners : **0** rien, **1** virus trouvé, **2** erreur.
 
 ## clamscan — analyse autonome
 
@@ -35,6 +38,9 @@ clamscan -r --move=/quarantaine --log=/var/log/clamscan.log /home
 | `-d, --database=FICHIER\|DIR` | Base de signatures à charger |
 | `--official-db-only[=yes\|no]` | Seulement les signatures officielles |
 | `--fail-if-cvd-older-than=JOURS` | Échec si la base est trop ancienne |
+| `--cvdcertsdir=DIR` | Certificat racine servant à vérifier la signature des bases |
+| `--fips-limits` | Refuser MD5 et SHA-1 ; les bases doivent alors avoir un fichier `.sign` |
+| `--disable-cache` | Ne pas mémoriser les empreintes déjà analysées |
 | `-r, --recursive` · `-z, --allmatch` | Récursif · continuer après une correspondance |
 | `--cross-fs[=yes\|no]` | Traverser les systèmes de fichiers |
 | `--follow-dir-symlinks=0\|1\|2` · `--follow-file-symlinks=0\|1\|2` | Suivi des liens symboliques |
@@ -55,18 +61,18 @@ clamscan -r --move=/quarantaine --log=/var/log/clamscan.log /home
 | --- | --- |
 | `--bytecode[=yes\|no]` · `--bytecode-unsigned` · `--bytecode-timeout=N` | Moteur *bytecode* (recommandé activé) |
 | `--detect-pua[=yes\|no]` · `--include-pua=CAT` · `--exclude-pua=CAT` | Applications potentiellement indésirables |
-| `--detect-structured` · `--structured-ssn-format=0\|1\|2` · `--structured-{ssn,cc}-count=N` | DLP : numéros de sécurité sociale / cartes bancaires |
+| `--detect-structured` · `--structured-ssn-format=0\|1\|2` · `--structured-{ssn,cc}-count=N` · `--structured-cc-mode=0\|1` | DLP : numéros de sécurité sociale / cartes bancaires |
 | `--scan-mail` · `--phishing-sigs` · `--phishing-scan-urls` | Courriel et hameçonnage |
 | `--heuristic-alerts[=yes\|no]` · `--heuristic-scan-precedence` | Détection algorithmique |
 | `--normalize[=yes\|no]` | Normaliser HTML/script (mettre `no` pour la compatibilité YARA) |
-| `--scan-pe\|elf\|ole2\|pdf\|swf\|html\|xmldocs\|hwp3\|archive\|image` | Activer/désactiver un format (`[=yes\|no]`) |
+| `--scan-pe\|elf\|ole2\|pdf\|swf\|html\|xmldocs\|hwp3\|onenote\|archive\|image` | Activer/désactiver un format (`[=yes\|no]`) |
 | `--scan-image-fuzzy-hash` | Hachage flou d'images |
 | `--statistics=none\|bytecode\|pcre` | Statistiques d'exécution |
 | `--nocerts` · `--dumpcerts` | Authenticode (PE) : désactiver / afficher la chaîne |
 
 ### Alertes (`[=yes|no]`)
 
-`--alert-broken` (PE/ELF cassés), `--alert-encrypted` / `--alert-encrypted-archive` / `--alert-encrypted-doc`, `--alert-macros` (macros VBA OLE2), `--alert-exceeds-max`, `--alert-phishing-ssl`, `--alert-phishing-cloak`, `--alert-partition-intersection`.
+`--alert-broken` (PE/ELF cassés), `--alert-broken-media` (images cassées), `--alert-encrypted` / `--alert-encrypted-archive` / `--alert-encrypted-doc`, `--alert-macros` (macros VBA OLE2), `--alert-exceeds-max`, `--alert-phishing-ssl`, `--alert-phishing-cloak`, `--alert-partition-intersection`.
 
 ### Limites de ressources (anti-*zip bomb*)
 
@@ -74,7 +80,7 @@ clamscan -r --move=/quarantaine --log=/var/log/clamscan.log /home
 
 ## clamdscan — client du démon clamd
 
-Accepte les options de clamscan mais en **ignore** la plupart (c'est `clamd` qui scanne selon `clamd.conf`).
+Il n'a que les options ci-dessous : limites, formats et heuristiques se règlent dans `clamd.conf`, car c'est `clamd` qui analyse.
 
 ```bash
 clamdscan -m --fdpass -i /srv/partage         # multiscan, passage de descripteur, infectés seuls
@@ -107,12 +113,13 @@ freshclam -d -c 24                         # démon, 24 vérifications/jour
 | `--config-file=FICHIER` · `-l, --log=FICHIER` | Configuration · journal |
 | `--datadir=DIR` | Répertoire d'installation des bases (absolu, accessible en écriture) |
 | `-u, --user=UTILISATEUR` · `-a, --local-address=IP` | Utilisateur · IP source des téléchargements |
-| `--daemon-notify=/chemin/clamd.conf` | Prévenir clamd des nouvelles bases |
+| `--daemon-notify=/chemin/clamd.conf` | Prévenir clamd des nouvelles bases (absent de l'aide ; réglage `NotifyClamd`) |
+| `--cvdcertsdir=DIR` | Certificat racine servant à vérifier la signature des bases |
 | `--on-update-execute=CMD` · `--on-error-execute=CMD` · `--on-outdated-execute=CMD` | Déclencheurs (`%v` = nouvelle version ; `EXIT_n` accepté) |
-| `--update-db=main\|daily\|bytecode\|safebrowsing\|<nom>` | Limiter aux bases voulues (répétable) |
+| `--update-db=main\|daily\|bytecode\|<nom>` | Limiter aux bases voulues (répétable) |
 | `--no-dns` · `--show-progress` · `--no-warnings` | Vérification sans DNS · progression · pas d'avertissements |
 
-Variables : `CURL_CA_BUNDLE`, `FRESHCLAM_CLIENT_CERT`/`_KEY`/`_KEY_PASSWD`. Codes de retour spécifiques (extrait) : 52 problème réseau, 58 base illisible côté serveur, 59 miroirs désynchronisés.
+Variables : `CVD_CERTS_DIR`, `CURL_CA_BUNDLE`, `FRESHCLAM_CLIENT_CERT`/`_KEY`/`_KEY_PASSWD`. Codes de retour spécifiques (extrait) : 52 problème réseau, 58 base illisible côté serveur, 59 miroirs désynchronisés.
 
 ## sigtool — signatures et bases
 
@@ -127,7 +134,7 @@ sigtool --find-sigs=REGEX | sigtool --decode-sigs  # retrouver puis décoder des
 | Domaine | Options |
 | --- | --- |
 | Lister / chercher | `-l, --list-sigs[=FICHIER]`, `-f, --find-sigs=REGEX`, `--decode-sigs`, `--test-sigs=BASE CIBLE` |
-| Générer | `--md5`, `--sha1`, `--sha2-256` (`--sha256` déprécié), `--mdb` (hash de section PE), `--imp` (IAT), `--fuzzy-img` |
+| Générer | `--md5`, `--sha1`, `--sha2-256` (`--sha256` reste accepté), `--mdb` (hash de section PE), `--imp` (IAT), `--fuzzy-img` |
 | Normaliser | `--html-normalise=F`, `--ascii-normalise=F`, `--utf16-decode=F` |
 | Analyser | `--vba=F`, `--vba-hex=F`, `--print-certs=F`, `--hex-dump` |
 | CVD | `-i, --info`, `-b, --build=F` (`--server`/`--unsigned`/`--hybrid`/`--cvd-version`/`--flevel`/`--no-cdiff`/`--max-bad-sigs`), `-u, --unpack=F`, `--unpack-current` |
@@ -141,11 +148,20 @@ clamd                                     # démon de scan (clamd.conf)
 clamdtop                                  # tableau de bord temps réel du démon (connexions, files, hits)
 clamconf                                  # afficher la configuration effective (clamd.conf + freshclam.conf)
 clamconf -g clamd.conf > clamd.conf       # générer un fichier de configuration d'exemple
+clamconf -n                               # seulement les réglages différents du défaut
 clamonacc                                 # analyse à l'accès (On-Access, via fanotify) — couple à clamd
 clambc <fichier.cbc>                      # exécuteur/testeur de bytecode ClamAV
-clamsubmit                                # soumettre un faux positif / un échantillon à ClamAV
+clamsubmit -N "Nom" -e adresse@corp.exemple.fr -n echantillon.bin                # malware non détecté
+clamsubmit -N "Nom" -e adresse@corp.exemple.fr -p fichier.bin -V Nom.Signature   # faux positif
 cvdupdate                                 # (paquet Python) miroir privé des bases CVD pour un parc
 ```
+
+| Outil | Options |
+| --- | --- |
+| `clamd` | `-F, --foreground`, `-c, --config-file`, `-l, --log`, `-p, --pid`, `--datadir`, `--fail-if-cvd-older-than`, `--cvdcertsdir`, `--debug` |
+| `clamonacc` | `-F, --foreground`, `-W, --watch-list=F`, `-e, --exclude-list=F`, `-l, --log`, `-c, --config-file`, `-p, --ping`, `-w, --wait`, `--fdpass`, `--stream`, `-z, --allmatch`, `--remove`, `--move`, `--copy` |
+| `clamconf` | `-c, --config-dir`, `-n, --non-default`, `-g, --generate-config` |
+| `clambc` | `-i, --info`, `-p, --printsrc`, `-f, --force-interpreter`, `-T, --trace` ; n'exécuter que du *bytecode* de confiance |
 
 - **clamd.conf** : `LocalSocket`, `TCPSocket`/`TCPAddr`, `MaxThreads`, `StreamMaxLength`, `OnAccessIncludePath`, `OnAccessPrevention`, `ExcludePath`, limites `Max*` (mêmes notions que clamscan).
 - **On-Access** (`clamonacc` + `OnAccess*` dans clamd.conf) : analyse à la volée à l'ouverture/exécution des fichiers.

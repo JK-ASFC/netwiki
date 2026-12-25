@@ -85,4 +85,4 @@ Composants : rôle **WDS** avec la fonctionnalité *Déverrouillage réseau BitL
 
 Les **lecteurs amovibles** sont chiffrés avec un mot de passe ou une carte à puce (`Enable-BitLocker -MountPoint E: -PasswordProtector`) ; la GPO peut imposer le chiffrement avant toute écriture.
 
-Suite : [[02-gestion-recuperation-depannage|gestion, récupération et dépannage]].
+Suite : [[02-gestion-recuperation-depannage|gestion, récupération et dépannage]] · [[03-reference-commandes|Référence complète des commandes]].
