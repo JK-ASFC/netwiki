@@ -1,6 +1,6 @@
 # Captures d'écran à ajouter
 
-460 capture(s) attendue(s) dans 128 fiche(s). Déposez chaque image au chemin indiqué, puis lancez `node scripts/captures.mjs --appliquer`.
+456 capture(s) attendue(s) dans 125 fiche(s). Déposez chaque image au chemin indiqué, puis lancez `node scripts/captures.mjs --appliquer`.
 
 ## 01-annuaire-identite/12-389-directory-server
 
@@ -199,6 +199,12 @@
 | Image à créer | Écran | Article |
 | --- | --- | --- |
 | `content/07-proxy-cache/14-proxys-bases-de-donnees/_assets/maxscale-gui.png` | MaxScale GUI — tableau de bord et topologie de réplication | `02-proxysql-maxscale.md` |
+
+## 07-proxy-cache/17-pangolin
+
+| Image à créer | Écran | Article |
+| --- | --- | --- |
+| `content/07-proxy-cache/17-pangolin/_assets/pangolin-ressources.png` | tableau de bord Pangolin, liste des ressources avec leur site et leur protection | `01-presentation-installation.md` |
 
 ## 08-acces-distant-vpn/11-netbird-nebula
 

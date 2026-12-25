@@ -207,7 +207,7 @@ NetWiki documente progressivement les services listés ci-dessous. Un même logi
 | 191 | Catalogue — relais et outils réseau : socat, ncat, netcat-openbsd, GNU inetutils | ✅ |
 | 192 | Catalogue — diagnostic L2/L3 : traceroute, fping, arp-scan, arping | ✅ |
 | 193 | Catalogue — Wi-Fi et homme du milieu : Kismet (WIDS) ; Ettercap, Bettercap, MITMf, Aircrack-ng traités sous l'angle de la défense — fin du catalogue | ✅ |
-| 194 | Hors catalogue initial — sauvegarde : Relax-and-Recover, BackupPC, zrepl, Plakar, Backrest (restic), Vorta (BorgBackup) | ✅ |
+| 195 | Hors catalogue initial — proxy et tunnels : frp, rathole, Cloudflare Tunnel, zrok, Pangolin, sslh, stunnel, BunkerWeb | ✅ |
 
 ## Annuaire, identité & secrets
 
@@ -279,6 +279,11 @@ NetWiki documente progressivement les services listés ci-dessous. Un même logi
 | [[04-traefik/01-presentation-installation\|Traefik]] | traefik | traefik | traefik | ✅ |
 | [[05-nginx-proxy-manager/01-presentation-installation-exploitation\|Nginx Proxy Manager]] | Docker | Docker | Docker | ✅ |
 | [[06-dante/01-presentation-configuration\|Dante (SOCKS)]] | dante-server | ➖ | dante | ✅ |
+| [[15-frp-rathole/01-frp\|frp]] · [[15-frp-rathole/02-rathole\|rathole]] | frp, rathole | frp, rathole | frp, rathole | ✅ |
+| [[16-cloudflared-zrok/01-cloudflared\|Cloudflare Tunnel]] · [[16-cloudflared-zrok/02-zrok\|zrok]] | cloudflared, zrok2 | cloudflared, zrok2 | cloudflared, zrok2 | ✅ |
+| [[17-pangolin/01-presentation-installation\|Pangolin]] | Docker | ➖ (site : CLI) | ➖ (site : CLI) | ✅ |
+| [[18-sslh-stunnel/01-sslh\|sslh]] · [[18-sslh-stunnel/02-stunnel\|stunnel]] | sslh, stunnel4 | stunnel (sslh : WSL) | sslh, stunnel | ✅ |
+| [[19-bunkerweb/01-presentation-installation\|BunkerWeb]] | bunkerweb | Docker | Docker | ✅ |
 
 ## Accès distant & VPN
 

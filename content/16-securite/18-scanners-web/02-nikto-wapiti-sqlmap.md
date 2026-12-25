@@ -35,4 +35,4 @@ sqlmap -r requete.txt -p recherche --batch --dbms=postgresql --tables -D boutiqu
 
 Les résultats sont des **pistes** : confirmer chaque vulnérabilité manuellement, mesurer l'impact, puis corriger (requêtes paramétrées, échappement des sorties, en-têtes de sécurité, mises à jour) et re-tester.
 
-Suite : [[90-aide-memoire|aide-mémoire]].
+Suite : [[90-aide-memoire|aide-mémoire]] · [[03-reference-commandes|Référence complète des commandes]].

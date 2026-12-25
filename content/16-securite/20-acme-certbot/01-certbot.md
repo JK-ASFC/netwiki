@@ -45,4 +45,4 @@ echo 'systemctl reload postfix dovecot' | sudo tee /etc/letsencrypt/renewal-hook
 
 Fichiers : `/etc/letsencrypt/live/<nom>/` (`fullchain.pem`, `privkey.pem`) — toujours pointer les services vers ces liens, jamais vers `archive/`. Attention aux **limites de débit** de Let's Encrypt (certificats par domaine et par semaine) : testez avec `--staging`.
 
-Suite : [[02-acme-sh|acme.sh]] · [[90-aide-memoire|aide-mémoire]].
+Suite : [[02-acme-sh|acme.sh]] · [[90-aide-memoire|aide-mémoire]] · [[03-reference-commandes|Référence complète des commandes]].

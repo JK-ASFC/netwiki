@@ -121,3 +121,5 @@ Intégrez cette étape aux procédures de changement (mises à jour, déploiemen
 | `Couldn't open file /var/lib/aide/aide.db` | Base non initialisée ou mal nommée | `aideinit` / renommer `aide.db.new` |
 | Vérification très longue | Répertoires volumineux surveillés (données, journaux) | Exclure ou réduire les attributs (`PERMS`) |
 | Faux positifs sur fichiers qui changent toujours | Fichiers d'état | Exclusions `!` |
+
+Toutes les options : [[02-reference-commandes|Référence complète des commandes]].

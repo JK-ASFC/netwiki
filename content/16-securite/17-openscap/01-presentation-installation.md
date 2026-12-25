@@ -43,4 +43,4 @@ oscap oval eval --report vulnerabilites.html rhel-9.oval.xml
 <!-- CAPTURE: OpenSCAP — rapport HTML (score et règles en échec) | _assets/openscap-rapport.png -->
 <!-- CAPTURE: SCAP Workbench — choix du profil et personnalisation | _assets/scap-workbench.png -->
 
-Commandes : [[90-aide-memoire|aide-mémoire]].
+Commandes : [[90-aide-memoire|aide-mémoire]] · [[02-reference-commandes|Référence complète des commandes]].

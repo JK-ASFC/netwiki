@@ -173,6 +173,14 @@
 - ProxySQL | Proxy MySQL | Linux
 - MaxScale (édition communautaire) | Proxy MariaDB | Linux
 - Odyssey | Pooler PostgreSQL | Linux
+- frp | Tunnel et proxy inverse derrière un NAT | Windows, Linux, macOS, BSD
+- rathole | Tunnel TCP et UDP derrière un NAT | Windows, Linux, macOS
+- cloudflared | Client Cloudflare Tunnel | Windows, Linux, macOS
+- zrok | Partage public ou privé sur OpenZiti | Windows, Linux, macOS
+- Pangolin | Proxy inverse avec tunnels et authentification | Linux
+- sslh | Multiplexeur de protocoles sur un port | Linux, BSD, macOS
+- stunnel | Ajout de TLS à un service TCP | Windows, Linux, macOS, BSD
+- BunkerWeb | Pare-feu applicatif web (WAF) sur NGINX | Linux
 
 5. SERVEURS WEB, LANGAGES ET RUNTIMES
 -------------------------------------

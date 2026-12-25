@@ -5,7 +5,7 @@ tags: [aide-mémoire, testssl.sh, sslyze, tls]
 icon: terminal
 ---
 
-Explications : [[01-presentation-utilisation|testssl.sh et SSLyze]].
+Explications : [[01-presentation-utilisation|testssl.sh et SSLyze]]. Toutes les options : [[02-reference-commandes|Référence complète des commandes]].
 
 ```bash
 ./testssl.sh -p hote:443 ; ./testssl.sh -E hote ; ./testssl.sh -U hote ; ./testssl.sh -S hote ; ./testssl.sh -h hote

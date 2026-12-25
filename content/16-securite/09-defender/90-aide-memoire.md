@@ -5,7 +5,7 @@ tags: [aide-mémoire, defender, antivirus, powershell, mpcmdrun, asr, mdatp]
 icon: terminal
 ---
 
-Référence rapide ; les explications sont dans [[01-antivirus-configuration|Microsoft Defender]].
+Référence rapide ; les explications sont dans [[01-antivirus-configuration|Microsoft Defender]]. Toutes les options : [[03-reference-commandes|Référence complète des commandes]].
 
 ## État et mises à jour
 

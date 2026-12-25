@@ -40,4 +40,4 @@ step certificate inspect https://intranet.corp.exemple.fr --short
 step ssh certificate jk@corp.exemple.fr id_ecdsa       # certificat SSH utilisateur (provisioner OIDC : connexion SSO)
 ```
 
-Sauvegarder la configuration, la base (`db/`) et surtout la **clé racine** (hors ligne, coffre ou HSM). Suite : [[02-ejbca|EJBCA]] · [[90-aide-memoire|aide-mémoire]].
+Sauvegarder la configuration, la base (`db/`) et surtout la **clé racine** (hors ligne, coffre ou HSM). Suite : [[02-ejbca|EJBCA]] · [[90-aide-memoire|aide-mémoire]] · [[04-reference-commandes|Référence complète des commandes]].

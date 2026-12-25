@@ -5,7 +5,7 @@ tags: [aide-mémoire, velociraptor, vql, grr]
 icon: terminal
 ---
 
-Explications : [[01-presentation-installation|Velociraptor et GRR]].
+Explications : [[01-presentation-installation|Velociraptor et GRR]]. Toutes les options : [[02-reference-commandes|Référence complète des commandes]].
 
 ```bash
 velociraptor gui                                   # instance locale de test (navigateur ouvert automatiquement)

@@ -41,4 +41,4 @@ Debian : `/etc/default/rkhunter` active la vérification quotidienne (`CRON_DAIL
 > [!NOTE]
 > Un avertissement n'est pas une infection : vérifiez le fichier signalé (`dpkg -S`, `rpm -Vf`, empreinte comparée à un système sain). Sur une machine réellement compromise, ne faites pas confiance aux outils locaux : analysez le disque depuis un système sain.
 
-Commandes : [[90-aide-memoire|aide-mémoire]].
+Commandes : [[90-aide-memoire|aide-mémoire]] · [[03-reference-commandes|Référence complète des commandes]].

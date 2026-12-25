@@ -33,4 +33,4 @@ Le mode `TLS_SETUP_ENABLED=simple` donne un accès d'administration initial à `
 3. Activer les protocoles nécessaires (*System Configuration → Protocol Configuration*) : ACME, SCEP (alias avec mot de passe de challenge), EST.
 4. Publier CRL et OCSP sur une URL accessible à tous les clients.
 
-Interface : [[03-interface-graphique|interfaces graphiques]] · commandes : [[90-aide-memoire|aide-mémoire]].
+Interface : [[03-interface-graphique|interfaces graphiques]] · commandes : [[90-aide-memoire|aide-mémoire]] · [[04-reference-commandes|Référence complète des commandes]].
