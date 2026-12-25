@@ -4,7 +4,7 @@ Généré par `node scripts/catalogue.mjs` à partir de [catalogue-services.txt]
 
 | Total | Déjà dans le wiki | Nouvelles fiches | Fiches améliorées | Reste à faire |
 | --- | --- | --- | --- | --- |
-| 1311 | 191 (15 %) | 1116 | 4 | 0 (0 %) |
+| 1319 | 191 (14 %) | 1124 | 4 | 0 (0 %) |
 
 Méthode de rédaction : [METHODE.md](METHODE.md).
 
@@ -153,7 +153,7 @@ Méthode de rédaction : [METHODE.md](METHODE.md).
 | IPsec-tools | VPN IPsec | BSD, Linux | ✅ existant | `08-acces-distant-vpn/04-strongswan` |
 | Mullvad VPN app | Client VPN (composants open source) | Windows, Linux, macOS | 🆕 fait (lot 51) | `08-acces-distant-vpn/13-softether-pritunl-mullvad` |
 
-## 4. PROXY, REVERSE PROXY, LOAD BALANCING ET PASSERELLES — 34/34
+## 4. PROXY, REVERSE PROXY, LOAD BALANCING ET PASSERELLES — 42/42
 
 | Service | Rôle | Plateformes | État | Fiche / cible |
 | --- | --- | --- | --- | --- |
@@ -191,6 +191,14 @@ Méthode de rédaction : [METHODE.md](METHODE.md).
 | ProxySQL | Proxy MySQL | Linux | 🆕 fait (lot 52) | `07-proxy-cache/14-proxys-bases-de-donnees` |
 | MaxScale (édition communautaire) | Proxy MariaDB | Linux | 🆕 fait (lot 52) | `07-proxy-cache/14-proxys-bases-de-donnees` |
 | Odyssey | Pooler PostgreSQL | Linux | 🆕 fait (lot 52) | `07-proxy-cache/14-proxys-bases-de-donnees` |
+| frp | Tunnel et proxy inverse derrière un NAT | Windows, Linux, macOS, BSD | 🆕 fait (lot 195) | `07-proxy-cache/15-frp-rathole` |
+| rathole | Tunnel TCP et UDP derrière un NAT | Windows, Linux, macOS | 🆕 fait (lot 195) | `07-proxy-cache/15-frp-rathole` |
+| cloudflared | Client Cloudflare Tunnel | Windows, Linux, macOS | 🆕 fait (lot 195) | `07-proxy-cache/16-cloudflared-zrok` |
+| zrok | Partage public ou privé sur OpenZiti | Windows, Linux, macOS | 🆕 fait (lot 195) | `07-proxy-cache/16-cloudflared-zrok` |
+| Pangolin | Proxy inverse avec tunnels et authentification | Linux | 🆕 fait (lot 195) | `07-proxy-cache/17-pangolin` |
+| sslh | Multiplexeur de protocoles sur un port | Linux, BSD, macOS | 🆕 fait (lot 195) | `07-proxy-cache/18-sslh-stunnel` |
+| stunnel | Ajout de TLS à un service TCP | Windows, Linux, macOS, BSD | 🆕 fait (lot 195) | `07-proxy-cache/18-sslh-stunnel` |
+| BunkerWeb | Pare-feu applicatif web (WAF) sur NGINX | Linux | 🆕 fait (lot 195) | `07-proxy-cache/19-bunkerweb` |
 
 ## 5. SERVEURS WEB, LANGAGES ET RUNTIMES — 41/41
 
