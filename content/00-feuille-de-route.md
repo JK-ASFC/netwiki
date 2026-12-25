@@ -207,6 +207,7 @@ NetWiki documente progressivement les services listés ci-dessous. Un même logi
 | 191 | Catalogue — relais et outils réseau : socat, ncat, netcat-openbsd, GNU inetutils | ✅ |
 | 192 | Catalogue — diagnostic L2/L3 : traceroute, fping, arp-scan, arping | ✅ |
 | 193 | Catalogue — Wi-Fi et homme du milieu : Kismet (WIDS) ; Ettercap, Bettercap, MITMf, Aircrack-ng traités sous l'angle de la défense — fin du catalogue | ✅ |
+| 194 | Hors catalogue initial — sauvegarde : Relax-and-Recover, BackupPC, zrepl, Plakar, Backrest (restic), Vorta (BorgBackup) | ✅ |
 
 ## Annuaire, identité & secrets
 
@@ -471,6 +472,11 @@ NetWiki documente progressivement les services listés ci-dessous. Un même logi
 | [[03-bacula/01-presentation-architecture\|Bacula (communauté / Enterprise)]] | bacula-director, bacula-sd, bacula-fd | bacula-fd | bacula-fd | ✅ |
 | [[04-urbackup/01-presentation-installation\|UrBackup]] | urbackup-server | UrBackup Server | client | ✅ |
 | [[05-veeam/01-presentation-architecture\|Veeam]], [[06-nakivo/01-presentation-installation\|NAKIVO]] | appliance v13, NAKIVO | Veeam B&R, NAKIVO | agents | ✅ |
+| [[13-relax-and-recover/01-presentation-installation\|Relax-and-Recover]] | rear | ➖ | ➖ | ✅ |
+| [[14-backuppc/01-presentation-installation\|BackupPC]] | backuppc | client SMB | client rsync | ✅ |
+| [[15-zrepl/01-presentation-installation\|zrepl]] | zrepl (aussi FreeBSD) | ➖ | Homebrew | ✅ |
+| [[16-plakar/01-presentation-installation\|Plakar]] | plakar | binaire | Homebrew | ✅ |
+| [[01-restic/03-backrest\|Backrest]], [[02-borgbackup/03-vorta\|Vorta]] | script, Docker, Flatpak | Backrest | Backrest, Vorta | ✅ |
 | [[07-windows-server-backup/01-sauvegarde-restauration\|Sauvegarde Windows Server]] | ➖ | Windows-Server-Backup | ➖ | ✅ (voir aussi [[01-active-directory/08-sauvegarde-restauration\|sauvegarde AD]]) |
 
 ## Multimédia & services personnels

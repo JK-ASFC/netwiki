@@ -1,0 +1,1 @@
+{ "title": "zrepl", "icon": "copy", "color": "#0891b2", "description": "Instantanés, réplication et rétention ZFS automatisés par un démon : modes push, pull et local, transport TLS, métriques Prometheus." }
