@@ -29,7 +29,7 @@ fs.mkdirSync(dist, { recursive: true });
 
 await esbuild.build({
   absWorkingDir: root,
-  entryPoints: { app: 'src/js/app.js', styles: 'src/css/main.css', platform: 'src/platform/web.js' },
+  entryPoints: { app: 'src/js/app.js', 'regex-worker': 'src/js/outils/regex-worker.js', styles: 'src/css/main.css', platform: 'src/platform/web.js' },
   bundle: true,
   outdir: dist,
   format: 'iife',

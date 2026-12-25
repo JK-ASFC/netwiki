@@ -121,6 +121,30 @@ const TESTS = async () => {
     creee = nouveau;
   });
 
+  await test('outils : ouverture, calcul en direct, valeurs gardées et erreurs lisibles', async () => {
+    const saisir = (id, v) => { const c = $(id); c.value = v; c.dispatchEvent(new Event('input', { bubbles: true })); };
+    actions.navigate({ type: 'outils' });
+    const cartes = [...document.querySelectorAll('[data-outil]')].map((c) => c.dataset.outil);
+    vrai(cartes.length >= 9, `${cartes.length} outils`);
+    for (const id of cartes) {
+      actions.navigate({ type: 'outils', id });
+      await attendre(() => $('#ot-resultat')?.children.length, id);
+      vrai(id === 'certificat' || !$('#ot-resultat > .ot-alerte:only-child'), `${id} : ${$('#ot-resultat').textContent.slice(0, 80)}`);
+    }
+    actions.navigate({ type: 'outils', id: 'sous-reseaux' });
+    saisir('#ot-reseau', '192.168.5.9/26');
+    await attendre(() => /192\.168\.5\.62/.test($('#ot-resultat').textContent), 'dernière adresse');
+    saisir('#ot-reseau', '<img src=x>');
+    await attendre(() => $('#ot-resultat > .ot-alerte'), 'erreur affichée');
+    saisir('#ot-reseau', '192.168.5.9/26');
+    await attendre(() => state.settings.outils['sous-reseaux'].reseau === '192.168.5.9/26', 'valeur gardée');
+    actions.navigate({ type: 'outils', id: 'regex' });
+    saisir('#ot-texte', 'a'.repeat(40) + '!');
+    saisir('#ot-regex', '^(a+)+$');
+    await attendre(() => /trop lente/.test($('#ot-resultat').textContent), 'expression trop lente arrêtée');
+    vrai(!('certificat' in state.settings.outils), 'certificat non enregistré');
+  });
+
   await test('contenu dangereux neutralisé à l’affichage', async () => {
     const { el } = window.__netwiki.renderMarkdown('<img src=x onerror="window.__xss=1"><script>window.__xss=1</script>[a](javascript:alert(1)) `<b>x</b>`', { path: 'x.md' });
     document.body.append(el);

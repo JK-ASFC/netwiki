@@ -9,6 +9,7 @@ import { initSidebar, renderSidebar, revealInSidebar } from './sidebar.js';
 import { renderHome } from './views/home.js';
 import { renderFolder } from './views/folder.js';
 import { renderPage, scrollToAnchor } from './views/page.js';
+import { outil, renderOutil, renderOutils } from './views/outils.js';
 import { renderEditor } from './views/editor.js';
 import { isPaletteOpen, openPalette } from './views/palette.js';
 import { openSettings } from './views/settings.js';
@@ -126,6 +127,10 @@ function renderView({ anchor, terms, quiet = false } = {}) {
     node = v.draft ? null : store.pages.get(v.path);
     renderEditor(view, v.draft || node);
     document.title = `Édition — NetWiki`;
+  } else if (v.type === 'outils' && (!v.id || outil(v.id))) {
+    if (v.id) renderOutil(view, outil(v.id));
+    else renderOutils(view);
+    document.title = `${v.id ? outil(v.id).titre : 'Outils'} — NetWiki`;
   } else {
     renderHome(view);
     document.title = 'NetWiki';
@@ -400,7 +405,7 @@ actions.nodeMenu = (node, x, y) => {
 // ================================================================ événements de la vue principale
 
 view.addEventListener('click', (e) => {
-  const el = e.target.closest('[data-page], [data-folder], [data-act], [data-tag], [data-anchor], [data-href]');
+  const el = e.target.closest('[data-page], [data-folder], [data-outil], [data-act], [data-tag], [data-anchor], [data-href]');
   if (!el || !view.contains(el) || el.closest('.editor .ed-bar, .editor .ed-tools, .editor .ed-meta')) return;
   const d = el.dataset;
   if (d.href) return api.openExternal(d.href);
@@ -410,12 +415,15 @@ view.addEventListener('click', (e) => {
   }
   if (d.anchor) return scrollToAnchor(view, d.anchor);
   if (d.folder !== undefined) return actions.navigate({ type: 'folder', path: d.folder });
+  if (d.outil) return actions.navigate({ type: 'outils', id: d.outil });
   if (d.tag) return openPalette('#' + d.tag);
 
   const node = state.view.path ? getNode(state.view.path) : null;
   switch (d.act) {
     case 'home':
       return actions.navigate({ type: 'home' });
+    case 'outils':
+      return actions.navigate({ type: 'outils' });
     case 'search':
       return openPalette();
     case 'new':
@@ -439,6 +447,11 @@ view.addEventListener('click', (e) => {
   }
 });
 
+// Cartes d'outils : utilisables au clavier.
+view.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && e.target.matches?.('[data-outil]')) e.target.click();
+});
+
 view.addEventListener('contextmenu', (e) => {
   const el = e.target.closest('[data-page], [data-folder]');
   if (!el || el.closest('.md')) return;
@@ -455,6 +468,7 @@ function initChrome() {
   $('#btn-back').innerHTML = icon('arrow-left', 18);
   $('#btn-forward').innerHTML = icon('arrow-right', 18);
   $('#btn-new').innerHTML = icon('square-pen', 18);
+  $('#btn-outils').innerHTML = icon('wrench', 18);
   $('#btn-settings').innerHTML = icon('settings', 18);
   $('#btn-donate').innerHTML = icon('heart', 18);
   $('.brand-logo').innerHTML = icon('network', 15);
@@ -465,6 +479,7 @@ function initChrome() {
   $('#btn-forward').onclick = () => go(1);
   $('#btn-search').onclick = () => openPalette();
   $('#btn-new').onclick = () => actions.newPage();
+  $('#btn-outils').onclick = () => actions.navigate({ type: 'outils' });
   $('#btn-theme').onclick = actions.toggleTheme;
   $('#btn-settings').onclick = openSettings;
   $('#btn-donate').onclick = () => openAbout('soutenir');

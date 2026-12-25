@@ -1,0 +1,154 @@
+/* Boîte à outils. Copyright (c) 2026 JK-ASFC — licence MIT (voir LICENSE). */
+.ot-page {
+  max-width: 980px;
+}
+.ot-tete {
+  margin: 6px 0 24px;
+}
+.ot-tete h1 {
+  font-size: 28px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.ot-tete p {
+  margin-top: 6px;
+  color: var(--text-dim);
+}
+.ot-tous {
+  margin-top: 12px;
+}
+.ot-champs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 14px 18px;
+  align-items: start;
+  padding: 20px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+.ot-champs .field {
+  margin: 0;
+  min-width: 0;
+}
+.ot-champs .large {
+  grid-column: 1 / -1;
+}
+.ot-champs .mono {
+  font-family: var(--mono);
+  font-size: 13px;
+}
+.ot-raccourcis {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ot-case {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 38px;
+  align-self: end;
+  font-size: 14px;
+}
+.ot-case input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+}
+.ot-fichier {
+  align-self: start;
+  cursor: pointer;
+}
+.ot-fichier input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.ot-fichier:focus-within {
+  outline: 2px solid var(--accent);
+}
+.ot-resultat {
+  margin-top: 26px;
+}
+.ot-resultat h3 {
+  margin: 28px 0 10px;
+}
+.ot-phrase {
+  font-size: 20px;
+  font-weight: 650;
+  line-height: 1.35;
+}
+.ot-resultat .ot-note {
+  margin: 10px 0;
+  font-size: 13.5px;
+  color: var(--text-dim);
+}
+.ot-resultat .ot-alerte {
+  display: flex;
+  gap: 9px;
+  margin: 10px 0;
+  color: var(--c-amber);
+  font-size: 14px;
+}
+:root[data-theme='light'] .ot-resultat .ot-alerte {
+  color: #92400e;
+}
+.ot-alerte .i {
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+.ot-fiche {
+  margin: 14px 0;
+  border-top: 1px solid var(--border);
+}
+.ot-fiche > div {
+  display: grid;
+  grid-template-columns: minmax(130px, 250px) 1fr;
+  gap: 4px 18px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--border);
+}
+.ot-fiche dt {
+  color: var(--text-dim);
+  font-size: 14px;
+}
+.ot-fiche dd {
+  margin: 0;
+  font-weight: 550;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+  user-select: text;
+}
+.ot-binaire,
+.ot-regex {
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  font: 13px/1.7 var(--mono);
+  overflow-x: auto;
+  user-select: text;
+}
+.ot-regex span {
+  display: block;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.ot-regex .non {
+  color: var(--text-dim);
+}
+.ot-regex mark {
+  background: var(--mark);
+  color: inherit;
+  border-radius: 3px;
+}
+@media (max-width: 760px) {
+  .ot-champs {
+    padding: 14px;
+  }
+  .ot-fiche > div {
+    grid-template-columns: 1fr;
+  }
+}

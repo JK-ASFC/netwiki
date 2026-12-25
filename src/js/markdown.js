@@ -9,6 +9,20 @@ import { adaptation } from './exemples.js';
 import { state } from './state.js';
 import { resolveRelative, resolveWikiLink, store } from './store.js';
 
+/** Bloc de code coloré avec son bouton « Copier ». `adapte` : exemple modifié d'après les paramètres. */
+export function blocCode(text, language = '', title = '', adapte = false) {
+  const known = language && hljs.getLanguage(language);
+  const body = known ? hljs.highlight(text, { language, ignoreIllegals: true }).value : esc(text);
+  return (
+    `<div class="code-block"><div class="code-head"><span class="dots"><i></i><i></i><i></i></span>` +
+    `<span class="lang">${esc(language || 'texte')}</span>` +
+    (title ? `<span class="code-title">${esc(title)}</span>` : '') +
+    (adapte ? `<span class="code-adapte" title="Exemple adapté à votre domaine et à votre réseau (Paramètres)">${icon('replace', 12)}adapté</span>` : '') +
+    `<button class="code-copy" type="button">${icon('copy', 14)}<span>Copier</span></button></div>` +
+    `<pre><code class="hljs">${body}</code></pre></div>`
+  );
+}
+
 const marked = new Marked({ gfm: true, breaks: false });
 
 marked.use({
@@ -42,16 +56,7 @@ marked.use({
         .replace(/^title=/, '')
         .replace(/^["']|["']$/g, '');
       if (language === 'mermaid') return `<div class="mermaid-block"><pre class="mermaid">${esc(text)}</pre></div>`;
-      const known = language && hljs.getLanguage(language);
-      const body = known ? hljs.highlight(text, { language, ignoreIllegals: true }).value : esc(text);
-      return (
-        `<div class="code-block"><div class="code-head"><span class="dots"><i></i><i></i><i></i></span>` +
-        `<span class="lang">${esc(language || 'texte')}</span>` +
-        (title ? `<span class="code-title">${esc(title)}</span>` : '') +
-        (text !== source ? `<span class="code-adapte" title="Exemple adapté à votre domaine et à votre réseau (Paramètres)">${icon('replace', 12)}adapté</span>` : '') +
-        `<button class="code-copy" type="button">${icon('copy', 14)}<span>Copier</span></button></div>` +
-        `<pre><code class="hljs">${body}</code></pre></div>`
-      );
+      return blocCode(text, language, title, text !== source);
     },
     codespan({ text }) {
       const adapter = adaptation(state.settings.exemples);

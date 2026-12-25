@@ -20,7 +20,7 @@ fs.copyFileSync('node_modules/mermaid/dist/mermaid.min.js', 'dist/mermaid.min.js
 fs.writeFileSync('dist/content-version.json', JSON.stringify({ version: contentVersion('.') }) + '\n');
 
 const options = {
-  entryPoints: { app: 'src/js/app.js', styles: 'src/css/main.css' },
+  entryPoints: { app: 'src/js/app.js', 'regex-worker': 'src/js/outils/regex-worker.js', styles: 'src/css/main.css' },
   bundle: true,
   outdir: 'dist',
   format: 'iife',
