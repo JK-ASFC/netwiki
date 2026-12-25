@@ -1,6 +1,6 @@
 ---
 title: SoftEther, Pritunl et Mullvad — aide-mémoire des commandes
-description: Commandes vpncmd de SoftEther (ServerPasswordSet, HubCreate, Hub, SecureNatEnable, BridgeCreate, UserCreate, UserPasswordSet, SessionList, IPsecEnable, OpenVpnMakeConfig, ConfigGet), Pritunl (setup-key, default-password, reset-password, logs) et CLI mullvad (account, relay, connect, status, lockdown-mode, dns, lan, split-tunnel) avec exemples.
+description: Commandes vpncmd de SoftEther (ServerPasswordSet, HubCreate, Hub, SecureNatEnable, BridgeCreate, UserCreate, UserPasswordSet, SessionList, IPsecEnable, OpenVpnMakeConfig, ConfigGet), Pritunl (setup-key, default-password, reset-password, logs, clear-auth-limit, set) et son client et CLI mullvad (account, relay, connect, status, lockdown-mode, dns, lan, split-tunnel) avec exemples.
 tags: [aide-mémoire, softether, vpncmd, pritunl, mullvad]
 icon: terminal
 ---
@@ -24,8 +24,16 @@ Explications : [[01-softether|SoftEther]] · [[02-pritunl|Pritunl]] · [[03-mull
 sudo pritunl setup-key
 sudo pritunl default-password
 sudo pritunl reset-password
-sudo pritunl logs
+sudo pritunl logs --limit 200
+sudo pritunl clear-auth-limit
+sudo pritunl get-mongodb
+sudo pritunl renew-ssl-cert
+sudo pritunl set app.server_port 8443
+mongodump --uri "mongodb://localhost:27017/pritunl" --gzip --archive=pritunl.gz
 sudo systemctl status pritunl mongod
+pritunl-client list
+pritunl-client start <ID>
+pritunl-client logs <ID>
 ```
 
 ## Mullvad
