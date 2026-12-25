@@ -5,7 +5,7 @@ tags: [aide-mémoire, nftables, iptables, firewalld, ufw, sshguard]
 icon: terminal
 ---
 
-Explications : [[01-nftables-iptables|nftables et iptables]] · [[02-firewalld-ufw|firewalld et UFW]] · [[03-sshguard|SSHGuard]].
+Explications : [[01-nftables-iptables|nftables et iptables]] · [[02-firewalld-ufw|firewalld et UFW]] · [[03-sshguard|SSHGuard]]. Toutes les options : [[04-reference-commandes|Référence complète des commandes]].
 
 ```bash
 sudo nft list ruleset ; sudo nft list tables ; sudo nft -a list chain inet filtre entree ; sudo nft -c -f /etc/nftables.conf

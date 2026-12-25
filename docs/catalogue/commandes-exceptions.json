@@ -8,6 +8,15 @@
   "git": { "invert-paths": "Outil séparé git-filter-repo" },
   "ginkgo": { "race": "Option de go test transmise par ginkgo", "cover": "Option de go test transmise par ginkgo" },
   "ipa": { "ca-renewal-master-server": "ipa config-mod : option déclarée par le serveur FreeIPA (schéma distant)" },
+  "lynis": {
+    "log-file": "Option de lynis 3.1 (lynis show options, include/parameters) ; absente de la page de manuel 3.0",
+    "save": "lynis generate hostids --save (aide de lynis 3.1)"
+  },
   "node": { "env-file": "Depuis Node.js 20.6 ; la référence porte sur Node.js 18" },
+  "velociraptor": {
+    "nobrowser": "velociraptor gui --nobrowser (velociraptor --help-long, 0.77)",
+    "effective": "velociraptor acl show --effective (velociraptor --help-long, 0.77)",
+    "cpu_limit": "velociraptor artifacts collect --cpu_limit (velociraptor --help-long, 0.77)"
+  },
   "vlc": { "rtsp-tcp": "Module live555 de VLC, paquet séparé" }
 }

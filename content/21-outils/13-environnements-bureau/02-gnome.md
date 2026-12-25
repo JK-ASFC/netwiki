@@ -1,11 +1,11 @@
 ---
-title: Administrer GNOME et KDE Plasma
-description: Réglages et verrouillage des deux grands bureaux Linux pour un parc — GNOME (gsettings, dconf, profils et bases système, clés verrouillées, bannière et liste des utilisateurs de GDM, extensions gnome-extensions, bureau à distance RDP avec grdctl) et KDE Plasma 6 (kreadconfig6, kwriteconfig6, valeurs par défaut dans /etc/xdg, verrouillage [$i], Kiosk et restrictions d'actions, redémarrage de plasmashell, KRDP).
-tags: [gnome, kde plasma, dconf, gsettings, kiosk, gdm, sddm, verrouillage, parc]
+title: Administrer GNOME
+description: Réglages et verrouillage de GNOME pour un parc de postes Linux — gsettings, dconf, profils et bases système, clés verrouillées, bannière et liste des utilisateurs de GDM, extensions gnome-extensions, bureau à distance RDP avec grdctl.
+tags: [gnome, dconf, gsettings, gdm, verrouillage, parc, rdp]
 icon: settings
 ---
 
-Sur un parc de postes Linux, l'administrateur impose quelques réglages : **verrouillage de l'écran**, bannière légale, applications favorites, désactivation de fonctions. GNOME et KDE Plasma ont chacun leur mécanisme.
+Sur un parc de postes Linux, l'administrateur impose quelques réglages : **verrouillage de l'écran**, bannière légale, applications favorites, désactivation de fonctions. Pour KDE Plasma, voir [[13-kde-plasma/04-administration-parc|sa propre fiche]].
 
 ## GNOME
 
@@ -105,50 +105,6 @@ Ce partage concerne la session ouverte de l'utilisateur. Les versions récentes 
 
 ## KDE Plasma
 
-### Fichiers de configuration
-
-Plasma stocke ses réglages dans des fichiers texte `*rc` : `~/.config/` pour l'utilisateur, **`/etc/xdg/`** pour les valeurs par défaut de tous.
-
-```bash
-kreadconfig6 --file kscreenlockerrc --group Daemon --key Timeout
-kwriteconfig6 --file kscreenlockerrc --group Daemon --key Timeout 5            # minutes avant verrouillage
-kwriteconfig6 --file kscreenlockerrc --group Daemon --key Autolock true
-kwriteconfig6 --file kdeglobals --group KDE --key SingleClick false
-systemctl --user restart plasma-plasmashell     # relancer le panneau après certains changements
-```
-
-### Verrouiller un réglage : `[$i]`
-
-Le marqueur `[$i]` (immuable) placé après un groupe ou une clé dans un fichier de `/etc/xdg` empêche l'utilisateur de le modifier :
-
-```ini /etc/xdg/kscreenlockerrc
-[Daemon][$i]
-Autolock=true
-LockOnResume=true
-Timeout=5
-```
-
-### Kiosk : restreindre les actions
-
-```ini /etc/xdg/kdeglobals
-[KDE Action Restrictions][$i]
-action/run_command=false
-shell_access=false
-action/lock_screen=true
-action/logout=true
-```
-
-| Restriction | Effet |
-| --- | --- |
-| `shell_access=false` | Pas de terminal ni de commande shell depuis les applications KDE |
-| `action/run_command=false` | Désactive le lanceur de commandes (KRunner) |
-| `action/options_configure` | Accès aux boîtes de configuration des applications |
-| `plasma/allow_configure_when_locked` | Modification du bureau et des panneaux verrouillés |
-
-Pour verrouiller la disposition du bureau : clic droit sur le bureau → *Verrouiller les composants graphiques*, ou dans un script de mise en page Plasma déployé dans `/usr/share/plasma/layout-templates/`.
-
-### Bureau à distance
-
-Plasma 6 inclut **KRDP** (*Configuration du système → Bureau à distance*), un serveur RDP pour la session en cours. Pour des sessions indépendantes, utiliser xrdp.
+Valeurs par défaut dans `/etc/xdg/`, verrouillage `[$i]`, restrictions Kiosk et bureau à distance : voir [[13-kde-plasma/04-administration-parc|administrer KDE Plasma sur un parc]].
 
 Voir aussi : [[01-panorama-choix|choisir un bureau]] · [[03-xfce-mate-cinnamon-lxqt-cosmic|XFCE, MATE, Cinnamon, LXQt, COSMIC]]. Commandes : [[90-aide-memoire|aide-mémoire]].

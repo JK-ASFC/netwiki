@@ -5,7 +5,7 @@ tags: [aide-mémoire, openscap, oscap, scap]
 icon: terminal
 ---
 
-Explications : [[01-presentation-installation|OpenSCAP]].
+Explications : [[01-presentation-installation|OpenSCAP]]. Toutes les options : [[02-reference-commandes|Référence complète des commandes]].
 
 ```bash
 DS=/usr/share/xml/scap/ssg/content/ssg-rhel9-ds.xml

@@ -5,7 +5,7 @@ tags: [aide-mémoire, snort, snort3, ids, ips, règles, pulledpork]
 icon: terminal
 ---
 
-Référence rapide ; les explications sont dans [[01-presentation-installation|Snort]].
+Référence rapide ; les explications sont dans [[01-presentation-installation|Snort]]. Toutes les options : [[03-reference-commandes|Référence complète des commandes]].
 
 ## Validation et exécution
 

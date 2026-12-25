@@ -91,3 +91,5 @@ Conservez les rapports datés (ou envoyez l'indice dans la supervision) pour sui
 
 > [!NOTE]
 > Corrigez les constats par **gestion de configuration** (Ansible : rôles de durcissement CIS/ANSSI) plutôt qu'à la main, pour que les serveurs restent conformes dans le temps.
+
+Toutes les options : [[02-reference-commandes|Référence complète des commandes]].

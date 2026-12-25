@@ -5,7 +5,7 @@ tags: [aide-mémoire, zeek, nsm, zeekctl, zeek-cut, analyse réseau]
 icon: terminal
 ---
 
-Référence rapide ; les explications sont dans [[01-presentation-installation|Zeek]]. Installation d'exemple : `/opt/zeek`.
+Référence rapide ; les explications sont dans [[01-presentation-installation|Zeek]]. Installation d'exemple : `/opt/zeek`. Toutes les options : [[03-reference-commandes|Référence complète des commandes]].
 
 ## zeekctl
 
