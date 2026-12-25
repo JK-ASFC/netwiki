@@ -90,4 +90,4 @@ L'interface de capture se prépare comme pour Suricata (sans IP, `promisc`, dél
 
 ## Suite
 
-[[02-regles-ips-exploitation|Règles, PulledPork 3, mode IPS et exploitation]]
+[[02-regles-ips-exploitation|Règles, PulledPork 3, mode IPS et exploitation]] · [[03-reference-commandes|Référence complète des commandes]]

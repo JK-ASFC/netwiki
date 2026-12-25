@@ -100,4 +100,4 @@ Exemple obtenu avec la version 2.4.2 :
 > [!TIP]
 > Pour un essai sans risque, `BACKEND="/usr/libexec/sshguard/sshg-fw-null"` fait tourner la détection sans rien bloquer. SSHGuard réduit le bruit, il ne remplace pas l'essentiel : connexion SSH par clé et mots de passe désactivés.
 
-Commandes : [[90-aide-memoire|aide-mémoire]].
+Commandes : [[90-aide-memoire|aide-mémoire]] · [[04-reference-commandes|Référence complète des commandes]].

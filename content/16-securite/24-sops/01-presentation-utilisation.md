@@ -50,4 +50,4 @@ Diffs lisibles : `git config diff.sopsdiffer.textconv "sops decrypt"` + `*.yaml 
 > [!WARNING]
 > Révoquer un accès ne protège pas les anciennes versions déjà dans l'historique Git : après le départ d'une personne, retirez sa clé, **changez les secrets eux-mêmes** puis rechiffrez.
 
-Commandes : [[90-aide-memoire|aide-mémoire]].
+Commandes : [[90-aide-memoire|aide-mémoire]] · [[02-reference-commandes|Référence complète des commandes]].

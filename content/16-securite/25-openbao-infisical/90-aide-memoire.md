@@ -1,11 +1,11 @@
 ---
 title: OpenBao et Infisical — aide-mémoire des commandes
-description: Commandes bao (status, operator init/unseal/seal/raft list-peers/raft snapshot save/restore/step-down, login, secrets enable/list, kv put/get/list/metadata/rollback, auth enable/list, policy write/read, token create/lookup/revoke, audit enable, write/read) et infisical (login, init, run, export, secrets get/set/delete, user, --env, --path) avec exemples.
+description: Commandes bao (status, operator init/unseal/seal/raft list-peers/raft snapshot save/restore/step-down, login, secrets enable/list, kv put/get/list/metadata/rollback, auth enable/list, policy write/read, token create/lookup/revoke, audit list, write/read) et infisical (login, init, run, export, secrets get/set/delete, user, --env, --path) avec exemples.
 tags: [aide-mémoire, openbao, bao, infisical]
 icon: terminal
 ---
 
-Explications : [[01-openbao|OpenBao]] · [[02-infisical|Infisical]].
+Explications : [[01-openbao|OpenBao]] · [[02-infisical|Infisical]]. Toutes les options : [[04-reference-commandes|Référence complète des commandes]].
 
 ```bash
 bao status ; bao operator raft list-peers ; bao operator raft snapshot save bao-$(date +%F).snap ; bao operator raft snapshot restore x.snap

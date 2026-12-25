@@ -1,0 +1,1 @@
+{ "title": "Relax-and-Recover (ReaR)", "icon": "life-buoy", "color": "#dc2626", "description": "Reprise après sinistre Linux : image de secours amorçable (ISO, USB, PXE) qui recrée partitions, LVM et RAID puis restaure la sauvegarde." }

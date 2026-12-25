@@ -5,7 +5,7 @@ tags: [aide-mémoire, yara, chkrootkit, rkhunter]
 icon: terminal
 ---
 
-Explications : [[01-yara|YARA]] · [[02-chkrootkit-rkhunter|chkrootkit et rkhunter]].
+Explications : [[01-yara|YARA]] · [[02-chkrootkit-rkhunter|chkrootkit et rkhunter]]. Toutes les options : [[03-reference-commandes|Référence complète des commandes]].
 
 ```bash
 yara -v ; yara -r -s -m regles.yar /cible ; yara -c regles.yar fichier ; yara -t Telechargeur regles.yar /tmp ; yara -d seuil=10 regles.yar f

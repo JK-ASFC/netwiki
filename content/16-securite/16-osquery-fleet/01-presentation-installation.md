@@ -46,4 +46,4 @@ fleetctl query --hosts poste-01,srv-web-01 --query "SELECT * FROM os_version;"
 <!-- CAPTURE: FleetDM — liste des hôtes et politiques | _assets/fleet-hotes.png -->
 <!-- CAPTURE: FleetDM — requête en direct sur plusieurs hôtes | _assets/fleet-requete.png -->
 
-Commandes : [[90-aide-memoire|aide-mémoire]].
+Commandes : [[90-aide-memoire|aide-mémoire]] · [[02-reference-commandes|Référence complète des commandes]].

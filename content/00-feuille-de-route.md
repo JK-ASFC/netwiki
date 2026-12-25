@@ -207,6 +207,7 @@ NetWiki documente progressivement les services listés ci-dessous. Un même logi
 | 191 | Catalogue — relais et outils réseau : socat, ncat, netcat-openbsd, GNU inetutils | ✅ |
 | 192 | Catalogue — diagnostic L2/L3 : traceroute, fping, arp-scan, arping | ✅ |
 | 193 | Catalogue — Wi-Fi et homme du milieu : Kismet (WIDS) ; Ettercap, Bettercap, MITMf, Aircrack-ng traités sous l'angle de la défense — fin du catalogue | ✅ |
+| 195 | Hors catalogue initial — proxy et tunnels : frp, rathole, Cloudflare Tunnel, zrok, Pangolin, sslh, stunnel, BunkerWeb | ✅ |
 | 196 | Hors catalogue initial — supervision : Beszel, Scrutiny, Dozzle, Perses, OpenCost, Cacti | ✅ |
 
 ## Annuaire, identité & secrets
@@ -279,6 +280,11 @@ NetWiki documente progressivement les services listés ci-dessous. Un même logi
 | [[04-traefik/01-presentation-installation\|Traefik]] | traefik | traefik | traefik | ✅ |
 | [[05-nginx-proxy-manager/01-presentation-installation-exploitation\|Nginx Proxy Manager]] | Docker | Docker | Docker | ✅ |
 | [[06-dante/01-presentation-configuration\|Dante (SOCKS)]] | dante-server | ➖ | dante | ✅ |
+| [[15-frp-rathole/01-frp\|frp]] · [[15-frp-rathole/02-rathole\|rathole]] | frp, rathole | frp, rathole | frp, rathole | ✅ |
+| [[16-cloudflared-zrok/01-cloudflared\|Cloudflare Tunnel]] · [[16-cloudflared-zrok/02-zrok\|zrok]] | cloudflared, zrok2 | cloudflared, zrok2 | cloudflared, zrok2 | ✅ |
+| [[17-pangolin/01-presentation-installation\|Pangolin]] | Docker | ➖ (site : CLI) | ➖ (site : CLI) | ✅ |
+| [[18-sslh-stunnel/01-sslh\|sslh]] · [[18-sslh-stunnel/02-stunnel\|stunnel]] | sslh, stunnel4 | stunnel (sslh : WSL) | sslh, stunnel | ✅ |
+| [[19-bunkerweb/01-presentation-installation\|BunkerWeb]] | bunkerweb | Docker | Docker | ✅ |
 
 ## Accès distant & VPN
 
@@ -478,6 +484,11 @@ NetWiki documente progressivement les services listés ci-dessous. Un même logi
 | [[03-bacula/01-presentation-architecture\|Bacula (communauté / Enterprise)]] | bacula-director, bacula-sd, bacula-fd | bacula-fd | bacula-fd | ✅ |
 | [[04-urbackup/01-presentation-installation\|UrBackup]] | urbackup-server | UrBackup Server | client | ✅ |
 | [[05-veeam/01-presentation-architecture\|Veeam]], [[06-nakivo/01-presentation-installation\|NAKIVO]] | appliance v13, NAKIVO | Veeam B&R, NAKIVO | agents | ✅ |
+| [[13-relax-and-recover/01-presentation-installation\|Relax-and-Recover]] | rear | ➖ | ➖ | ✅ |
+| [[14-backuppc/01-presentation-installation\|BackupPC]] | backuppc | client SMB | client rsync | ✅ |
+| [[15-zrepl/01-presentation-installation\|zrepl]] | zrepl (aussi FreeBSD) | ➖ | Homebrew | ✅ |
+| [[16-plakar/01-presentation-installation\|Plakar]] | plakar | binaire | Homebrew | ✅ |
+| [[01-restic/03-backrest\|Backrest]], [[02-borgbackup/03-vorta\|Vorta]] | script, Docker, Flatpak | Backrest | Backrest, Vorta | ✅ |
 | [[07-windows-server-backup/01-sauvegarde-restauration\|Sauvegarde Windows Server]] | ➖ | Windows-Server-Backup | ➖ | ✅ (voir aussi [[01-active-directory/08-sauvegarde-restauration\|sauvegarde AD]]) |
 
 ## Multimédia & services personnels
@@ -514,7 +525,7 @@ NetWiki documente progressivement les services listés ci-dessous. Un même logi
 | Shells et terminal | [[10-shells-terminal/01-tmux-screen-zellij\|tmux, Screen, Zellij]], [[10-shells-terminal/02-shells-bash-zsh-fish-nushell\|Bash, Zsh, fish, Nushell, Starship, Oh My Zsh]], [[10-shells-terminal/03-dotfiles-chezmoi-stow\|chezmoi, GNU Stow]] | ✅ |
 | Instantanés et sauvegarde du poste | [[11-sauvegarde-poste/01-timeshift-snapper\|Timeshift, Snapper]], [[11-sauvegarde-poste/02-back-in-time-deja-dup\|Back In Time, Déjà Dup]] | ✅ |
 | Partage entre appareils | [[12-partage-appareils/01-kde-connect-localsend\|KDE Connect, LocalSend]], [[12-partage-appareils/02-barrier-input-leap-synergy\|Barrier, Input Leap, Synergy]] | ✅ |
-| Environnements de bureau | [[13-environnements-bureau/01-panorama-choix\|choisir un bureau, Wayland ou X11]], [[13-environnements-bureau/02-gnome-kde-plasma\|GNOME, KDE Plasma]], [[13-environnements-bureau/03-xfce-mate-cinnamon-lxqt-cosmic\|XFCE, MATE, Cinnamon, LXQt, COSMIC]] | ✅ |
+| Environnements de bureau | [[13-environnements-bureau/01-panorama-choix\|choisir un bureau, Wayland ou X11]], [[13-environnements-bureau/02-gnome\|GNOME]], [[13-kde-plasma/01-presentation-installation\|KDE Plasma]], [[13-environnements-bureau/03-xfce-mate-cinnamon-lxqt-cosmic\|XFCE, MATE, Cinnamon, LXQt, COSMIC]] | ✅ |
 | Terminaux graphiques | [[14-terminaux-graphiques/01-alacritty-kitty-wezterm-ghostty\|Alacritty, Kitty, WezTerm, Ghostty]], [[14-terminaux-graphiques/02-xfce-terminal\|Xfce Terminal]] | ✅ |
 | Éditeurs de texte | [[15-editeurs-texte/01-vim-neovim\|Vim, Neovim]], [[15-editeurs-texte/02-emacs\|GNU Emacs]], [[15-editeurs-texte/03-kate-geany\|Kate, Geany]] | ✅ |
 | Gestion du réseau (Linux) | [[16-gestion-reseau-linux/01-networkmanager-networkd-connman\|NetworkManager, systemd-networkd, ConnMan]] | ✅ |

@@ -5,7 +5,7 @@ tags: [aide-mémoire, aide, intégrité, fim, sécurité, linux]
 icon: terminal
 ---
 
-Référence rapide ; les explications sont dans [[01-installation-utilisation|AIDE]].
+Référence rapide ; les explications sont dans [[01-installation-utilisation|AIDE]]. Toutes les options : [[02-reference-commandes|Référence complète des commandes]].
 
 ## Base de référence
 

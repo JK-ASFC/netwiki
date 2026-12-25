@@ -48,4 +48,4 @@ yarac regles.yar regles.compilees                # compilation pour un chargemen
 
 Sources de règles : dépôts publics (signature-base de Florian Roth, **YARA Forge** qui agrège et teste des règles), CERT nationaux. Toujours **tester** une règle sur un corpus de fichiers sains avant de la déployer largement.
 
-Suite : [[02-chkrootkit-rkhunter|chkrootkit et rkhunter]] · [[90-aide-memoire|aide-mémoire]].
+Suite : [[02-chkrootkit-rkhunter|chkrootkit et rkhunter]] · [[90-aide-memoire|aide-mémoire]] · [[03-reference-commandes|Référence complète des commandes]].

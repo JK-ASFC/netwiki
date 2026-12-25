@@ -4,7 +4,7 @@ Généré par `node scripts/catalogue.mjs` à partir de [catalogue-services.txt]
 
 | Total | Déjà dans le wiki | Nouvelles fiches | Fiches améliorées | Reste à faire |
 | --- | --- | --- | --- | --- |
-| 1317 | 191 (15 %) | 1122 | 4 | 0 (0 %) |
+| 1331 | 191 (14 %) | 1136 | 4 | 0 (0 %) |
 
 Méthode de rédaction : [METHODE.md](METHODE.md).
 
@@ -153,7 +153,7 @@ Méthode de rédaction : [METHODE.md](METHODE.md).
 | IPsec-tools | VPN IPsec | BSD, Linux | ✅ existant | `08-acces-distant-vpn/04-strongswan` |
 | Mullvad VPN app | Client VPN (composants open source) | Windows, Linux, macOS | 🆕 fait (lot 51) | `08-acces-distant-vpn/13-softether-pritunl-mullvad` |
 
-## 4. PROXY, REVERSE PROXY, LOAD BALANCING ET PASSERELLES — 34/34
+## 4. PROXY, REVERSE PROXY, LOAD BALANCING ET PASSERELLES — 42/42
 
 | Service | Rôle | Plateformes | État | Fiche / cible |
 | --- | --- | --- | --- | --- |
@@ -191,6 +191,14 @@ Méthode de rédaction : [METHODE.md](METHODE.md).
 | ProxySQL | Proxy MySQL | Linux | 🆕 fait (lot 52) | `07-proxy-cache/14-proxys-bases-de-donnees` |
 | MaxScale (édition communautaire) | Proxy MariaDB | Linux | 🆕 fait (lot 52) | `07-proxy-cache/14-proxys-bases-de-donnees` |
 | Odyssey | Pooler PostgreSQL | Linux | 🆕 fait (lot 52) | `07-proxy-cache/14-proxys-bases-de-donnees` |
+| frp | Tunnel et proxy inverse derrière un NAT | Windows, Linux, macOS, BSD | 🆕 fait (lot 195) | `07-proxy-cache/15-frp-rathole` |
+| rathole | Tunnel TCP et UDP derrière un NAT | Windows, Linux, macOS | 🆕 fait (lot 195) | `07-proxy-cache/15-frp-rathole` |
+| cloudflared | Client Cloudflare Tunnel | Windows, Linux, macOS | 🆕 fait (lot 195) | `07-proxy-cache/16-cloudflared-zrok` |
+| zrok | Partage public ou privé sur OpenZiti | Windows, Linux, macOS | 🆕 fait (lot 195) | `07-proxy-cache/16-cloudflared-zrok` |
+| Pangolin | Proxy inverse avec tunnels et authentification | Linux | 🆕 fait (lot 195) | `07-proxy-cache/17-pangolin` |
+| sslh | Multiplexeur de protocoles sur un port | Linux, BSD, macOS | 🆕 fait (lot 195) | `07-proxy-cache/18-sslh-stunnel` |
+| stunnel | Ajout de TLS à un service TCP | Windows, Linux, macOS, BSD | 🆕 fait (lot 195) | `07-proxy-cache/18-sslh-stunnel` |
+| BunkerWeb | Pare-feu applicatif web (WAF) sur NGINX | Linux | 🆕 fait (lot 195) | `07-proxy-cache/19-bunkerweb` |
 
 ## 5. SERVEURS WEB, LANGAGES ET RUNTIMES — 41/41
 
@@ -307,7 +315,7 @@ Méthode de rédaction : [METHODE.md](METHODE.md).
 | Derby | Base SQL Java | Windows, Linux, macOS | 🆕 fait (lot 55) | `11-bases-de-donnees/30-bases-java-embarquees` |
 | Realm (community components) | Base embarquée mobile | Windows, macOS, Linux | 🆕 fait (lot 55) | `11-bases-de-donnees/30-bases-java-embarquees` |
 
-## 7. STOCKAGE, NAS, OBJET, FICHIERS ET SAUVEGARDE — 47/47
+## 7. STOCKAGE, NAS, OBJET, FICHIERS ET SAUVEGARDE — 53/53
 
 | Service | Rôle | Plateformes | État | Fiche / cible |
 | --- | --- | --- | --- | --- |
@@ -358,6 +366,12 @@ Méthode de rédaction : [METHODE.md](METHODE.md).
 | Filestash | Interface multi-stockage | Windows, Linux, macOS | 🆕 fait (lot 56) | `09-fichiers-partage/36-interfaces-web-fichiers` |
 | ProjectSend | Partage de fichiers | Linux | 🆕 fait (lot 56) | `09-fichiers-partage/37-partage-collaboration` |
 | Pingvin Share | Partage temporaire | Linux, Windows via conteneur | 🆕 fait (lot 56) | `09-fichiers-partage/37-partage-collaboration` |
+| Relax-and-Recover (ReaR) | Reprise après sinistre bare metal | Linux | 🆕 fait (lot 194) | `19-sauvegarde/13-relax-and-recover` |
+| BackupPC | Serveur de sauvegarde sans agent | Linux (serveur), Windows, Linux, macOS (clients) | 🆕 fait (lot 194) | `19-sauvegarde/14-backuppc` |
+| zrepl | Réplication et instantanés ZFS | Linux, FreeBSD, macOS | 🆕 fait (lot 194) | `19-sauvegarde/15-zrepl` |
+| Plakar | Sauvegarde dédupliquée et chiffrée | Windows, Linux, macOS | 🆕 fait (lot 194) | `19-sauvegarde/16-plakar` |
+| Backrest | Interface web de sauvegarde restic | Windows, Linux, macOS, FreeBSD | 🆕 fait (lot 194) | `19-sauvegarde/01-restic/03-backrest` |
+| Vorta | Interface de sauvegarde BorgBackup | Linux, macOS | 🆕 fait (lot 194) | `19-sauvegarde/02-borgbackup/03-vorta` |
 
 ## 8. CONTENEURS, ORCHESTRATION ET PLATEFORMES CLOUD-NATIVE — 61/61
 
@@ -928,7 +942,7 @@ Méthode de rédaction : [METHODE.md](METHODE.md).
 | Input Leap | Partage clavier/souris | Windows, Linux, macOS | 🆕 fait (lot 89) | `21-outils/12-partage-appareils` |
 | Synergy Core (open source legacy) | Partage clavier/souris | Windows, Linux, macOS | 🆕 fait (lot 89) | `21-outils/12-partage-appareils` |
 | LocalSend | Transfert fichiers local | Windows, Linux, macOS | 🆕 fait (lot 89) | `21-outils/12-partage-appareils` |
-| KDE Plasma | Environnement bureau | Linux, BSD | 🆕 fait (lot 90) | `21-outils/13-environnements-bureau` |
+| KDE Plasma | Environnement bureau | Linux, BSD | 🆕 fait (lot 90) | `21-outils/13-kde-plasma` |
 | GNOME | Environnement bureau | Linux, BSD | 🆕 fait (lot 90) | `21-outils/13-environnements-bureau` |
 | XFCE | Environnement bureau | Linux, BSD | 🆕 fait (lot 90) | `21-outils/13-environnements-bureau` |
 | MATE | Environnement bureau | Linux, BSD | 🆕 fait (lot 90) | `21-outils/13-environnements-bureau` |

@@ -5,7 +5,7 @@ tags: [aide-mémoire, certbot, acme.sh, letsencrypt]
 icon: terminal
 ---
 
-Explications : [[01-certbot|Certbot]] · [[02-acme-sh|acme.sh]].
+Explications : [[01-certbot|Certbot]] · [[02-acme-sh|acme.sh]]. Toutes les options : [[03-reference-commandes|Référence complète des commandes]].
 
 ```bash
 sudo certbot certificates ; sudo certbot renew --dry-run ; sudo certbot renew --cert-name www.corp.exemple.fr --force-renewal

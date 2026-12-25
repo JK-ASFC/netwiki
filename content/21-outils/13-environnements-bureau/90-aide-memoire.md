@@ -5,7 +5,7 @@ tags: [aide-mémoire, gnome, kde plasma, xfce, mate, cinnamon, lxqt, cosmic, dco
 icon: terminal
 ---
 
-Explications : [[01-panorama-choix|choisir un bureau]] · [[02-gnome-kde-plasma|GNOME et KDE Plasma]] · [[03-xfce-mate-cinnamon-lxqt-cosmic|XFCE, MATE, Cinnamon, LXQt, COSMIC]].
+Explications : [[01-panorama-choix|choisir un bureau]] · [[02-gnome|GNOME]] · [[13-kde-plasma/01-presentation-installation|KDE Plasma]] · [[03-xfce-mate-cinnamon-lxqt-cosmic|XFCE, MATE, Cinnamon, LXQt, COSMIC]].
 
 ## Installer et démarrer
 

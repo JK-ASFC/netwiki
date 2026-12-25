@@ -60,4 +60,4 @@ Port **1514/UDP** entre agents et serveur.
 
 Règles personnalisées : `/var/ossec/rules/local_rules.xml` (identifiants 100000+). Tester une ligne de journal : `/var/ossec/bin/ossec-logtest`.
 
-Commandes : [[90-aide-memoire|aide-mémoire]].
+Commandes : [[90-aide-memoire|aide-mémoire]] · [[02-reference-commandes|Référence complète des commandes]].

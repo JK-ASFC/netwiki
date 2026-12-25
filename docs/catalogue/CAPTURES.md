@@ -1,6 +1,6 @@
 # Captures d'écran à ajouter
 
-460 capture(s) attendue(s) dans 128 fiche(s). Déposez chaque image au chemin indiqué, puis lancez `node scripts/captures.mjs --appliquer`.
+466 capture(s) attendue(s) dans 133 fiche(s). Déposez chaque image au chemin indiqué, puis lancez `node scripts/captures.mjs --appliquer`.
 
 ## 01-annuaire-identite/12-389-directory-server
 
@@ -224,6 +224,12 @@
 | Image à créer | Écran | Article |
 | --- | --- | --- |
 | `content/07-proxy-cache/14-proxys-bases-de-donnees/_assets/maxscale-gui.png` | MaxScale GUI — tableau de bord et topologie de réplication | `02-proxysql-maxscale.md` |
+
+## 07-proxy-cache/17-pangolin
+
+| Image à créer | Écran | Article |
+| --- | --- | --- |
+| `content/07-proxy-cache/17-pangolin/_assets/pangolin-ressources.png` | tableau de bord Pangolin, liste des ressources avec leur site et leur protection | `01-presentation-installation.md` |
 
 ## 08-acces-distant-vpn/11-netbird-nebula
 
@@ -862,6 +868,18 @@
 | `content/18-infrastructure-systeme/10-ipam-dcim-alternatives/_assets/ralph-dc-view.png` | Ralph — vue graphique d'une salle et de ses baies | `01-presentation-comparatif.md` |
 | `content/18-infrastructure-systeme/10-ipam-dcim-alternatives/_assets/racktables-baie.png` | RackTables — vue d'une baie | `01-presentation-comparatif.md` |
 
+## 19-sauvegarde/01-restic
+
+| Image à créer | Écran | Article |
+| --- | --- | --- |
+| `content/19-sauvegarde/01-restic/_assets/backrest-tableau-de-bord.png` | Tableau de bord Backrest avec un plan de sauvegarde | `03-backrest.md` |
+
+## 19-sauvegarde/02-borgbackup
+
+| Image à créer | Écran | Article |
+| --- | --- | --- |
+| `content/19-sauvegarde/02-borgbackup/_assets/vorta-depot.png` | Fenêtre principale de Vorta, onglet Repository | `03-vorta.md` |
+
 ## 19-sauvegarde/08-bareos
 
 | Image à créer | Écran | Article |
@@ -887,6 +905,19 @@
 | `content/19-sauvegarde/10-duplicati/_assets/duplicati-destination.png` | Duplicati — assistant de création, étape Destination | `01-presentation-installation.md` |
 | `content/19-sauvegarde/10-duplicati/_assets/duplicati-restauration.png` | Duplicati — restauration de fichiers | `01-presentation-installation.md` |
 
+## 19-sauvegarde/14-backuppc
+
+| Image à créer | Écran | Article |
+| --- | --- | --- |
+| `content/19-sauvegarde/14-backuppc/_assets/backuppc-etat-serveur.png` | État du serveur BackupPC après connexion | `03-interface-graphique.md` |
+| `content/19-sauvegarde/14-backuppc/_assets/backuppc-restauration.png` | Sélection de fichiers et options de restauration | `03-interface-graphique.md` |
+
+## 19-sauvegarde/16-plakar
+
+| Image à créer | Écran | Article |
+| --- | --- | --- |
+| `content/19-sauvegarde/16-plakar/_assets/plakar-instantanes.png` | Liste des instantanés dans l'interface web de Plakar | `01-presentation-installation.md` |
+
 ## 21-outils/06-support-parc
 
 | Image à créer | Écran | Article |
@@ -907,17 +938,17 @@
 | `content/21-outils/06-support-parc/_assets/uvdesk-tickets.png` | Liste des tickets UVdesk (espace agent) | `18-uvdesk-faveo.md` |
 | `content/21-outils/06-support-parc/_assets/faveo-tableau-de-bord.png` | Tableau de bord agent de Faveo | `18-uvdesk-faveo.md` |
 
-## 21-outils/11-snapshots-sauvegarde-poste
+## 21-outils/11-sauvegarde-poste
 
 | Image à créer | Écran | Article |
 | --- | --- | --- |
-| `content/21-outils/11-snapshots-sauvegarde-poste/_assets/timeshift-assistant.png` | Assistant Timeshift, choix du type de snapshot et de la destination | `01-timeshift.md` |
-| `content/21-outils/11-snapshots-sauvegarde-poste/_assets/timeshift-snapshots.png` | Fenêtre principale Timeshift avec la liste des snapshots | `01-timeshift.md` |
-| `content/21-outils/11-snapshots-sauvegarde-poste/_assets/snapper-yast.png` | Module Snapper de YaST, liste des snapshots | `02-snapper.md` |
-| `content/21-outils/11-snapshots-sauvegarde-poste/_assets/backintime-principal.png` | Fenêtre principale Back In Time avec les instantanés et les fichiers | `03-back-in-time.md` |
-| `content/21-outils/11-snapshots-sauvegarde-poste/_assets/backintime-parametres.png` | Paramètres, onglet Inclure | `03-back-in-time.md` |
-| `content/21-outils/11-snapshots-sauvegarde-poste/_assets/deja-dup-apercu.png` | Fenêtre Sauvegardes, vue d'ensemble | `04-deja-dup.md` |
-| `content/21-outils/11-snapshots-sauvegarde-poste/_assets/deja-dup-stockage.png` | Choix de l'emplacement de stockage | `04-deja-dup.md` |
+| `content/21-outils/11-sauvegarde-poste/_assets/timeshift-assistant.png` | Assistant Timeshift, choix du type de snapshot et de la destination | `01-timeshift-snapper.md` |
+| `content/21-outils/11-sauvegarde-poste/_assets/timeshift-snapshots.png` | Fenêtre principale Timeshift avec la liste des snapshots | `01-timeshift-snapper.md` |
+| `content/21-outils/11-sauvegarde-poste/_assets/snapper-yast.png` | Module Snapper de YaST, liste des snapshots | `01-timeshift-snapper.md` |
+| `content/21-outils/11-sauvegarde-poste/_assets/backintime-principal.png` | Fenêtre principale Back In Time avec les instantanés et les fichiers | `02-back-in-time-deja-dup.md` |
+| `content/21-outils/11-sauvegarde-poste/_assets/backintime-parametres.png` | Paramètres, onglet Inclure | `02-back-in-time-deja-dup.md` |
+| `content/21-outils/11-sauvegarde-poste/_assets/deja-dup-apercu.png` | Fenêtre Sauvegardes, vue d'ensemble | `02-back-in-time-deja-dup.md` |
+| `content/21-outils/11-sauvegarde-poste/_assets/deja-dup-stockage.png` | Choix de l'emplacement de stockage | `02-back-in-time-deja-dup.md` |
 
 ## 21-outils/12-partage-appareils
 

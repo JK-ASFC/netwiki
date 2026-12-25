@@ -73,4 +73,4 @@ age -d -i ~/.config/age/cle.age -o secrets.tar secrets.tar.age   # la phrase est
 
 Dans une CI, stocker la clé dans le coffre à secrets et la fournir sans fichier : `age -d -i <(echo "$CLE_AGE") secrets.tar.age`. age ne **signe** pas : il garantit qu'un fichier n'a pas été altéré, mais pas qui l'a produit.
 
-Commandes : [[90-aide-memoire|aide-mémoire]].
+Commandes : [[90-aide-memoire|aide-mémoire]] · [[03-reference-commandes|Référence complète des commandes]].

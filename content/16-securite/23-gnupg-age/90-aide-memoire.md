@@ -5,7 +5,7 @@ tags: [aide-mémoire, gnupg, gpg, age]
 icon: terminal
 ---
 
-Explications : [[01-gnupg|GnuPG]] · [[02-age|age]].
+Explications : [[01-gnupg|GnuPG]] · [[02-age|age]]. Toutes les options : [[03-reference-commandes|Référence complète des commandes]].
 
 ```bash
 gpg --quick-generate-key "JK <jk@corp.exemple.fr>" ed25519 sign 2y ; gpg --quick-add-key <empreinte> cv25519 encr 2y

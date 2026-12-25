@@ -5,7 +5,7 @@ tags: [aide-mémoire, pare-feu windows, netfirewallrule, netsh advfirewall, powe
 icon: terminal
 ---
 
-Référence rapide ; les explications sont dans [[01-profils-regles|pare-feu Windows]].
+Référence rapide ; les explications sont dans [[01-profils-regles|pare-feu Windows]]. Toutes les options : [[03-reference-commandes|Référence complète des commandes]].
 
 ## Profils
 

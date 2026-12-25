@@ -5,7 +5,7 @@ tags: [aide-mémoire, lynis, audit, durcissement, linux, sécurité]
 icon: terminal
 ---
 
-Référence rapide ; les explications sont dans [[01-installation-audit|Lynis]].
+Référence rapide ; les explications sont dans [[01-installation-audit|Lynis]]. Toutes les options : [[02-reference-commandes|Référence complète des commandes]].
 
 ## Audits
 

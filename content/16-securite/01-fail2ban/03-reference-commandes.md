@@ -3,9 +3,12 @@ title: Référence complète des commandes
 description: Référence exhaustive de fail2ban — options de fail2ban-client, commandes de base (start, restart, reload, stop, status, ping, unban, banned), commandes de journalisation et de base de données, contrôle des prisons (add, start, stop, status), toutes les sous-commandes set et get d'une prison (ignoreip, logpath, failregex, findtime, bantime, banip, actions), configuration des actions, fail2ban-regex et fail2ban-server, pour fail2ban 1.x.
 tags: [fail2ban, fail2ban-client, référence, commandes, fail2ban-regex, prison, action]
 icon: terminal
+verifie: 2026-12-25
+version_testee: Fail2ban 1.0.2
+source: https://github.com/fail2ban/fail2ban/blob/master/man/fail2ban-client.1
 ---
 
-Référence exhaustive des commandes de **fail2ban 1.x** (`fail2ban-client`, `fail2ban-regex`, `fail2ban-server`). Explications et configuration : [[01-presentation-configuration|fail2ban]] ; filtres et exploitation : [[02-filtres-exploitation|filtres]].
+Référence relevée avec l'aide de chaque outil de **fail2ban 1.x** (`fail2ban-client`, `fail2ban-regex`, `fail2ban-server`). Explications et configuration : [[01-presentation-configuration|fail2ban]] ; filtres et exploitation : [[02-filtres-exploitation|filtres]].
 
 `fail2ban-client` dialogue avec le démon via le socket ; toute commande de configuration appliquée à chaud est **perdue au `reload`** (modifier `jail.local` pour la rendre permanente).
 
@@ -78,7 +81,7 @@ fail2ban-client get dbpurgeage
 fail2ban-client add <PRISON> <BACKEND>     # créer une prison (backend : auto, systemd, pyinotify, polling…)
 fail2ban-client start <PRISON>
 fail2ban-client stop <PRISON>              # arrête et retire la prison
-fail2ban-client status <PRISON> [FLAVOR]   # FLAVOR : basic (défaut), cymru, short, stats
+fail2ban-client status <PRISON> [FLAVOR]   # FLAVOR : basic (défaut), short, cymru ; stats à partir de la 1.1
 ```
 
 ## Régler une prison (`set <PRISON> …`)
@@ -146,10 +149,15 @@ fail2ban-regex --print-all-matched /var/log/nginx/access.log nginx-botsearch
 | --- | --- |
 | `--print-all-matched` / `--print-all-missed` | Afficher toutes les lignes reconnues / non reconnues |
 | `--print-no-missed` / `--print-no-ignored` | Masquer les non-reconnues / ignorées |
+| `--print-all-ignored` | Afficher toutes les lignes ignorées |
 | `-d, --datepattern <MOTIF>` | Forcer le motif de date |
+| `-m, --journalmatch <MATCH>` | Filtre du journal systemd, à la place de celui du filtre |
+| `-e, --encoding <ENC>` · `--timezone <TZ>` | Encodage du fichier · fuseau horaire |
 | `-L, --maxlines <N>` | Lignes bufferisées (regex multi-lignes) |
-| `--usedns <yes\|no\|warn\|raw>` | Résolution DNS |
-| `-o, --out <FORMAT>` | Format de sortie (ex. `IP`, `MATCHES`, un *tag* précis) |
+| `--usedns <yes\|no\|warn\|raw>` · `-r, --raw` | Résolution DNS · ne rien résoudre |
+| `-o, --out <CHAMP>` | N'afficher qu'un champ : `ip`, `id`, `host`, `row`, `msg`, `matches`… |
+| `-c, --config <DIR>` · `-l, --log-level <N>` | Autre dossier de configuration · niveau de journal |
+| `--no-check-all` · `-D, --debuggex` · `--VD` | S'arrêter à la première expression reconnue · liens debuggex.com · motifs de date détaillés |
 | `-v` / `-vv` | Verbosité croissante |
 
 ## `fail2ban-server` et dépannage

@@ -173,6 +173,14 @@
 - ProxySQL | Proxy MySQL | Linux
 - MaxScale (édition communautaire) | Proxy MariaDB | Linux
 - Odyssey | Pooler PostgreSQL | Linux
+- frp | Tunnel et proxy inverse derrière un NAT | Windows, Linux, macOS, BSD
+- rathole | Tunnel TCP et UDP derrière un NAT | Windows, Linux, macOS
+- cloudflared | Client Cloudflare Tunnel | Windows, Linux, macOS
+- zrok | Partage public ou privé sur OpenZiti | Windows, Linux, macOS
+- Pangolin | Proxy inverse avec tunnels et authentification | Linux
+- sslh | Multiplexeur de protocoles sur un port | Linux, BSD, macOS
+- stunnel | Ajout de TLS à un service TCP | Windows, Linux, macOS, BSD
+- BunkerWeb | Pare-feu applicatif web (WAF) sur NGINX | Linux
 
 5. SERVEURS WEB, LANGAGES ET RUNTIMES
 -------------------------------------
@@ -334,6 +342,12 @@
 - Filestash | Interface multi-stockage | Windows, Linux, macOS
 - ProjectSend | Partage de fichiers | Linux
 - Pingvin Share | Partage temporaire | Linux, Windows via conteneur
+- Relax-and-Recover (ReaR) | Reprise après sinistre bare metal | Linux
+- BackupPC | Serveur de sauvegarde sans agent | Linux (serveur), Windows, Linux, macOS (clients)
+- zrepl | Réplication et instantanés ZFS | Linux, FreeBSD, macOS
+- Plakar | Sauvegarde dédupliquée et chiffrée | Windows, Linux, macOS
+- Backrest | Interface web de sauvegarde restic | Windows, Linux, macOS, FreeBSD
+- Vorta | Interface de sauvegarde BorgBackup | Linux, macOS
 
 8. CONTENEURS, ORCHESTRATION ET PLATEFORMES CLOUD-NATIVE
 --------------------------------------------------------

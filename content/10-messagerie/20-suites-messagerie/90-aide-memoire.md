@@ -25,11 +25,20 @@ cd iRedMail-1.8.9 && sudo bash iRedMail.sh
 ## Stalwart et Maddy
 
 ```bash
-stalwart-cli --help                       # Stalwart : syntaxe variable selon la version
+# Stalwart (1.x)
+sudo journalctl -u stalwart -n 200 | grep -A8 'bootstrap mode'
+export STALWART_URL=https://mail.corp.exemple.fr STALWART_USER=admin@corp.exemple.fr
+stalwart-cli describe domain
+stalwart-cli query domain
+stalwart-cli create domain --field name=corp.exemple.fr --field isEnabled=true
+stalwart-cli snapshot Tenant Domain --output reglages.ndjson
+stalwart-cli apply --file reglages.ndjson --dry-run
 # Maddy
-maddy verify-config                      # contrôler la configuration
-maddy creds create jk@corp.exemple.fr ; maddy imap-acct create jk@corp.exemple.fr
-maddy imap-mboxes list jk@corp.exemple.fr ; maddy -config /etc/maddy/maddy.conf run
+sudo -u maddy maddy verify-config        # contrôler la configuration
+sudo -u maddy maddy creds create jk@corp.exemple.fr
+sudo -u maddy maddy imap-acct create jk@corp.exemple.fr
+sudo -u maddy maddy imap-mboxes list jk@corp.exemple.fr
+sudo systemctl reload maddy
 ```
 
 ## Tests
