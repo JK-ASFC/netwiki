@@ -1,0 +1,1 @@
+{ "title": "Dozzle (journaux de conteneurs)", "icon": "scroll-text", "color": "#0ea5e9", "description": "Lire en direct dans un navigateur les journaux et l'activité des conteneurs Docker, Podman, Swarm ou Kubernetes, sur une ou plusieurs machines." }

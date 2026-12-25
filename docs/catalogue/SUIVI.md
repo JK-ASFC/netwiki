@@ -4,7 +4,7 @@ Généré par `node scripts/catalogue.mjs` à partir de [catalogue-services.txt]
 
 | Total | Déjà dans le wiki | Nouvelles fiches | Fiches améliorées | Reste à faire |
 | --- | --- | --- | --- | --- |
-| 1319 | 191 (14 %) | 1124 | 4 | 0 (0 %) |
+| 1331 | 191 (14 %) | 1136 | 4 | 0 (0 %) |
 
 Méthode de rédaction : [METHODE.md](METHODE.md).
 
@@ -439,7 +439,7 @@ Méthode de rédaction : [METHODE.md](METHODE.md).
 | Packer | Création images machines | Windows, Linux, macOS | 🆕 fait (lot 58) | `13-conteneurs/42-packer-vagrant` |
 | Vagrant | Environnements reproductibles | Windows, Linux, macOS | 🆕 fait (lot 58) | `13-conteneurs/42-packer-vagrant` |
 
-## 9. SUPERVISION, METRIQUES, LOGS ET OBSERVABILITE — 64/64
+## 9. SUPERVISION, METRIQUES, LOGS ET OBSERVABILITE — 70/70
 
 | Service | Rôle | Plateformes | État | Fiche / cible |
 | --- | --- | --- | --- | --- |
@@ -507,6 +507,12 @@ Méthode de rédaction : [METHODE.md](METHODE.md).
 | ZMap | Scan réseau Internet | Linux | 🆕 fait (lot 60) | `06-supervision/23-scan-internet` |
 | Masscan | Scan réseau | Windows, Linux, macOS | 🆕 fait (lot 60) | `06-supervision/23-scan-internet` |
 | Netdata Cloud Agent (agent) | Métriques hôte | Windows, Linux, macOS | ✅ existant | `06-supervision/07-netdata` |
+| Beszel | Supervision légère de serveurs et conteneurs | Windows, Linux, macOS, BSD | 🆕 fait (lot 196) | `06-supervision/24-beszel` |
+| Scrutiny | Santé SMART des disques | Windows, Linux, macOS, BSD | 🆕 fait (lot 196) | `06-supervision/25-scrutiny` |
+| Dozzle | Journaux de conteneurs en direct | Linux | 🆕 fait (lot 196) | `06-supervision/26-dozzle` |
+| Perses | Tableaux de bord | Linux, macOS | 🆕 fait (lot 196) | `06-supervision/27-perses` |
+| OpenCost | Coûts Kubernetes | Linux | 🆕 fait (lot 196) | `06-supervision/28-opencost` |
+| Cacti | Graphiques SNMP | Linux | 🆕 fait (lot 196) | `06-supervision/14-supervision-reseau-snmp` |
 
 ## 10. SECURITE, PARE-FEU, SIEM, SCAN ET PKI — 64/64
 
