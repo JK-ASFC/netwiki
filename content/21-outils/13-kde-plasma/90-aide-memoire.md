@@ -22,6 +22,8 @@ sudo systemctl enable --now sddm
 kreadconfig6 --file kwinrc --group Desktops --key Number
 kwriteconfig6 --file kwinrc --group Desktops --key Number 4
 qdbus6 org.kde.KWin /KWin reconfigure
+kwriteconfig6 --file kscreenlockerrc --group Daemon --key Timeout 5   # minutes avant verrouillage
+# Valeurs imposées à tous : /etc/xdg/<fichier>rc avec [Groupe][$i]
 ```
 
 ## Redémarrage et journaux

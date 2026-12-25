@@ -62,7 +62,7 @@ gsettings list-recursively org.mate.panel | head
 mate-panel --replace &                                       # relancer le panneau
 ```
 
-Les réglages imposés et les verrous se font avec **dconf**, exactement comme pour GNOME (voir [[02-gnome-kde-plasma|GNOME]]), avec des chemins `/org/mate/…`.
+Les réglages imposés et les verrous se font avec **dconf**, exactement comme pour GNOME (voir [[02-gnome|GNOME]]), avec des chemins `/org/mate/…`.
 
 ## Cinnamon
 
@@ -110,4 +110,4 @@ sudo pacman -S cosmic
 > [!NOTE]
 > COSMIC étant jeune, vérifiez la compatibilité des outils de bureau à distance, de partage clavier/souris et d'accessibilité dont vous avez besoin avant de le déployer sur un parc.
 
-Voir aussi : [[01-panorama-choix|choisir un bureau]] · [[02-gnome-kde-plasma|GNOME et KDE Plasma]]. Commandes : [[90-aide-memoire|aide-mémoire]].
+Voir aussi : [[01-panorama-choix|choisir un bureau]] · [[02-gnome|GNOME]] · [[13-kde-plasma/01-presentation-installation|KDE Plasma]]. Commandes : [[90-aide-memoire|aide-mémoire]].

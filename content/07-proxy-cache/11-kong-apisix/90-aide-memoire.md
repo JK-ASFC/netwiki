@@ -19,6 +19,9 @@ curl -s localhost:8001/status | jq .
 curl -s localhost:8001/services | jq '.data[].name'
 curl -s localhost:8001/plugins/enabled | jq .
 curl -s -X DELETE localhost:8001/routes/stock
+curl -s -X POST localhost:8001/config -F config=@kong.yml      # recharger, mode DB-less
+kong migrations list ; kong config db_export sauvegarde.yml     # avec base
+deck gateway ping ; deck gateway dump -o kong.yml ; deck file validate kong.yml
 deck gateway validate kong.yml ; deck gateway diff kong.yml ; deck gateway sync kong.yml
 docker logs -f kong
 ```
@@ -26,12 +29,13 @@ docker logs -f kong
 ## APISIX
 
 ```bash
-apisix version ; apisix test                     # tester la configuration
+apisix version ; apisix init ; apisix test       # tester la configuration
 apisix start ; apisix reload ; apisix stop
-curl -s http://127.0.0.1:9180/apisix/admin/routes -H "X-API-KEY: $APISIX_ADMIN_KEY" | jq '.list[].value | {id, uri}'
-curl -s http://127.0.0.1:9180/apisix/admin/plugins/list -H "X-API-KEY: $APISIX_ADMIN_KEY" | jq .
-curl -s -X DELETE http://127.0.0.1:9180/apisix/admin/routes/commandes -H "X-API-KEY: $APISIX_ADMIN_KEY"
+curl -s http://127.0.0.1:9180/apisix/admin/routes -H "X-API-KEY: $ADMIN_KEY" | jq '.list[].value | {id, uri}'
+curl -s http://127.0.0.1:9180/apisix/admin/plugins/list -H "X-API-KEY: $ADMIN_KEY" | jq .
+curl -s -X DELETE http://127.0.0.1:9180/apisix/admin/routes/commandes -H "X-API-KEY: $ADMIN_KEY"
 curl -s http://127.0.0.1:9091/apisix/prometheus/metrics | head
-adc ping ; adc dump -o adc.yaml ; adc diff -f adc.yaml ; adc sync -f adc.yaml
+export ADC_BACKEND=apisix ADC_SERVER=http://127.0.0.1:9180 ADC_TOKEN="$ADMIN_KEY"
+adc ping ; adc dump --with-id -o adc.yaml ; adc lint -f adc.yaml ; adc diff -f adc.yaml ; adc sync -f adc.yaml
 tail -f /usr/local/apisix/logs/error.log
 ```

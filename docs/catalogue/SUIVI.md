@@ -936,7 +936,7 @@ Méthode de rédaction : [METHODE.md](METHODE.md).
 | Input Leap | Partage clavier/souris | Windows, Linux, macOS | 🆕 fait (lot 89) | `21-outils/12-partage-appareils` |
 | Synergy Core (open source legacy) | Partage clavier/souris | Windows, Linux, macOS | 🆕 fait (lot 89) | `21-outils/12-partage-appareils` |
 | LocalSend | Transfert fichiers local | Windows, Linux, macOS | 🆕 fait (lot 89) | `21-outils/12-partage-appareils` |
-| KDE Plasma | Environnement bureau | Linux, BSD | 🆕 fait (lot 90) | `21-outils/13-environnements-bureau` |
+| KDE Plasma | Environnement bureau | Linux, BSD | 🆕 fait (lot 90) | `21-outils/13-kde-plasma` |
 | GNOME | Environnement bureau | Linux, BSD | 🆕 fait (lot 90) | `21-outils/13-environnements-bureau` |
 | XFCE | Environnement bureau | Linux, BSD | 🆕 fait (lot 90) | `21-outils/13-environnements-bureau` |
 | MATE | Environnement bureau | Linux, BSD | 🆕 fait (lot 90) | `21-outils/13-environnements-bureau` |

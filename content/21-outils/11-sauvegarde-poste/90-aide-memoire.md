@@ -28,6 +28,8 @@ sudo snapper status 42..43 ; sudo snapper diff 42..43 /etc/fichier
 sudo snapper undochange 42..43 /etc/fichier
 sudo snapper delete 30-35
 sudo snapper rollback 42                      # puis redémarrer
+sudo systemctl enable --now snapper-timeline.timer snapper-cleanup.timer
+sudo snapper cleanup all                      # nettoyage immédiat
 systemctl list-timers 'snapper-*'             # timeline et nettoyage
 sudo btrfs filesystem usage /                 # place occupée
 ```
@@ -35,8 +37,8 @@ sudo btrfs filesystem usage /                 # place occupée
 ## Back In Time
 
 ```bash
-backintime backup ; backintime --profile-id 2 backup
-backintime snapshots-list
+backintime backup ; backintime backup --profile 2      # avant la 1.6 : backintime --profile-id 2 backup
+backintime show                                        # avant la 1.6 : backintime snapshots-list
 backintime restore /home/alice/fichier "" 20261111-100001-123
 backintime check-config
 ```

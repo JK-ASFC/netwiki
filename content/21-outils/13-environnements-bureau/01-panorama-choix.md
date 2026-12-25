@@ -88,4 +88,4 @@ loginctl show-session "$XDG_SESSION_ID" -p Type
 
 Voir les pages du wiki sur xrdp, VNC, X2Go et Apache Guacamole (catégorie *Gestion de parc*).
 
-Suite : [[02-gnome-kde-plasma|administrer GNOME et KDE Plasma]] · [[03-xfce-mate-cinnamon-lxqt-cosmic|XFCE, MATE, Cinnamon, LXQt et COSMIC]]. Commandes : [[90-aide-memoire|aide-mémoire]].
+Suite : [[02-gnome|administrer GNOME]] · [[13-kde-plasma/04-administration-parc|administrer KDE Plasma]] · [[03-xfce-mate-cinnamon-lxqt-cosmic|XFCE, MATE, Cinnamon, LXQt et COSMIC]]. Commandes : [[90-aide-memoire|aide-mémoire]].

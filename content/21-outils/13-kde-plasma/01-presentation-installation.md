@@ -5,7 +5,7 @@ tags: [kde, plasma, bureau, wayland, x11, sddm, linux, freebsd]
 icon: layout-dashboard
 ---
 
-**KDE Plasma** est un environnement de bureau libre, très configurable : panneaux, widgets (*plasmoïdes*), activités, bureaux virtuels, lanceur, **KRunner** (recherche et commandes), **Discover** (logiciels : paquets de la distribution, Flatpak, Snap), **Paramètres système** et intégration de [[12-partage-appareils/01-kde-connect|KDE Connect]]. Plasma 6 repose sur Qt 6. Alternatives : GNOME, Xfce, Cinnamon (voir [[24-systemes-exploitation/03-opensuse/01-presentation-installation|openSUSE]] qui le propose en standard).
+**KDE Plasma** est un environnement de bureau libre, très configurable : panneaux, widgets (*plasmoïdes*), activités, bureaux virtuels, lanceur, **KRunner** (recherche et commandes), **Discover** (logiciels : paquets de la distribution, Flatpak, Snap), **Paramètres système** et intégration de [[12-partage-appareils/01-kde-connect|KDE Connect]]. Plasma 6 repose sur Qt 6. Alternatives : GNOME, Xfce, Cinnamon ([[13-environnements-bureau/01-panorama-choix|choisir un bureau]] ; voir [[24-systemes-exploitation/03-opensuse/01-presentation-installation|openSUSE]] qui le propose en standard).
 
 ## Composants
 
@@ -55,4 +55,4 @@ sudo sysrc sddm_enable="YES"
 - *Paramètres système* : apparence, bureaux virtuels, raccourcis, écrans, réseau.
 - Clic droit sur le bureau ou le panneau → *Entrer en mode édition* pour ajouter des widgets.
 
-Suite : [[02-configuration-exploitation|Configuration et exploitation]], [[03-interface-graphique|Interface graphique]], [[90-aide-memoire|Aide-mémoire]].
+Suite : [[02-configuration-exploitation|Configuration et exploitation]], [[03-interface-graphique|Interface graphique]], [[04-administration-parc|Administrer un parc]], [[90-aide-memoire|Aide-mémoire]].
