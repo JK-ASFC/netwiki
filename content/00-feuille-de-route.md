@@ -207,6 +207,7 @@ NetWiki documente progressivement les services listés ci-dessous. Un même logi
 | 191 | Catalogue — relais et outils réseau : socat, ncat, netcat-openbsd, GNU inetutils | ✅ |
 | 192 | Catalogue — diagnostic L2/L3 : traceroute, fping, arp-scan, arping | ✅ |
 | 193 | Catalogue — Wi-Fi et homme du milieu : Kismet (WIDS) ; Ettercap, Bettercap, MITMf, Aircrack-ng traités sous l'angle de la défense — fin du catalogue | ✅ |
+| 196 | Hors catalogue initial — supervision : Beszel, Scrutiny, Dozzle, Perses, OpenCost, Cacti | ✅ |
 
 ## Annuaire, identité & secrets
 
@@ -419,6 +420,12 @@ NetWiki documente progressivement les services listés ci-dessous. Un même logi
 | [[09-telegraf/01-presentation-configuration\|Telegraf]], [[10-influxdb/01-presentation-installation\|InfluxDB]] | telegraf, influxdb2 | telegraf.exe, influxd.exe | telegraf, influxdb | ✅ |
 | [[11-prtg/01-presentation-installation\|PRTG Network Monitor]] | ➖ | PRTG | ➖ | ✅ |
 | [[12-snmp-windows/01-service-snmp\|Service SNMP Windows]] | ➖ | SNMP-Service | ➖ | ✅ |
+| [[24-beszel/01-presentation-installation\|Beszel]] | beszel, beszel-agent | agent (Scoop, WinGet) | beszel-agent | ✅ |
+| [[25-scrutiny/01-presentation-installation\|Scrutiny]] | Docker, collecteur | collecteur | collecteur | ✅ |
+| [[26-dozzle/01-presentation-installation\|Dozzle]] | Docker | ➖ | ➖ | ✅ |
+| [[27-perses/01-presentation-installation\|Perses]] | perses | ➖ | perses | ✅ |
+| [[28-opencost/01-presentation-installation\|OpenCost]] | Kubernetes | ➖ | ➖ | ✅ |
+| [[14-supervision-reseau-snmp/04-cacti\|Cacti]] | cacti | ➖ | ➖ | ✅ |
 
 ## Journaux & SIEM
 

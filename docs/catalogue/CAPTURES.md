@@ -1,6 +1,6 @@
 # Captures d'écran à ajouter
 
-455 capture(s) attendue(s) dans 124 fiche(s). Déposez chaque image au chemin indiqué, puis lancez `node scripts/captures.mjs --appliquer`.
+460 capture(s) attendue(s) dans 128 fiche(s). Déposez chaque image au chemin indiqué, puis lancez `node scripts/captures.mjs --appliquer`.
 
 ## 01-annuaire-identite/12-389-directory-server
 
@@ -113,6 +113,7 @@
 | `content/06-supervision/14-supervision-reseau-snmp/_assets/observium-equipement.png` | Observium — vue d'un équipement | `03-interface-graphique.md` |
 | `content/06-supervision/14-supervision-reseau-snmp/_assets/opennms-alarmes.png` | OpenNMS Horizon — liste des alarmes | `03-interface-graphique.md` |
 | `content/06-supervision/14-supervision-reseau-snmp/_assets/netxms-carte.png` | NetXMS — console, carte réseau | `03-interface-graphique.md` |
+| `content/06-supervision/14-supervision-reseau-snmp/_assets/cacti-equipement.png` | ajout d'un équipement SNMP dans Cacti | `04-cacti.md` |
 
 ## 06-supervision/15-glances-cockpit
 
@@ -168,6 +169,30 @@
 | --- | --- | --- |
 | `content/06-supervision/22-analyse-trafic/_assets/ntopng-tableau.png` | ntopng — tableau de bord (top hôtes et applications) | `01-ntopng.md` |
 | `content/06-supervision/22-analyse-trafic/_assets/ntopng-hote.png` | ntopng — détail d'un hôte | `01-ntopng.md` |
+
+## 06-supervision/24-beszel
+
+| Image à créer | Écran | Article |
+| --- | --- | --- |
+| `content/06-supervision/24-beszel/_assets/beszel-tableau.png` | tableau de bord Beszel avec plusieurs systèmes connectés | `01-presentation-installation.md` |
+
+## 06-supervision/25-scrutiny
+
+| Image à créer | Écran | Article |
+| --- | --- | --- |
+| `content/06-supervision/25-scrutiny/_assets/scrutiny-tableau.png` | tableau de bord Scrutiny avec l'état et la température des disques | `01-presentation-installation.md` |
+
+## 06-supervision/27-perses
+
+| Image à créer | Écran | Article |
+| --- | --- | --- |
+| `content/06-supervision/27-perses/_assets/perses-tableau.png` | tableau de bord Perses alimenté par Prometheus | `01-presentation-installation.md` |
+
+## 06-supervision/28-opencost
+
+| Image à créer | Écran | Article |
+| --- | --- | --- |
+| `content/06-supervision/28-opencost/_assets/opencost-allocation.png` | interface OpenCost, coûts des sept derniers jours par espace de noms | `01-presentation-installation.md` |
 
 ## 07-proxy-cache/09-mitmproxy
 

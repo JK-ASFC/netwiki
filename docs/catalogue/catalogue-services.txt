@@ -465,6 +465,12 @@
 - ZMap | Scan réseau Internet | Linux
 - Masscan | Scan réseau | Windows, Linux, macOS
 - Netdata Cloud Agent (agent) | Métriques hôte | Windows, Linux, macOS
+- Beszel | Supervision légère de serveurs et conteneurs | Windows, Linux, macOS, BSD
+- Scrutiny | Santé SMART des disques | Windows, Linux, macOS, BSD
+- Dozzle | Journaux de conteneurs en direct | Linux
+- Perses | Tableaux de bord | Linux, macOS
+- OpenCost | Coûts Kubernetes | Linux
+- Cacti | Graphiques SNMP | Linux
 
 10. SECURITE, PARE-FEU, SIEM, SCAN ET PKI
 -----------------------------------------
