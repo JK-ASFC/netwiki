@@ -9,7 +9,7 @@ import { initSidebar, renderSidebar, revealInSidebar } from './sidebar.js';
 import { renderHome } from './views/home.js';
 import { renderFolder } from './views/folder.js';
 import { renderPage, scrollToAnchor } from './views/page.js';
-import { outil, renderOutil, renderOutils } from './views/outils.js';
+import { brancherExplication, expliquerHtml, invaliderReferences, outil, renderOutil, renderOutils } from './views/outils.js';
 import { renderEditor } from './views/editor.js';
 import { isPaletteOpen, openPalette } from './views/palette.js';
 import { openSettings } from './views/settings.js';
@@ -17,6 +17,7 @@ import { TEMPLATES, folderPropsDialog, moveDialog, newFolderDialog, newPageDialo
 import { stringifyFrontmatter } from './frontmatter.js';
 import { renderMarkdown, renderMermaid } from './markdown.js';
 import hljs from './hl.js';
+import './views/article-outils.js';
 import { initUpdates } from './updates.js';
 import { openAbout } from './legal.js';
 
@@ -76,6 +77,7 @@ function scheduleIndex() {
 actions.reload = async (rerender = false) => {
   const tree = await api.load();
   buildStore(tree);
+  invaliderReferences();
   invalidateIndex(); // l'index sera reconstruit en tâche de fond à partir du nouveau contenu
   renderSidebar();
   if (rerender) actions.rerender();
@@ -100,7 +102,7 @@ function scrollViewToTop() {
   view.scrollTo({ top: 0, left: 0, behavior: 'instant' });
 }
 
-function renderView({ anchor, terms, quiet = false } = {}) {
+function renderView({ anchor, terms, repere, quiet = false } = {}) {
   const v = state.view;
   if (!quiet) {
     view.classList.remove('view-enter');
@@ -120,7 +122,7 @@ function renderView({ anchor, terms, quiet = false } = {}) {
       toast('Cet article n’existe plus', 'error');
       return actions.navigate({ type: 'home' }, { replace: true, force: true });
     }
-    renderPage(view, node, { anchor, terms });
+    renderPage(view, node, { anchor, terms, repere });
     addRecent(node.path);
     document.title = `${node.title} — NetWiki`;
   } else if (v.type === 'edit') {
@@ -138,7 +140,7 @@ function renderView({ anchor, terms, quiet = false } = {}) {
   revealInSidebar(node);
   // Sans ancre ni termes à surligner, chaque navigation repart du haut de la page,
   // y compris après le calcul de mise en page (images, diagrammes, sommaire).
-  if (!quiet && !anchor && !terms?.length) {
+  if (!quiet && !anchor && !repere && !terms?.length) {
     scrollViewToTop();
     requestAnimationFrame(scrollViewToTop);
   }
@@ -287,6 +289,21 @@ actions.duplicate = async (page) => {
   actions.navigate({ type: 'page', path });
 };
 
+/** Fenêtre d'explication ouverte depuis un bloc de code. */
+actions.expliquerCode = (code, lang) =>
+  modal({
+    title: 'Explication',
+    width: 760,
+    body: expliquerHtml(code, lang),
+    onMount: (b, finish) => {
+      brancherExplication(b);
+      b.addEventListener('click', (e) => {
+        const l = e.target.closest('[data-page]');
+        if (l) finish(true).then(() => actions.navigate({ type: 'page', path: l.dataset.page }));
+      });
+    },
+  });
+
 actions.toggleFav = (path) => {
   const favs = new Set(state.settings.favorites || []);
   const added = !favs.has(path);
@@ -411,7 +428,7 @@ view.addEventListener('click', (e) => {
   if (d.href) return api.openExternal(d.href);
   if (d.page) {
     if (state.view.type === 'page' && d.page === state.view.path && d.anchor) return scrollToAnchor(view, d.anchor);
-    return actions.navigate({ type: 'page', path: d.page }, { anchor: d.anchor });
+    return actions.navigate({ type: 'page', path: d.page }, { anchor: d.anchor, repere: d.repere });
   }
   if (d.anchor) return scrollToAnchor(view, d.anchor);
   if (d.folder !== undefined) return actions.navigate({ type: 'folder', path: d.folder });
@@ -438,6 +455,10 @@ view.addEventListener('click', (e) => {
       return actions.navigate({ type: 'edit', path: state.view.path });
     case 'fav':
       return actions.toggleFav(state.view.path);
+    case 'valeurs':
+      return node && actions.valeursPage(node);
+    case 'script':
+      return node && actions.scriptPage(node);
     case 'share':
       return node && actions.sharePage(node);
     case 'more': {

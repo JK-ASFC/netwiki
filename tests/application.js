@@ -129,7 +129,7 @@ const TESTS = async () => {
     for (const id of cartes) {
       actions.navigate({ type: 'outils', id });
       await attendre(() => $('#ot-resultat')?.children.length, id);
-      vrai(id === 'certificat' || !$('#ot-resultat > .ot-alerte:only-child'), `${id} : ${$('#ot-resultat').textContent.slice(0, 80)}`);
+      vrai(/^(certificat|erreur|expliquer)$/.test(id) || !$('#ot-resultat > .ot-alerte:only-child'), `${id} : ${$('#ot-resultat').textContent.slice(0, 80)}`);
     }
     actions.navigate({ type: 'outils', id: 'sous-reseaux' });
     saisir('#ot-reseau', '192.168.5.9/26');
@@ -145,6 +145,58 @@ const TESTS = async () => {
     vrai(!('certificat' in state.settings.outils), 'certificat non enregistré');
   });
 
+  await test('commandes : danger, retour en arrière, explication', async () => {
+    const f = '\n```bash\n';
+    await window.netwiki.write(creee, `---\ntitle: Essai\n---\n\n## Installer\n${f}sudo systemctl enable --now nginx\n\`\`\`\n\n## Nettoyer\n${f}rm -rf /srv/<nom>\nping 10.9.8.7\n\`\`\`\n\n1. Premier\n2. Deuxième\n3. Troisième\n\n| Symptôme | Cause |\n| --- | --- |\n| \`zorglub_failed: 42 bulgroz\` | Essai |\n`);
+    await actions.reload();
+    await page(creee);
+    const blocs = document.querySelectorAll('.page-body .code-block');
+    egal(document.querySelectorAll('.code-risque').length, 1, 'un seul avertissement');
+    vrai(/Efface des données/.test(blocs[1].textContent), 'suppression signalée');
+    blocs[0].querySelector('[data-code="retour"]').click();
+    vrai(/systemctl disable --now nginx/.test($('.code-retour').textContent), 'commande inverse');
+    blocs[0].querySelector('[data-code="expliquer"]').click();
+    await attendre(() => $('.modal .ex-j'), 'explication');
+    vrai([...document.querySelectorAll('.modal .ex-j')].map((x) => x.textContent).join(' ') === 'sudo systemctl enable --now nginx', 'morceaux');
+    bouton('Fermer').click();
+    await attendre(() => !$('.modal'), 'fenêtre fermée');
+  });
+
+  await test('valeurs de la page, script et étapes cochées', async () => {
+    $('[data-act="valeurs"]').click();
+    const champs = await attendre(() => $('.modal input[data-i]') && [...document.querySelectorAll('.modal input[data-i]')], 'champs');
+    champs.find((c) => c.placeholder === '<nom>').value = 'archives';
+    champs.find((c) => c.placeholder === '10.9.8.7').value = '192.0.2.8';
+    bouton('Appliquer').click();
+    await attendre(() => /rm -rf \/srv\/archives\s+ping 192\.0\.2\.8/.test($('.page-body').textContent), 'commandes adaptées');
+    vrai(/<nom>/.test(store.pages.get(creee).body), 'article intact');
+    $('[data-act="script"]').click();
+    await attendre(() => $('.sc-apercu code'), 'script');
+    const script = () => $('.sc-apercu code').textContent;
+    vrai(/systemctl enable/.test(script()) && !/rm -rf/.test(script()), 'partie à risque décochée');
+    const cases = document.querySelectorAll('.sc-choix input');
+    cases[1].click();
+    vrai(/# ATTENTION : efface des données[^]*rm -rf \/srv\/archives/.test(script()), 'partie ajoutée avec son avertissement');
+    bouton('Fermer').click();
+    await attendre(() => !$('.modal'), 'fenêtre fermée');
+    $('.etapes button').click();
+    document.querySelector('.etape-case').click();
+    await page(creee);
+    vrai(/Étape 2 sur 3/.test($('.etapes').textContent) && $('.etape-case').checked, 'étape retrouvée');
+    actions.navigate({ type: 'home' });
+    vrai(/Procédures en cours/.test($('#view').textContent), 'reprise depuis l’accueil');
+  });
+
+  await test('erreur collée : l’article et la ligne sont retrouvés', async () => {
+    actions.navigate({ type: 'outils', id: 'erreur' });
+    const c = $('#ot-message');
+    c.value = 'Dec 22 10:00:00 srv app[12]: zorglub_failed: 42 bulgroz';
+    c.dispatchEvent(new Event('input', { bubbles: true }));
+    (await attendre(() => $('.er-lien'), 'résultat')).click();
+    await attendre(() => $('tr.repere'), 'ligne repérée');
+    vrai(!state.settings.outils.erreur, 'message non enregistré');
+  });
+
   await test('contenu dangereux neutralisé à l’affichage', async () => {
     const { el } = window.__netwiki.renderMarkdown('<img src=x onerror="window.__xss=1"><script>window.__xss=1</script>[a](javascript:alert(1)) `<b>x</b>`', { path: 'x.md' });
     document.body.append(el);
@@ -154,6 +206,8 @@ const TESTS = async () => {
     el.remove();
   });
 
+  await window.netwiki.write(creee, '---\ntitle: Essai\n---\n\n```bash\nping srv-web-01.corp.exemple.fr 10.0.20.5\n```\n');
+  await actions.reload();
   await page(creee); // laissé à l'écran pour le vrai clic sur « Copier »
   const b = $('.page-body .code-copy');
   b.scrollIntoView({ block: 'center' });

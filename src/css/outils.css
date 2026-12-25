@@ -152,3 +152,244 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ---------------------------------------------------------------- commandes */
+.code-act {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 26px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-dim);
+}
+.code-act:hover,
+.code-act[aria-expanded='true'] {
+  background: var(--hover-2);
+  color: var(--text);
+}
+.code-head .code-act:first-of-type {
+  margin-left: auto;
+}
+.code-head .code-act ~ .code-copy {
+  margin-left: 0;
+}
+.code-block.risque {
+  border-color: color-mix(in srgb, #ef4444 55%, transparent);
+}
+.code-risque {
+  display: flex;
+  gap: 8px;
+  padding: 8px 14px;
+  background: color-mix(in srgb, #ef4444 14%, transparent);
+  color: #fecaca;
+  font-size: 13px;
+  line-height: 1.45;
+}
+:root[data-theme='light'] .code-risque {
+  color: #991b1b;
+}
+.code-risque .i {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.code-retour {
+  margin: -6px 0 18px;
+  padding: 14px 16px 2px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+.code-retour p {
+  margin: 6px 0;
+  font-size: 13.5px;
+  color: var(--text-dim);
+}
+.md tr.repere td {
+  background: var(--accent-soft);
+}
+.ex-ligne + .ex-ligne {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+.ex-jetons {
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+}
+.ex-j {
+  max-width: 100%;
+  padding: 3px 5px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text);
+  font: 13px/1.5 var(--mono);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.ex-j.outil {
+  color: var(--hl-title);
+  font-weight: 650;
+}
+.ex-j.option {
+  color: var(--hl-attr);
+}
+.ex-j.valeur {
+  color: var(--hl-string);
+}
+.ex-j.op {
+  color: var(--hl-keyword);
+}
+.ex-j.inconnu {
+  text-decoration: underline dotted;
+}
+.ex-j.risque {
+  color: var(--c-red);
+}
+.ex-j:hover,
+.ex-j.on {
+  background: var(--accent-soft);
+}
+.ex-roles {
+  margin: 8px 0 0;
+}
+.ex-roles > div {
+  display: grid;
+  grid-template-columns: minmax(90px, 30%) 1fr;
+  gap: 14px;
+  padding: 6px 8px;
+  border-radius: 6px;
+}
+.ex-roles > div.on {
+  background: var(--accent-soft);
+}
+.ex-roles dt {
+  font: 13px/1.5 var(--mono);
+  overflow-wrap: anywhere;
+}
+.ex-roles dd {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-dim);
+}
+.ex-roles .risque dd {
+  color: var(--c-red);
+}
+.ex-roles a {
+  color: var(--accent-hi);
+  cursor: pointer;
+  white-space: nowrap;
+}
+:root[data-theme='light'] .ex-roles a {
+  color: var(--accent-lo);
+}
+.er-cas + .er-cas {
+  margin-top: 34px;
+}
+.er-lien {
+  display: inline-flex;
+  gap: 9px;
+  cursor: pointer;
+}
+.er-lien .i {
+  margin-top: 4px;
+}
+.er-lien small {
+  display: block;
+  color: var(--text-dim);
+}
+
+/* ---------------------------------------------------------------- outils d'un article */
+.art-outils {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: -6px 0 20px;
+}
+.art-outils .actif {
+  border-color: var(--accent);
+}
+.sc-familles {
+  margin: 12px 0;
+}
+.sc-familles button.on {
+  background: var(--surface-3);
+}
+.sc-choix {
+  display: grid;
+  max-height: 210px;
+  overflow: auto;
+  margin: 10px 0;
+}
+.sc-choix .ot-case {
+  min-height: 32px;
+  font-size: 13.5px;
+}
+.sc-danger {
+  color: var(--c-red);
+}
+.sc-apercu pre {
+  max-height: 320px;
+  overflow: auto;
+}
+.etapes {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 14px 0 4px;
+  font-weight: 600;
+}
+.md ol.suivie {
+  list-style: none;
+  padding-left: 0;
+}
+.md ol.suivie > li {
+  position: relative;
+  padding: 6px 10px 6px 36px;
+  border-radius: 8px;
+}
+.md .etape-case {
+  position: absolute;
+  left: 8px;
+  top: 10px;
+}
+.md li > input[type='checkbox'],
+.md li > p > input[type='checkbox'] {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.md ol.suivie > li.etape-courante {
+  background: var(--accent-soft);
+}
+.md li.etape-faite {
+  color: var(--text-dim);
+}
+@media print {
+  .art-outils,
+  .etapes,
+  .code-act {
+    display: none !important;
+  }
+}
+@media (max-width: 760px) {
+  .code-act {
+    width: 36px;
+    height: 34px;
+  }
+  .ex-roles > div {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+.ot-case input {
+  flex-shrink: 0;
+}
+:root[data-theme='light'] .md a.er-lien {
+  color: var(--accent-lo);
+}

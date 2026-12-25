@@ -10,6 +10,9 @@ import * as droits from '../outils/droits.js';
 import * as pare from '../outils/parefeu.js';
 import * as sto from '../outils/stockage.js';
 import * as cert from '../outils/certificat.js';
+import { crumbText, store } from '../store.js';
+import { construireReference, estPowerShell, expliquer, lignesCommandes, retourArriere, risques } from '../commandes.js';
+import { chercherErreur, indexErreurs } from '../erreurs.js';
 import { chercher, EXEMPLES } from '../outils/regex.js';
 
 const nf = (n) => n.toLocaleString('fr-FR');
@@ -246,12 +249,76 @@ function calculCertificat(v) {
     note('La chaîne est reconstituée d’après les noms. Les signatures et la révocation ne sont pas contrôlées : pour cela, utilisez openssl verify.');
 }
 
+// ---------------------------------------------------------------- commandes et erreurs
+
+let reference = null; // { pages, ref } : reconstruit seulement si le contenu change
+let erreurs = null;
+const pagesActuelles = () => [...store.pages.values()];
+export function invaliderReferences() {
+  reference = null;
+  erreurs = null;
+}
+
+/** Explication d'un bloc : chaque morceau se touche pour retrouver son rôle. */
+export function expliquerHtml(code, lang) {
+  reference ||= construireReference(pagesActuelles());
+  const ps = estPowerShell(lang) || (!lang && /^\s*[A-Z][a-z]+-[A-Z]\w+/m.test(code));
+  const lignes = lignesCommandes(code, ps);
+  if (!lignes.length) return note('Aucune commande à expliquer dans ce texte.');
+  const morceaux = lignes.slice(0, 40).map((l) => expliquer(l, reference, ps ? 'powershell' : 'bash'));
+  return morceaux.map((m, i) => `<div class="ex-ligne"><div class="ex-jetons">${m.map((x, k) => `<button type="button" class="ex-j ${x.genre} ${x.risque ? 'risque' : ''}" data-ex="${i}-${k}">${esc(x.t)}</button>`).join(' ')}</div>
+    <dl class="ex-roles">${m.map((x, k) => `<div class="${x.genre} ${x.risque ? 'risque' : ''}" data-role="${i}-${k}"><dt>${esc(x.t)}</dt><dd>${esc(x.role)}${x.path ? ` <a data-page="${esc(x.path)}">Fiche complète</a>` : ''}</dd></div>`).join('')}</dl></div>`).join('') +
+    (lignes.length > 40 ? note('Seules les 40 premières commandes sont expliquées.') : '');
+}
+
+/** Lien entre un morceau de commande et sa ligne d'explication (clic, clavier ou survol). */
+export function brancherExplication(root) {
+  const montrer = (e) => {
+    const b = e.target.closest?.('.ex-j');
+    if (!b) return;
+    const l = b.closest('.ex-ligne');
+    l.querySelectorAll('.on').forEach((x) => x.classList.remove('on'));
+    b.classList.add('on');
+    const r = l.querySelector(`[data-role="${b.dataset.ex}"]`);
+    r.classList.add('on');
+    if (e.type === 'click') r.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  };
+  root.addEventListener('click', montrer);
+  root.addEventListener('mouseover', montrer);
+}
+
+function calculExplication(v) {
+  const lang = v.shell === 'auto' ? '' : v.shell;
+  const ps = lang === 'powershell' || (!lang && /^\s*[A-Z][a-z]+-[A-Z]\w+/m.test(v.commande));
+  const l = ps ? 'powershell' : 'bash';
+  const r = retourArriere(v.commande, l);
+  return risques(v.commande, l).map((x) => alerte(`${x.type} : ${x.detail}.`)).join('') + expliquerHtml(v.commande, l) +
+    (r ? titre('Revenir en arrière') + r.notes.map(note).join('') + r.commandes.map((c) => (c.note ? note(c.note) : '') + blocCode(c.commande, l)).join('') : '');
+}
+
+const sansBalises = (t) => t.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, a, b) => b || a).replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[`*]/g, '');
+
+function calculErreur(v) {
+  erreurs ||= indexErreurs(pagesActuelles());
+  const res = chercherErreur(v.message, erreurs);
+  if (!res.length) return note('Aucun article n’explique ce message. Essayez avec la ligne qui contient « error », « failed » ou « denied », sans le reste du journal.') + `<button class="btn" data-act="search">${icon('search', 16)}Chercher dans tout le wiki</button>`;
+  return res.map((r) => {
+    const p = store.pages.get(r.path);
+    return `<section class="er-cas"><h3>${esc(sansBalises(r.message))}</h3>${fiche(r.colonnes.filter(([, x]) => x).map(([k, x]) => [k, sansBalises(x)]))}
+      <a class="er-lien" data-page="${esc(r.path)}" data-repere="${esc(sansBalises(r.message))}">${icon('book-open', 15)}<span>${esc(p.title)}<small>${esc(crumbText(p))}</small></span></a></section>`;
+  }).join('');
+}
+
 // ---------------------------------------------------------------- registre
 
 const choix = (id, label, options, defaut) => ({ id, label, type: 'choix', options, defaut: defaut ?? options[0][0] });
 const FREQUENCES = [['*/15 * * * *', 'Toutes les 15 min'], ['0 * * * *', 'Chaque heure'], ['30 2 * * *', 'Chaque nuit'], ['0 8 * * 1-5', 'Jours ouvrés'], ['0 3 * * 0', 'Chaque dimanche'], ['0 4 1 * *', 'Chaque mois']];
 
 export const OUTILS = [
+  { id: 'erreur', titre: 'Trouver une erreur', desc: 'Collez un message : l’article qui l’explique s’affiche, avec la cause et la solution.', icon: 'bug', mots: 'message panne depannage log journal', prive: true, invite: 'Collez une ou plusieurs lignes d’un journal ou d’un terminal.',
+    champs: [{ id: 'message', label: 'Message d’erreur', type: 'texte', defaut: '', placeholder: 'bind() to 0.0.0.0:80 failed (98: Address already in use)', mono: true, large: true }], calculer: calculErreur },
+  { id: 'expliquer', titre: 'Expliquer une commande', desc: 'Chaque morceau d’une commande trouvée ailleurs, avec ses dangers.', icon: 'circle-help', mots: 'option shell bash powershell comprendre', prive: true, invite: 'Collez une commande. Elle n’est jamais exécutée.',
+    champs: [{ id: 'commande', label: 'Commande', type: 'texte', defaut: '', placeholder: 'tar -xzf sauvegarde.tar.gz -C /tmp/restauration', mono: true, large: true }, choix('shell', 'Langage', [['auto', 'Reconnaître'], ['bash', 'Linux ou macOS'], ['powershell', 'PowerShell']])], calculer: calculExplication },
   { id: 'sous-reseaux', titre: 'Calculateur de sous-réseaux', desc: 'IPv4 et IPv6 : réseau, masque, plage, découpage et détail du calcul.', icon: 'network', mots: 'cidr masque vlsm ip',
     champs: [{ id: 'reseau', label: 'Adresse et longueur', defaut: '10.0.20.5/22' }, { id: 'vers', label: 'Découper en (facultatif)', placeholder: '/24', defaut: '' }], calculer: calculSousReseau },
   { id: 'plan-adressage', titre: 'Plan d’adressage', desc: 'Un bloc par site, un sous-réseau par VLAN, sans chevauchement.', icon: 'table', mots: 'vlan site ip vlsm',
@@ -269,7 +336,7 @@ export const OUTILS = [
     champs: [choix('niveau', 'Niveau', Object.entries(sto.NIVEAUX).map(([k, n]) => [k, n.nom]), 'raid6'), { id: 'disques', label: 'Disques par groupe', defaut: '6', num: true }, { id: 'groupes', label: 'Nombre de groupes', defaut: '1', num: true }, { id: 'taille', label: 'Taille d’un disque (To)', defaut: '8', num: true }, { id: 'secours', label: 'Disques de secours', defaut: '1', num: true }, { id: 'debit', label: 'Vitesse de reconstruction (Mo/s)', defaut: '150', num: true }], calculer: calculRaid },
   { id: 'transfert', titre: 'Temps de transfert et de sauvegarde', desc: 'Durée d’une copie, fenêtre de sauvegarde et place à prévoir.', icon: 'timer', mots: 'debit bande passante backup copie',
     champs: [{ id: 'taille', label: 'Taille', defaut: '2', num: true }, choix('unite', 'Unité', ['To', 'Go', 'Mo', 'Tio', 'Gio', 'Mio'].map((x) => [x, x])), { id: 'debit', label: 'Débit', defaut: '1', num: true }, choix('debitUnite', 'Unité du débit', [['Gbit', 'Gbit/s'], ['Mbit', 'Mbit/s'], ['Mo', 'Mo/s']]), { id: 'rendement', label: 'Part utilisable (%)', defaut: '80', num: true }, { id: 'fenetre', label: 'Fenêtre disponible (h)', defaut: '8', num: true }, { id: 'completes', label: 'Sauvegardes complètes gardées', defaut: '4', num: true }, { id: 'incr', label: 'Incrémentales gardées', defaut: '24', num: true }, { id: 'modif', label: 'Données modifiées par incrémentale (%)', defaut: '3', num: true }, { id: 'reduction', label: 'Gain de compression (%)', defaut: '30', num: true }], calculer: calculTransfert },
-  { id: 'certificat', titre: 'Lecteur de certificat', desc: 'Dates, noms et chaîne d’un certificat, sans rien envoyer.', icon: 'file-badge', mots: 'tls ssl x509 pem openssl expiration', prive: true,
+  { id: 'certificat', titre: 'Lecteur de certificat', desc: 'Dates, noms et chaîne d’un certificat, sans rien envoyer.', icon: 'file-badge', mots: 'tls ssl x509 pem openssl expiration', prive: true, invite: 'Collez un certificat : il commence par « -----BEGIN CERTIFICATE----- ».',
     champs: [{ id: 'pem', label: 'Certificat au format PEM, avec sa chaîne si vous l’avez', type: 'texte', defaut: '', placeholder: '-----BEGIN CERTIFICATE-----', mono: true, large: true, fichier: '.pem,.crt,.cer' }], calculer: calculCertificat },
 ];
 
@@ -314,7 +381,7 @@ export function renderOutil(view, o) {
     if (!o.prive) actions.saveSettings({ outils: { ...state.settings.outils, [o.id]: v } });
     let html;
     try {
-      html = o.prive && !String(v.pem).trim() ? note('Collez un certificat : il commence par « -----BEGIN CERTIFICATE----- ».') : await o.calculer(v);
+      html = o.prive && !String(v[champs[0].id]).trim() ? note(o.invite) : await o.calculer(v);
     } catch (err) {
       html = alerte(err.message || String(err));
     }
@@ -322,6 +389,7 @@ export function renderOutil(view, o) {
     sortie.innerHTML = html;
     wireContent(sortie);
   };
+  brancherExplication(sortie);
   const bientot = debounce(calculer, 200);
   const zone = $('.ot-champs', view);
   zone.addEventListener('input', bientot);

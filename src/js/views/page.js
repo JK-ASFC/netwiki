@@ -1,10 +1,11 @@
 // Copyright (c) 2026 JK-ASFC — licence MIT (voir LICENSE).
 import { icon } from '../icons.js';
-import { esc, formatDate, relativeTime } from '../ui.js';
+import { esc, formatDate, normalize, relativeTime } from '../ui.js';
 import { iconOf, siblingsOf, tintOf } from '../store.js';
 import { highlightTerms, renderMarkdown, wireContent } from '../markdown.js';
 import { state } from '../state.js';
 import { fiabilite } from '../fiabilite.js';
+import { brancherEtapes, outilsArticleHtml } from './article-outils.js';
 import { crumbsHtml } from './folder.js';
 
 let spyCleanup = null;
@@ -21,7 +22,7 @@ function fiabiliteHtml(page) {
   return `<span class="fiab ${f.etat}" data-tip="${tip}">${icon(ancien ? 'history' : 'shield-check', 14)}Vérifié le ${esc(formatDate(f.date))}${f.version ? ` · ${esc(f.version)}` : ''}</span>${source}`;
 }
 
-export function renderPage(view, page, { anchor, terms } = {}) {
+export function renderPage(view, page, { anchor, terms, repere } = {}) {
   spyCleanup?.();
   const tint = tintOf(page);
   const words = (page.body.match(/\S+/g) || []).length;
@@ -53,6 +54,7 @@ export function renderPage(view, page, { anchor, terms } = {}) {
           ${page.tags.length ? `<div class="tags">${page.tags.map((t) => `<span class="tag" data-tag="${esc(t)}">${icon('hash', 11)}${esc(t)}</span>`).join('')}</div>` : ''}
         </div>
       </header>
+      ${outilsArticleHtml(page)}
       <div class="page-body"></div>
       <nav class="page-nav">
         ${prev ? `<a data-page="${esc(prev.path)}"><small>${icon('arrow-left', 13)}Précédent</small><b>${esc(prev.title)}</b></a>` : ''}
@@ -71,6 +73,7 @@ export function renderPage(view, page, { anchor, terms } = {}) {
   const body = view.querySelector('.page-body');
   body.append(el);
   wireContent(body);
+  brancherEtapes(body, page);
 
   if (showToc) spyCleanup = scrollSpy(view, toc);
 
@@ -79,6 +82,14 @@ export function renderPage(view, page, { anchor, terms } = {}) {
     if (hits[0] && !anchor) {
       hits[0].classList.add('current');
       requestAnimationFrame(() => hits[0].scrollIntoView({ block: 'center', behavior: 'instant' }));
+    }
+  }
+  if (repere) {
+    const cle = (t) => normalize(t).replace(/[^a-z0-9]/g, '');
+    const cible = [...el.querySelectorAll('td:first-child')].find((td) => cle(td.textContent) === cle(repere));
+    if (cible) {
+      cible.parentElement.classList.add('repere');
+      requestAnimationFrame(() => cible.scrollIntoView({ block: 'center', behavior: 'instant' }));
     }
   }
   if (anchor) requestAnimationFrame(() => scrollToAnchor(view, anchor, 'instant'));
