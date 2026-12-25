@@ -882,17 +882,17 @@
 | `content/21-outils/06-support-parc/_assets/uvdesk-tickets.png` | Liste des tickets UVdesk (espace agent) | `18-uvdesk-faveo.md` |
 | `content/21-outils/06-support-parc/_assets/faveo-tableau-de-bord.png` | Tableau de bord agent de Faveo | `18-uvdesk-faveo.md` |
 
-## 21-outils/11-snapshots-sauvegarde-poste
+## 21-outils/11-sauvegarde-poste
 
 | Image à créer | Écran | Article |
 | --- | --- | --- |
-| `content/21-outils/11-snapshots-sauvegarde-poste/_assets/timeshift-assistant.png` | Assistant Timeshift, choix du type de snapshot et de la destination | `01-timeshift.md` |
-| `content/21-outils/11-snapshots-sauvegarde-poste/_assets/timeshift-snapshots.png` | Fenêtre principale Timeshift avec la liste des snapshots | `01-timeshift.md` |
-| `content/21-outils/11-snapshots-sauvegarde-poste/_assets/snapper-yast.png` | Module Snapper de YaST, liste des snapshots | `02-snapper.md` |
-| `content/21-outils/11-snapshots-sauvegarde-poste/_assets/backintime-principal.png` | Fenêtre principale Back In Time avec les instantanés et les fichiers | `03-back-in-time.md` |
-| `content/21-outils/11-snapshots-sauvegarde-poste/_assets/backintime-parametres.png` | Paramètres, onglet Inclure | `03-back-in-time.md` |
-| `content/21-outils/11-snapshots-sauvegarde-poste/_assets/deja-dup-apercu.png` | Fenêtre Sauvegardes, vue d'ensemble | `04-deja-dup.md` |
-| `content/21-outils/11-snapshots-sauvegarde-poste/_assets/deja-dup-stockage.png` | Choix de l'emplacement de stockage | `04-deja-dup.md` |
+| `content/21-outils/11-sauvegarde-poste/_assets/timeshift-assistant.png` | Assistant Timeshift, choix du type de snapshot et de la destination | `01-timeshift-snapper.md` |
+| `content/21-outils/11-sauvegarde-poste/_assets/timeshift-snapshots.png` | Fenêtre principale Timeshift avec la liste des snapshots | `01-timeshift-snapper.md` |
+| `content/21-outils/11-sauvegarde-poste/_assets/snapper-yast.png` | Module Snapper de YaST, liste des snapshots | `01-timeshift-snapper.md` |
+| `content/21-outils/11-sauvegarde-poste/_assets/backintime-principal.png` | Fenêtre principale Back In Time avec les instantanés et les fichiers | `02-back-in-time-deja-dup.md` |
+| `content/21-outils/11-sauvegarde-poste/_assets/backintime-parametres.png` | Paramètres, onglet Inclure | `02-back-in-time-deja-dup.md` |
+| `content/21-outils/11-sauvegarde-poste/_assets/deja-dup-apercu.png` | Fenêtre Sauvegardes, vue d'ensemble | `02-back-in-time-deja-dup.md` |
+| `content/21-outils/11-sauvegarde-poste/_assets/deja-dup-stockage.png` | Choix de l'emplacement de stockage | `02-back-in-time-deja-dup.md` |
 
 ## 21-outils/12-partage-appareils
 
