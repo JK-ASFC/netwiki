@@ -5,7 +5,7 @@ tags: [aide-mémoire, nuclei, nikto, wapiti, sqlmap]
 icon: terminal
 ---
 
-Explications : [[01-nuclei|Nuclei]] · [[02-nikto-wapiti-sqlmap|Nikto, Wapiti, Arachni et sqlmap]].
+Explications : [[01-nuclei|Nuclei]] · [[02-nikto-wapiti-sqlmap|Nikto, Wapiti, Arachni et sqlmap]]. Toutes les options : [[03-reference-commandes|Référence complète des commandes]].
 
 ```bash
 nuclei -update-templates ; nuclei -tl | wc -l ; nuclei -validate -t mes-modeles/ ; nuclei -u URL -s critical,high -rl 20

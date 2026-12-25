@@ -93,3 +93,5 @@ Add-BitLockerKeyProtector -MountPoint C: -RecoveryPasswordProtector
 | Clé introuvable dans AD | Chiffré avant la GPO, objet ordinateur recréé | Sauvegarde par script ; corbeille AD |
 | Chiffrement très lent | Disque entier au lieu de l'espace utilisé | `-UsedSpaceOnly` sur les machines neuves |
 | Protection « suspendue » durablement | Suspension sans compteur de redémarrages | `Resume-BitLocker -MountPoint C:` |
+
+Toutes les options : [[03-reference-commandes|Référence complète des commandes]].

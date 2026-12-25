@@ -30,6 +30,12 @@ listener "tcp" {
 }
 api_addr     = "https://bao1.corp.exemple.fr:8200"
 cluster_addr = "https://bao1.corp.exemple.fr:8201"
+audit "file" "fichier" {
+  description = "Journal d'audit local"
+  options {
+    file_path = "/var/log/openbao/audit.log"
+  }
+}
 ```
 
 ```bash
@@ -50,9 +56,11 @@ bao auth enable approle     # applications et CI
 bao policy write lecture-infra - <<'EOF2'
 path "secret/data/infra/*" { capabilities = ["read"] }
 EOF2
-bao audit enable file file_path=/var/log/openbao/audit.log
+bao audit list              # journaux d'audit actifs
 ```
+
+Le journal d'audit se déclare dans `openbao.hcl`, comme ci-dessus. `bao audit enable` est refusé par défaut : « cannot enable audit device via API » (constaté avec OpenBao 2.7.4).
 
 Migration depuis Vault : les données Raft et la configuration sont compatibles jusqu'aux versions forkées ; tester sur une copie (instantané `vault operator raft snapshot save`, restauration dans OpenBao) avant la bascule.
 
-Suite : [[02-infisical|Infisical]] · [[03-interface-graphique|interfaces graphiques]] · [[90-aide-memoire|aide-mémoire]].
+Suite : [[02-infisical|Infisical]] · [[03-interface-graphique|interfaces graphiques]] · [[90-aide-memoire|aide-mémoire]] · [[04-reference-commandes|Référence complète des commandes]].

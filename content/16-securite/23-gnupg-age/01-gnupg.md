@@ -40,4 +40,4 @@ gpg --import cle-projet.asc && gpg --verify logiciel-1.2.tar.gz.sig logiciel-1.2
 
 Signer ses commits : `git config --global user.signingkey <ID> && git config --global commit.gpgsign true`. Clés sur **YubiKey** : `gpg --card-edit` puis `keytocard` (la clé privée ne quitte plus la carte).
 
-Suite : [[02-age|age]] · [[90-aide-memoire|aide-mémoire]].
+Suite : [[02-age|age]] · [[90-aide-memoire|aide-mémoire]] · [[03-reference-commandes|Référence complète des commandes]].

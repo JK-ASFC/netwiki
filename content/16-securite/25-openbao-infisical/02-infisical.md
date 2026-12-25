@@ -105,4 +105,4 @@ docker compose -f docker-compose.prod.yml logs -f          # suivre les migratio
 
 Fixer une version précise plutôt que `latest`, et tester la restauration sur une machine à part avec la clé `ENCRYPTION_KEY` conservée.
 
-Interface : [[03-interface-graphique|interfaces graphiques]] · commandes : [[90-aide-memoire|aide-mémoire]].
+Interface : [[03-interface-graphique|interfaces graphiques]] · commandes : [[90-aide-memoire|aide-mémoire]] · [[04-reference-commandes|Référence complète des commandes]].

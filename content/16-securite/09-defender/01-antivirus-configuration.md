@@ -96,4 +96,4 @@ La règle PSExec/WMI peut gêner des outils d'administration (ConfigMgr) : audit
 | **Protection réseau** | Bloque les connexions vers des domaines/IP malveillants (et indicateurs personnalisés avec MDE) |
 | Protection contre les PUA | Bloque les applications potentiellement indésirables |
 
-Suite : [[02-endpoint-exploitation|Defender for Endpoint et exploitation]].
+Suite : [[02-endpoint-exploitation|Defender for Endpoint et exploitation]] · [[03-reference-commandes|Référence complète des commandes]].

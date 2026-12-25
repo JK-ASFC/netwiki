@@ -92,3 +92,5 @@ netsh wfp capture start; netsh wfp capture stop             # événements de fi
 | Serveur en profil Public au démarrage | NLA a détecté le réseau avant que le DC soit joignable | DNS, ordre des services, redémarrer NLA ; règles aussi sur le profil Public pour les flux vitaux |
 | IPsec : connexions qui échouent par intermittence | Kerberos (heure, SPN), exemptions manquantes, NAT | Mode Request, `Get-NetIPsecMainModeSA`, exemptions DC/DNS |
 | Journal vide | Journalisation non activée ou droits du dossier | `LogBlocked True`, droits du service `MpsSvc` sur le dossier de journaux |
+
+Toutes les options : [[03-reference-commandes|Référence complète des commandes]].

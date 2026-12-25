@@ -5,7 +5,7 @@ tags: [aide-mémoire, bitlocker, manage-bde, tpm, chiffrement, windows]
 icon: terminal
 ---
 
-Référence rapide ; les explications sont dans [[01-presentation-activation|BitLocker]].
+Référence rapide ; les explications sont dans [[01-presentation-activation|BitLocker]]. Toutes les options : [[03-reference-commandes|Référence complète des commandes]].
 
 ## État et TPM
 

@@ -5,7 +5,7 @@ tags: [aide-mémoire, step-ca, step cli, ejbca]
 icon: terminal
 ---
 
-Explications : [[01-step-ca|step-ca et step CLI]] · [[02-ejbca|EJBCA]].
+Explications : [[01-step-ca|step-ca et step CLI]] · [[02-ejbca|EJBCA]]. Toutes les options : [[04-reference-commandes|Référence complète des commandes]].
 
 ```bash
 step ca health ; step ca roots racine.crt ; step ca provisioner list | jq '.[].name'
