@@ -1,0 +1,1 @@
+{ "title": "BunkerWeb", "icon": "brick-wall-shield", "color": "#16a34a", "description": "Pare-feu applicatif web (WAF) bâti sur NGINX : ModSecurity, règles OWASP CRS, bannissement automatique, Let's Encrypt et interface web." }
