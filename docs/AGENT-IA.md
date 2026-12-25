@@ -16,7 +16,7 @@ flowchart TD
 
 | Étape | Outil | Fichier |
 | --- | --- | --- |
-| 1. Veille | GitHub Actions, chaque dimanche à 4 h UTC (ou à la demande) | `.github/workflows/veille.yml`, `scripts/veille.mjs` |
+| 1. Veille | GitHub Actions, chaque dimanche à 23 h 17 UTC, après la remise à zéro du quota Claude (ou à la demande) | `.github/workflows/veille.yml`, `scripts/veille.mjs` |
 | 2. Agent IA | Claude Code (`anthropics/claude-code-action`) : lit les notes de version et la documentation officielle | `.github/workflows/agent.yml` |
 | 3. Vérification | Versions déjà vues (branche `veille`), validation complète du wiki avant toute proposition | `scripts/validate.js`, `.github/workflows/verification.yml` |
 | 4. Mise à jour | Demande de fusion étiquetée `agent-ia`, jamais fusionnée automatiquement | `agent.yml` |
