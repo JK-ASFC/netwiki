@@ -315,7 +315,7 @@ Méthode de rédaction : [METHODE.md](METHODE.md).
 | Derby | Base SQL Java | Windows, Linux, macOS | 🆕 fait (lot 55) | `11-bases-de-donnees/30-bases-java-embarquees` |
 | Realm (community components) | Base embarquée mobile | Windows, macOS, Linux | 🆕 fait (lot 55) | `11-bases-de-donnees/30-bases-java-embarquees` |
 
-## 7. STOCKAGE, NAS, OBJET, FICHIERS ET SAUVEGARDE — 47/47
+## 7. STOCKAGE, NAS, OBJET, FICHIERS ET SAUVEGARDE — 53/53
 
 | Service | Rôle | Plateformes | État | Fiche / cible |
 | --- | --- | --- | --- | --- |
@@ -366,6 +366,12 @@ Méthode de rédaction : [METHODE.md](METHODE.md).
 | Filestash | Interface multi-stockage | Windows, Linux, macOS | 🆕 fait (lot 56) | `09-fichiers-partage/36-interfaces-web-fichiers` |
 | ProjectSend | Partage de fichiers | Linux | 🆕 fait (lot 56) | `09-fichiers-partage/37-partage-collaboration` |
 | Pingvin Share | Partage temporaire | Linux, Windows via conteneur | 🆕 fait (lot 56) | `09-fichiers-partage/37-partage-collaboration` |
+| Relax-and-Recover (ReaR) | Reprise après sinistre bare metal | Linux | 🆕 fait (lot 194) | `19-sauvegarde/13-relax-and-recover` |
+| BackupPC | Serveur de sauvegarde sans agent | Linux (serveur), Windows, Linux, macOS (clients) | 🆕 fait (lot 194) | `19-sauvegarde/14-backuppc` |
+| zrepl | Réplication et instantanés ZFS | Linux, FreeBSD, macOS | 🆕 fait (lot 194) | `19-sauvegarde/15-zrepl` |
+| Plakar | Sauvegarde dédupliquée et chiffrée | Windows, Linux, macOS | 🆕 fait (lot 194) | `19-sauvegarde/16-plakar` |
+| Backrest | Interface web de sauvegarde restic | Windows, Linux, macOS, FreeBSD | 🆕 fait (lot 194) | `19-sauvegarde/01-restic/03-backrest` |
+| Vorta | Interface de sauvegarde BorgBackup | Linux, macOS | 🆕 fait (lot 194) | `19-sauvegarde/02-borgbackup/03-vorta` |
 
 ## 8. CONTENEURS, ORCHESTRATION ET PLATEFORMES CLOUD-NATIVE — 61/61
 

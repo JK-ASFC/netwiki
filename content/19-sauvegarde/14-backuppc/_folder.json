@@ -1,0 +1,1 @@
+{ "title": "BackupPC", "icon": "server", "color": "#2563eb", "description": "Serveur de sauvegarde sans agent (rsync, SMB, tar) pour parcs de postes et serveurs, avec déduplication par fichier et restauration depuis une interface web." }

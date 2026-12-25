@@ -843,6 +843,18 @@
 | `content/18-infrastructure-systeme/10-ipam-dcim-alternatives/_assets/ralph-dc-view.png` | Ralph — vue graphique d'une salle et de ses baies | `01-presentation-comparatif.md` |
 | `content/18-infrastructure-systeme/10-ipam-dcim-alternatives/_assets/racktables-baie.png` | RackTables — vue d'une baie | `01-presentation-comparatif.md` |
 
+## 19-sauvegarde/01-restic
+
+| Image à créer | Écran | Article |
+| --- | --- | --- |
+| `content/19-sauvegarde/01-restic/_assets/backrest-tableau-de-bord.png` | Tableau de bord Backrest avec un plan de sauvegarde | `03-backrest.md` |
+
+## 19-sauvegarde/02-borgbackup
+
+| Image à créer | Écran | Article |
+| --- | --- | --- |
+| `content/19-sauvegarde/02-borgbackup/_assets/vorta-depot.png` | Fenêtre principale de Vorta, onglet Repository | `03-vorta.md` |
+
 ## 19-sauvegarde/08-bareos
 
 | Image à créer | Écran | Article |
@@ -867,6 +879,19 @@
 | `content/19-sauvegarde/10-duplicati/_assets/duplicati-accueil.png` | Duplicati — tableau des sauvegardes (accueil de l'interface web) | `01-presentation-installation.md` |
 | `content/19-sauvegarde/10-duplicati/_assets/duplicati-destination.png` | Duplicati — assistant de création, étape Destination | `01-presentation-installation.md` |
 | `content/19-sauvegarde/10-duplicati/_assets/duplicati-restauration.png` | Duplicati — restauration de fichiers | `01-presentation-installation.md` |
+
+## 19-sauvegarde/14-backuppc
+
+| Image à créer | Écran | Article |
+| --- | --- | --- |
+| `content/19-sauvegarde/14-backuppc/_assets/backuppc-etat-serveur.png` | État du serveur BackupPC après connexion | `03-interface-graphique.md` |
+| `content/19-sauvegarde/14-backuppc/_assets/backuppc-restauration.png` | Sélection de fichiers et options de restauration | `03-interface-graphique.md` |
+
+## 19-sauvegarde/16-plakar
+
+| Image à créer | Écran | Article |
+| --- | --- | --- |
+| `content/19-sauvegarde/16-plakar/_assets/plakar-instantanes.png` | Liste des instantanés dans l'interface web de Plakar | `01-presentation-installation.md` |
 
 ## 21-outils/06-support-parc
 

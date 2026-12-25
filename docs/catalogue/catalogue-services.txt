@@ -342,6 +342,12 @@
 - Filestash | Interface multi-stockage | Windows, Linux, macOS
 - ProjectSend | Partage de fichiers | Linux
 - Pingvin Share | Partage temporaire | Linux, Windows via conteneur
+- Relax-and-Recover (ReaR) | Reprise après sinistre bare metal | Linux
+- BackupPC | Serveur de sauvegarde sans agent | Linux (serveur), Windows, Linux, macOS (clients)
+- zrepl | Réplication et instantanés ZFS | Linux, FreeBSD, macOS
+- Plakar | Sauvegarde dédupliquée et chiffrée | Windows, Linux, macOS
+- Backrest | Interface web de sauvegarde restic | Windows, Linux, macOS, FreeBSD
+- Vorta | Interface de sauvegarde BorgBackup | Linux, macOS
 
 8. CONTENEURS, ORCHESTRATION ET PLATEFORMES CLOUD-NATIVE
 --------------------------------------------------------
