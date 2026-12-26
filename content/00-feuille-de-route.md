@@ -207,13 +207,15 @@ NetWiki documente progressivement les services listés ci-dessous. Un même logi
 | 191 | Catalogue — relais et outils réseau : socat, ncat, netcat-openbsd, GNU inetutils | ✅ |
 | 192 | Catalogue — diagnostic L2/L3 : traceroute, fping, arp-scan, arping | ✅ |
 | 193 | Catalogue — Wi-Fi et homme du milieu : Kismet (WIDS) ; Ettercap, Bettercap, MITMf, Aircrack-ng traités sous l'angle de la défense — fin du catalogue | ✅ |
+| 194 | Hors catalogue initial — sauvegarde : Relax-and-Recover, BackupPC, zrepl, Plakar, Backrest (restic), Vorta (BorgBackup) | ✅ |
 | 195 | Hors catalogue initial — proxy et tunnels : frp, rathole, Cloudflare Tunnel, zrok, Pangolin, sslh, stunnel, BunkerWeb | ✅ |
 | 196 | Hors catalogue initial — supervision : Beszel, Scrutiny, Dozzle, Perses, OpenCost, Cacti | ✅ |
-| 199 | Hors catalogue initial — bases de données : phpMyAdmin, Adminer, CloudBeaver, Flyway, Liquibase, rqlite | ✅ |
-| 198 | Hors catalogue initial — fichiers et chiffrement : Copyparty, PairDrop, RustFS, PhotoPrism, VeraCrypt, Cryptomator | ✅ |
-| 200 | Hors catalogue initial — conteneurs : Linkerd, vCluster, Karpenter, Kured, Apptainer, Lazydocker | ✅ |
 | 197 | Hors catalogue initial — identité : LLDAP, GLAuth, Pocket ID, Tinyauth, Pomerium, midPoint | ✅ |
+| 198 | Hors catalogue initial — fichiers et chiffrement : Copyparty, PairDrop, RustFS, PhotoPrism, VeraCrypt, Cryptomator | ✅ |
+| 199 | Hors catalogue initial — bases de données : phpMyAdmin, Adminer, CloudBeaver, Flyway, Liquibase, rqlite | ✅ |
+| 200 | Hors catalogue initial — conteneurs : Linkerd, vCluster, Karpenter, Kured, Apptainer, Lazydocker | ✅ |
 | 201 | Hors catalogue initial — DevOps : Lefthook, Bazel, GoReleaser, Unleash, Weblate, Backstage | ✅ |
+| 202 | Hors catalogue initial — accès distant : OpenZiti, Tinc, Sunshine et Moonlight, JumpServer, ShellHub | ✅ |
 | 203 | Hors catalogue initial — web et DNS : FrankenPHP, Angie, Anubis, RoadRunner, dnscrypt-proxy, octoDNS, DNSControl, ddclient | ✅ |
 
 ## Annuaire, identité & secrets
