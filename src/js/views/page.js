@@ -6,6 +6,8 @@ import { highlightTerms, renderMarkdown, wireContent } from '../markdown.js';
 import { state } from '../state.js';
 import { fiabilite } from '../fiabilite.js';
 import { brancherEtapes, outilsArticleHtml } from './article-outils.js';
+import { brancherNote, brancherSurlignages, noteHtml } from './article-perso.js';
+import { alerteVersions, pastilleVersions } from './versions.js';
 import { suiteParcours } from './savoir.js';
 import { crumbsHtml } from './folder.js';
 
@@ -23,7 +25,7 @@ function fiabiliteHtml(page) {
   return `<span class="fiab ${f.etat}" data-tip="${tip}">${icon(ancien ? 'history' : 'shield-check', 14)}Vérifié le ${esc(formatDate(f.date))}${f.version ? ` · ${esc(f.version)}` : ''}</span>${source}`;
 }
 
-export function renderPage(view, page, { anchor, terms, repere } = {}) {
+export function renderPage(view, page, { anchor, terms, repere, surlignage } = {}) {
   spyCleanup?.();
   const tint = tintOf(page);
   const words = (page.body.match(/\S+/g) || []).length;
@@ -51,11 +53,13 @@ export function renderPage(view, page, { anchor, terms, repere } = {}) {
           <span data-tip="${esc(formatDate(page.mtime))}">${icon('clock', 14)}Modifié ${esc(relativeTime(page.mtime))}</span>
           <span>${icon('book-open', 14)}${minutes} min de lecture</span>
           <span>${icon('text', 14)}${words.toLocaleString('fr-FR')} mots</span>
-          ${fiabiliteHtml(page)}
+          ${fiabiliteHtml(page)}${pastilleVersions(page)}
           ${page.tags.length ? `<div class="tags">${page.tags.map((t) => `<span class="tag" data-tag="${esc(t)}">${icon('hash', 11)}${esc(t)}</span>`).join('')}</div>` : ''}
         </div>
       </header>
+      ${alerteVersions(page)}
       ${outilsArticleHtml(page)}
+      ${noteHtml(page)}
       <div class="page-body"></div>
       ${suiteParcours(page)}
       <nav class="page-nav">
@@ -76,6 +80,8 @@ export function renderPage(view, page, { anchor, terms, repere } = {}) {
   body.append(el);
   wireContent(body);
   brancherEtapes(body, page);
+  brancherNote(view, page);
+  brancherSurlignages(body, page, surlignage);
 
   if (showToc) spyCleanup = scrollSpy(view, toc);
 

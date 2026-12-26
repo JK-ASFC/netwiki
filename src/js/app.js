@@ -11,6 +11,10 @@ import { renderFolder } from './views/folder.js';
 import { renderPage, scrollToAnchor } from './views/page.js';
 import { brancherExplication, expliquerHtml, invaliderReferences, outil, renderOutil, renderOutils } from './views/outils.js';
 import { invaliderSavoir } from './views/savoir.js';
+import { invaliderLiens } from './views/liens.js';
+import { invaliderVersions } from './views/versions.js';
+import { CLES_PAR_CHEMIN } from './views/article-perso.js';
+import { afficherCote, articleDemande, fermerIntervention, initCote, peutCote } from './views/terrain.js';
 import { renderEditor } from './views/editor.js';
 import { isPaletteOpen, openPalette } from './views/palette.js';
 import { openSettings } from './views/settings.js';
@@ -80,9 +84,12 @@ actions.reload = async (rerender = false) => {
   buildStore(tree);
   invaliderReferences();
   invaliderSavoir();
+  invaliderLiens();
+  invaliderVersions();
   invalidateIndex(); // l'index sera reconstruit en tâche de fond à partir du nouveau contenu
   renderSidebar();
   if (rerender) actions.rerender();
+  if (state.cote) afficherCote();
   scheduleIndex();
 };
 
@@ -104,7 +111,7 @@ function scrollViewToTop() {
   view.scrollTo({ top: 0, left: 0, behavior: 'instant' });
 }
 
-function renderView({ anchor, terms, repere, quiet = false } = {}) {
+function renderView({ anchor, terms, repere, surlignage, quiet = false } = {}) {
   const v = state.view;
   if (!quiet) {
     view.classList.remove('view-enter');
@@ -124,7 +131,7 @@ function renderView({ anchor, terms, repere, quiet = false } = {}) {
       toast('Cet article n’existe plus', 'error');
       return actions.navigate({ type: 'home' }, { replace: true, force: true });
     }
-    renderPage(view, node, { anchor, terms, repere });
+    renderPage(view, node, { anchor, terms, repere, surlignage });
     addRecent(node.path);
     document.title = `${node.title} — NetWiki`;
   } else if (v.type === 'edit') {
@@ -140,9 +147,11 @@ function renderView({ anchor, terms, repere, quiet = false } = {}) {
     document.title = 'NetWiki';
   }
   revealInSidebar(node);
+  // Version en ligne : l'adresse suit l'article affiché, pour le partager ou le retrouver dans l'historique.
+  if (state.info.hostedWeb) history.replaceState(null, '', v.type === 'page' ? `#/${v.path.replace(/\.md$/, '').split('/').map(encodeURIComponent).join('/')}` : location.pathname + location.search);
   // Sans ancre ni termes à surligner, chaque navigation repart du haut de la page,
   // y compris après le calcul de mise en page (images, diagrammes, sommaire).
-  if (!quiet && !anchor && !repere && !terms?.length) {
+  if (!quiet && !anchor && !repere && !surlignage && !terms?.length) {
     scrollViewToTop();
     requestAnimationFrame(scrollViewToTop);
   }
@@ -210,6 +219,7 @@ function remapPaths(from, to) {
     favorites: (s.favorites || []).filter(drop).map(map),
     recent: (s.recent || []).filter(drop).map(map),
     expanded: (s.expanded || []).filter(drop).map(map),
+    ...Object.fromEntries(CLES_PAR_CHEMIN.filter((k) => s[k]).map((k) => [k, Object.fromEntries(Object.entries(s[k]).filter(([p]) => drop(p)).map(([p, x]) => [map(p), x]))])),
   });
   state.history = state.history.map((h) => (h.path && to !== null ? { ...h, path: map(h.path) } : h));
 }
@@ -392,6 +402,10 @@ actions.nodeMenu = (node, x, y) => {
       { label: 'Renommer', icon: 'text-cursor-input', action: () => actions.renamePage(node) },
       { label: fav ? 'Retirer des favoris' : 'Ajouter aux favoris', icon: 'star', action: () => actions.toggleFav(node.path) },
       '-',
+      ...(peutCote() ? [{ label: 'Ouvrir à côté', icon: 'columns-2', action: () => actions.ouvrirCote(node.path) }] : []),
+      { label: 'Code QR', icon: 'qr-code', action: () => actions.qrPage(node) },
+      { label: 'Comparer avec une version précédente', icon: 'git-compare', action: () => actions.comparerVersions(node) },
+      '-',
       { label: 'Dupliquer', icon: 'copy', action: () => actions.duplicate(node) },
       { label: 'Déplacer vers…', icon: 'folder-input', action: () => actions.moveNode(node) },
       state.info.mobile
@@ -424,7 +438,7 @@ actions.nodeMenu = (node, x, y) => {
 // ================================================================ événements de la vue principale
 
 view.addEventListener('click', (e) => {
-  const el = e.target.closest('[data-page], [data-folder], [data-outil], [data-act], [data-tag], [data-anchor], [data-href]');
+  const el = e.target.closest('[data-page], [data-folder], [data-outil], [data-version], [data-act], [data-tag], [data-anchor], [data-href]');
   if (!el || !view.contains(el) || el.closest('.editor .ed-bar, .editor .ed-tools, .editor .ed-meta')) return;
   const d = el.dataset;
   if (d.href) return api.openExternal(d.href);
@@ -435,6 +449,10 @@ view.addEventListener('click', (e) => {
   if (d.anchor) return scrollToAnchor(view, d.anchor);
   if (d.folder !== undefined) return actions.navigate({ type: 'folder', path: d.folder });
   if (d.outil) return actions.navigate({ type: 'outils', id: d.outil });
+  if (d.version) {
+    actions.saveSettings({ versions: { id: d.version } });
+    return actions.navigate({ type: 'outils', id: 'versions' });
+  }
   if (d.tag) return openPalette('#' + d.tag);
 
   const node = state.view.path ? getNode(state.view.path) : null;
@@ -461,6 +479,8 @@ view.addEventListener('click', (e) => {
       return node && actions.valeursPage(node);
     case 'parcours-suivant':
       return node && actions.parcoursSuivant(node);
+    case 'intervention':
+      return node && actions.intervention(node);
     case 'script':
       return node && actions.scriptPage(node);
     case 'share':
@@ -575,6 +595,7 @@ function initChrome() {
 
   // Bouton Retour d'Android : ferme d'abord ce qui est ouvert, puis revient en arrière, puis quitte.
   api.mobile?.onBack(() => {
+    if (fermerIntervention()) return;
     if (document.querySelector('#overlays > *, .ctxmenu, .img-lightbox') || isPaletteOpen()) {
       (document.activeElement || document).dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
       closeContextMenu();
@@ -600,8 +621,14 @@ async function init() {
   actions.applyAppearance();
   if (state.settings.sidebarHidden) document.body.classList.add('sidebar-hidden');
   initSidebar();
+  initCote();
   await actions.reload();
-  actions.navigate({ type: 'home' });
+  const demande = articleDemande();
+  actions.navigate(demande ? { type: 'page', path: demande } : { type: 'home' });
+  addEventListener('hashchange', () => {
+    const p = articleDemande();
+    if (p && p !== state.view.path) actions.navigate({ type: 'page', path: p });
+  });
 
   api.onChanged(async () => {
     await actions.reload();

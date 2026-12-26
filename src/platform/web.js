@@ -589,6 +589,18 @@ window.netwiki = {
     if (/^(https?|mailto):/i.test(url)) openUrl(url);
   },
 
+  // Historique d'un article, seulement quand l'utilisateur le demande (mêmes contrôles que main/updates.js).
+  versionsArticle: async (rel) => {
+    const l = (await fetchJson(`https://api.github.com/repos/${REPO}/commits?per_page=30&path=${encodeURIComponent(`content/${rel}`)}`)) || [];
+    return (Array.isArray(l) ? l : []).map((c) => ({ sha: String(c.sha || ''), date: String(c.commit?.committer?.date || ''), titre: String(c.commit?.message || '').split('\n')[0].slice(0, 200) }));
+  },
+  articleA: async (rel, sha) => {
+    if (!/^[0-9a-f]{40,64}$/.test(String(sha))) throw new Error('Version refusée.');
+    const res = await fetch(`https://raw.githubusercontent.com/${REPO}/${sha}/${`content/${rel}`.split('/').map(encodeURIComponent).join('/')}`);
+    if (!res.ok) throw new Error(`Téléchargement impossible (${res.status}).`);
+    return res.text();
+  },
+
   // Paquets de contenu : import d'un fichier .netwiki (signé ou non) ; l'export reste réservé à la version de bureau.
   exportPack: indisponible,
   choosePack: async () => {

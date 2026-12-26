@@ -15,6 +15,9 @@ import { construireReference, estPowerShell, expliquer, lignesCommandes, retourA
 import { chercherErreur, indexErreurs } from '../erreurs.js';
 import { chercher, EXEMPLES } from '../outils/regex.js';
 import { OUTILS_SAVOIR } from './savoir.js';
+import { rendreLiens } from './liens.js';
+import { rendreVersions } from './versions.js';
+import { rendreMarques } from './article-perso.js';
 
 const nf = (n) => n.toLocaleString('fr-FR');
 const fiche = (lignes) => `<dl class="ot-fiche">${lignes.filter(Boolean).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
@@ -343,12 +346,17 @@ export const OUTILS = [
 
 /** Groupes de la page « Outils », dans l'ordre d'affichage. */
 const GROUPES = [
-  ['Choisir', 'compass', ['choix', 'comparateur', 'ports', 'compose']],
+  ['Choisir', 'compass', ['choix', 'comparateur', 'ports', 'compose', 'liens', 'versions']],
   ['Dépanner', 'bug', ['erreur', 'expliquer']],
-  ['Apprendre', 'graduation-cap', ['parcours', 'revision']],
+  ['Apprendre', 'graduation-cap', ['parcours', 'revision', 'marques']],
   ['Calculer', 'calculator', OUTILS.map((o) => o.id).filter((id) => id !== 'erreur' && id !== 'expliquer')],
 ];
-OUTILS.push(...OUTILS_SAVOIR);
+OUTILS.push(
+  ...OUTILS_SAVOIR,
+  { id: 'liens', titre: 'Carte des liens', desc: 'Ce dont un service a besoin, et ce qui a besoin de lui.', icon: 'waypoints', mots: 'dependance prerequis graphe relation', rendre: rendreLiens },
+  { id: 'versions', titre: 'Changer de version', desc: 'Versions maintenues, fins de support et changements à lire avant une mise à jour.', icon: 'calendar-clock', mots: 'eol fin support mise jour migration notes', rendre: rendreVersions },
+  { id: 'marques', titre: 'Mes notes et surlignages', desc: 'Tout ce que vous avez noté ou surligné, au même endroit.', icon: 'highlighter', mots: 'note surligner passage marque', rendre: rendreMarques },
+);
 
 export const outil = (id) => OUTILS.find((o) => o.id === id);
 

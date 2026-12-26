@@ -18,10 +18,10 @@ const valeurs = (page) => detecterValeurs(adapterGeneral(page.body));
 export function outilsArticleHtml(page) {
   const nv = valeurs(page).length;
   const blocs = blocsCommandes(page.body).length;
-  if (!nv && blocs < 2) return '';
   const remplies = Object.keys(state.settings.valeurs?.[page.path] || {}).length;
   return `<div class="art-outils">
     ${nv ? `<button class="btn sm ${remplies ? 'actif' : ''}" data-act="valeurs">${icon('replace', 15)}Mes valeurs${remplies ? ` (${remplies})` : ''}</button>` : ''}
+    ${blocs ? `<button class="btn sm" data-act="intervention">${icon('maximize', 15)}Mode intervention</button>` : ''}
     ${blocs > 1 ? `<button class="btn sm" data-act="script">${icon('scroll-text', 15)}Tout en un script</button>` : ''}</div>`;
 }
 

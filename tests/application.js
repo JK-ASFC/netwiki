@@ -237,6 +237,53 @@ const TESTS = async () => {
     await attendre(() => $('.ot-resultat').textContent.includes('127.0.0.1:'), 'fichier Compose');
   });
 
+  await test('note et surlignage : gardés, retrouvés et retirés', async () => {
+    await page('02-dns/01-bind9/01-presentation.md');
+    const zone = $('.note-perso textarea');
+    zone.value = 'Rappel zorglub';
+    zone.dispatchEvent(new Event('blur'));
+    egal(state.settings.notes['02-dns/01-bind9/01-presentation.md'], 'Rappel zorglub', 'note');
+    const p = $('.page-body .md p');
+    const debut = p.textContent.trim().slice(0, 20);
+    const r = document.createRange();
+    r.selectNodeContents(p);
+    getSelection().removeAllRanges();
+    getSelection().addRange(r);
+    (await attendre(() => $('.bulle-surligner'), 'bouton Surligner')).click();
+    vrai($('mark.surligne'), 'passage surligné');
+    await page('00-bienvenue.md');
+    await page('02-dns/01-bind9/01-presentation.md');
+    vrai([...document.querySelectorAll('mark.surligne')].map((m) => m.textContent).join('').trim().startsWith(debut), 'surlignage retrouvé');
+    await actions.navigate({ type: 'outils', id: 'marques' });
+    vrai($('.mq-article').textContent.includes('zorglub'), 'note listée');
+    $('[data-oter]').click();
+    vrai(!state.settings.surlignages['02-dns/01-bind9/01-presentation.md'], 'surlignage retiré');
+  });
+
+  await test('intervention : une commande à la fois, puis retour à l’article', async () => {
+    await page('08-acces-distant-vpn/03-wireguard/01-presentation-installation.md');
+    $('[data-act="intervention"]').click();
+    const t = await attendre(() => $('.terrain'), 'mode intervention');
+    const avant = t.querySelector('code').textContent;
+    t.querySelector('.tr-apres').click();
+    vrai(t.querySelector('code').textContent !== avant, 'commande suivante');
+    t.querySelector('.tr-fermer').click();
+    vrai(!$('.terrain'), 'mode fermé');
+  });
+
+  await test('carte des liens, versions et code QR', async () => {
+    await actions.navigate({ type: 'outils', id: 'liens' });
+    vrai(document.querySelectorAll('.ln-droite [data-centre]').length > 5, 'services qui utilisent PostgreSQL');
+    await actions.navigate({ type: 'outils', id: 'versions' });
+    vrai($('.vs-etapes li [data-href^="https://"]'), 'notes officielles');
+    const p = state.settings && window.__netwiki.store.pages.get('02-dns/01-bind9/01-presentation.md');
+    actions.qrPage(p);
+    vrai(await attendre(() => $('.modal svg.qr path'), 'code QR'), 'code QR');
+    $('.modal .modal-close, .modal [aria-label="Fermer"], .modal header button')?.click();
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    await attendre(() => !$('.modal'), 'fenêtre fermée');
+  });
+
   await test('contenu dangereux neutralisé à l’affichage', async () => {
     const { el } = window.__netwiki.renderMarkdown('<img src=x onerror="window.__xss=1"><script>window.__xss=1</script>[a](javascript:alert(1)) `<b>x</b>`', { path: 'x.md' });
     document.body.append(el);
