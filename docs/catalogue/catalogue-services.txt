@@ -426,6 +426,12 @@
 - Kompose | Conversion Compose/Kubernetes | Windows, Linux, macOS
 - Packer | Création images machines | Windows, Linux, macOS
 - Vagrant | Environnements reproductibles | Windows, Linux, macOS
+- Linkerd | Maillage de services | Linux via Kubernetes
+- vCluster | Clusters Kubernetes virtuels | Linux via Kubernetes
+- Karpenter | Ajout automatique de noeuds | Linux via Kubernetes
+- Kured | Redémarrage des noeuds | Linux via Kubernetes
+- Apptainer | Conteneurs pour le calcul | Linux
+- Lazydocker | Docker dans le terminal | Windows, Linux, macOS
 
 9. SUPERVISION, METRIQUES, LOGS ET OBSERVABILITE
 ------------------------------------------------
