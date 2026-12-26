@@ -8,6 +8,7 @@ import { fiabilite } from '../fiabilite.js';
 import { brancherEtapes, outilsArticleHtml } from './article-outils.js';
 import { brancherNote, brancherSurlignages, noteHtml } from './article-perso.js';
 import { alerteVersions, pastilleVersions } from './versions.js';
+import { brancherSigles } from './glossaire.js';
 import { suiteParcours } from './savoir.js';
 import { crumbsHtml } from './folder.js';
 
@@ -81,6 +82,7 @@ export function renderPage(view, page, { anchor, terms, repere, surlignage } = {
   wireContent(body);
   brancherEtapes(body, page);
   brancherNote(view, page);
+  brancherSigles(body);
   brancherSurlignages(body, page, surlignage);
 
   if (showToc) spyCleanup = scrollSpy(view, toc);

@@ -26,6 +26,8 @@ export function openSettings(section) {
         <label class="toggle"><input type="checkbox" id="st-wide" ${s.readingWidth === 'wide' ? 'checked' : ''}><span></span></label></div></div>
       <div class="field"><div class="row"><div class="grow"><label>Table des matières</label><div class="hint">Sommaire « Sur cette page » à droite des articles.</div></div>
         <label class="toggle"><input type="checkbox" id="st-toc" ${s.showToc !== false ? 'checked' : ''}><span></span></label></div></div>
+      <div class="field"><div class="row"><div class="grow"><label>Sens des sigles</label><div class="hint">Souligne les sigles dans les articles et les explique au survol ou au toucher.</div></div>
+        <label class="toggle"><input type="checkbox" id="st-sigles" ${s.sigles !== false ? 'checked' : ''}><span></span></label></div></div>
       <div class="field"><div class="row"><div class="grow"><label>Effets visuels</label><div class="hint">Fond animé, flou de verre et animations. À désactiver sur une machine peu puissante.</div></div>
         <label class="toggle"><input type="checkbox" id="st-fx" ${s.effects !== false ? 'checked' : ''}><span></span></label></div></div>
       <div class="field"><div class="row"><div class="grow"><label>Écran de démarrage</label><div class="hint">Logo et terminal animé à l'ouverture de NetWiki.</div></div>
@@ -103,6 +105,10 @@ export function openSettings(section) {
       $('#st-wide', b).onchange = (e) => {
         actions.saveSettings({ readingWidth: e.target.checked ? 'wide' : 'normal' });
         actions.rerender();
+      };
+      $('#st-sigles', b).onchange = (e) => {
+        actions.saveSettings({ sigles: e.target.checked });
+        if (state.view.type !== 'edit') actions.rerender();
       };
       $('#st-toc', b).onchange = (e) => {
         actions.saveSettings({ showToc: e.target.checked });

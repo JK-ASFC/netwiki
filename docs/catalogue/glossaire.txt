@@ -1,0 +1,306 @@
+# Glossaire de NetWiki : SIGLE | nom complet | explication courte.
+# Un sigle à plusieurs sens a plusieurs lignes. L'explication s'affiche au survol dans les articles.
+AAA | Authentication, Authorization, Accounting | Vérifier qui se connecte, ce qu'il a le droit de faire, et garder la trace de ce qu'il a fait.
+AC | Autorité de certification | Organisme ou serveur qui signe les certificats et garantit l'identité de leur titulaire.
+ACID | Atomicity, Consistency, Isolation, Durability | Les quatre garanties d'une transaction de base de données : tout ou rien, cohérente, isolée et durable.
+ACL | Access Control List | Liste ordonnée de règles qui autorisent ou refusent un accès (fichier, réseau, service).
+ACME | Automatic Certificate Management Environment | Protocole qui obtient et renouvelle les certificats TLS sans intervention, utilisé par Let's Encrypt.
+AD | Active Directory | Annuaire de Microsoft qui centralise les comptes, les machines et les stratégies d'un domaine Windows.
+ADMX | Administrative Template XML | Fichier qui décrit les réglages disponibles dans l'éditeur de stratégies de groupe.
+AES | Advanced Encryption Standard | Chiffrement symétrique le plus répandu : la même clé chiffre et déchiffre.
+AGPL | Affero General Public License | Licence libre qui oblige à publier le code modifié, même s'il est seulement utilisé à travers le réseau.
+ANSSI | Agence nationale de la sécurité des systèmes d'information | Autorité française qui publie des guides et des alertes de sécurité.
+API | Application Programming Interface | Porte d'entrée prévue pour qu'un programme en pilote un autre.
+APT | Advanced Package Tool | Gestionnaire de paquets de Debian et d'Ubuntu.
+APT | Advanced Persistent Threat | Groupe d'attaquants organisé, présent longtemps et discrètement dans un réseau.
+ARP | Address Resolution Protocol | Trouve l'adresse MAC qui correspond à une adresse IPv4 sur le réseau local.
+AS | Autonomous System | Ensemble de réseaux géré par un même opérateur et identifié par un numéro dans BGP.
+AWS | Amazon Web Services | Offre d'hébergement et de services dans le cloud d'Amazon.
+BGP | Border Gateway Protocol | Protocole de routage qui relie les opérateurs entre eux sur Internet.
+BIND | Berkeley Internet Name Domain | Serveur DNS historique, édité par l'ISC.
+BIOS | Basic Input/Output System | Programme qui démarre un ordinateur avant le système. Remplacé par l'UEFI.
+BSD | Berkeley Software Distribution | Famille de systèmes Unix libres, et nom d'une licence libre très permissive.
+CA | Certification Authority | Autorité de certification : elle signe les certificats.
+CAL | Client Access License | Licence d'accès à un serveur Microsoft, par utilisateur ou par appareil.
+CDN | Content Delivery Network | Réseau de serveurs répartis dans le monde pour servir un site près de ses visiteurs.
+CDP | CRL Distribution Point | Adresse, inscrite dans un certificat, où télécharger la liste des certificats révoqués.
+CDP | Cisco Discovery Protocol | Protocole de Cisco qui fait découvrir les équipements voisins.
+CHAP | Challenge Handshake Authentication Protocol | Authentification par défi : le mot de passe ne circule pas sur le réseau.
+CI | Continuous Integration | Construction et tests lancés automatiquement à chaque modification du code.
+CIDR | Classless Inter-Domain Routing | Écriture d'un réseau avec la longueur de son masque, par exemple 10.0.20.0/24.
+CIFS | Common Internet File System | Ancien nom de la première version de SMB, à ne plus utiliser.
+CIS | Center for Internet Security | Organisme qui publie des guides de durcissement par système.
+CLI | Command-Line Interface | Interface en ligne de commande.
+CMDB | Configuration Management Database | Base qui recense les équipements et services, et leurs liens.
+CMS | Content Management System | Logiciel qui gère les pages d'un site web, comme WordPress.
+CNAME | Canonical Name | Enregistrement DNS qui fait d'un nom l'alias d'un autre.
+CNCF | Cloud Native Computing Foundation | Fondation qui héberge Kubernetes, Prometheus et de nombreux projets voisins.
+CNI | Container Network Interface | Norme des modules réseau de Kubernetes.
+CPU | Central Processing Unit | Processeur principal d'une machine.
+CRL | Certificate Revocation List | Liste signée des certificats annulés avant leur date de fin.
+CRS | Core Rule Set | Règles de l'OWASP qui détectent les attaques web courantes.
+CSI | Container Storage Interface | Norme des pilotes de stockage de Kubernetes.
+CSR | Certificate Signing Request | Demande de certificat, envoyée à l'autorité avec la clé publique.
+CSV | Comma-Separated Values | Fichier texte de tableau, une ligne par enregistrement.
+CSV | Cluster Shared Volumes | Volumes partagés que tous les nœuds d'un cluster Windows lisent et écrivent en même temps.
+CVE | Common Vulnerabilities and Exposures | Numéro public d'une faille de sécurité connue.
+CVSS | Common Vulnerability Scoring System | Note de 0 à 10 qui mesure la gravité d'une faille.
+DAC | Discretionary Access Control | Droits fixés par le propriétaire du fichier.
+DC | Domain Controller | Serveur qui porte l'annuaire Active Directory et authentifie les utilisateurs.
+DDNS | Dynamic DNS | Mise à jour automatique des noms DNS quand une adresse change.
+DDoS | Distributed Denial of Service | Attaque qui sature un service depuis de très nombreuses machines.
+DFS | Distributed File System | Chemin unique pour des partages Windows répartis sur plusieurs serveurs.
+DFSR | Distributed File System Replication | Réplication de dossiers entre serveurs Windows, utilisée aussi pour SYSVOL.
+DH | Diffie-Hellman | Méthode pour convenir d'une clé secrète sur un réseau écouté.
+DHCP | Dynamic Host Configuration Protocol | Donne automatiquement une adresse IP et ses réglages à chaque machine.
+DKIM | DomainKeys Identified Mail | Signature ajoutée aux courriels, vérifiable par le destinataire grâce au DNS.
+DMARC | Domain-based Message Authentication, Reporting, and Conformance | Consigne publiée dans le DNS : que faire d'un courriel qui échoue à SPF et DKIM.
+DMZ | Demilitarized Zone | Réseau isolé où l'on place les serveurs visibles depuis Internet.
+DN | Distinguished Name | Chemin complet et unique d'un objet dans un annuaire LDAP.
+DNS | Domain Name System | Traduit les noms, comme exemple.fr, en adresses IP.
+DNSSEC | DNS Security Extensions | Signe les réponses DNS pour empêcher leur falsification.
+DoH | DNS over HTTPS | Requêtes DNS chiffrées, transportées dans HTTPS.
+DoS | Denial of Service | Attaque qui rend un service indisponible.
+DoT | DNS over TLS | Requêtes DNS chiffrées avec TLS, sur le port 853.
+DSCP | Differentiated Services Code Point | Étiquette de priorité placée dans chaque paquet IP.
+DSRM | Directory Services Restore Mode | Mode de démarrage d'un contrôleur de domaine, pour réparer ou restaurer l'annuaire.
+E/S | Entrées/sorties | Lectures et écritures, en général sur un disque.
+EAP | Extensible Authentication Protocol | Cadre d'authentification du Wi-Fi d'entreprise et de 802.1X.
+ECDSA | Elliptic Curve Digital Signature Algorithm | Signature à courbes elliptiques : clés plus courtes que RSA à sécurité égale.
+EDR | Endpoint Detection and Response | Agent qui surveille un poste, détecte les attaques et peut l'isoler.
+EKU | Extended Key Usage | Champ d'un certificat qui dit à quoi il peut servir : serveur, client, signature de code.
+ELK | Elasticsearch, Logstash, Kibana | Trio qui collecte, indexe et affiche les journaux.
+EPEL | Extra Packages for Enterprise Linux | Dépôt de paquets supplémentaires pour RHEL et ses dérivés.
+ERP | Enterprise Resource Planning | Logiciel de gestion qui réunit comptabilité, achats, stocks et ventes.
+ESP | Encapsulating Security Payload | Partie d'IPsec qui chiffre les paquets.
+ETL | Extract, Transform, Load | Extraire des données, les transformer, puis les charger ailleurs.
+FAI | Fournisseur d'accès à Internet | L'opérateur qui fournit la connexion.
+FGPP | Fine-Grained Password Policy | Règles de mot de passe propres à un groupe, dans Active Directory.
+FIDO2 | Fast IDentity Online 2 | Connexion par clé matérielle ou empreinte, qui résiste à l'hameçonnage.
+FQDN | Fully Qualified Domain Name | Nom complet d'une machine, par exemple srv-web-01.corp.exemple.fr.
+FSMO | Flexible Single Master Operations | Rôles qu'un seul contrôleur de domaine à la fois peut tenir.
+FTP | File Transfer Protocol | Ancien transfert de fichiers, en clair. Lui préférer SFTP.
+FTPS | FTP over TLS | FTP chiffré avec TLS.
+GED | Gestion électronique des documents | Classer, retrouver et conserver les documents d'une organisation.
+GPL | General Public License | Licence libre qui oblige à garder libres les versions modifiées que l'on distribue.
+GPO | Group Policy Object | Réglages appliqués automatiquement aux postes et utilisateurs d'un domaine Windows.
+GPU | Graphics Processing Unit | Processeur graphique, utilisé aussi pour l'intelligence artificielle.
+GSSAPI | Generic Security Services Application Programming Interface | Interface commune d'authentification, le plus souvent avec Kerberos.
+GUI | Graphical User Interface | Interface graphique, avec fenêtres et boutons.
+HA | High Availability | Haute disponibilité : le service continue malgré la panne d'un élément.
+HBA | Host Bus Adapter | Carte qui relie un serveur à ses disques ou à son réseau de stockage.
+HDFS | Hadoop Distributed File System | Système de fichiers réparti de Hadoop.
+HLS | HTTP Live Streaming | Diffusion vidéo découpée en petits fichiers servis en HTTP.
+HSM | Hardware Security Module | Boîtier qui garde les clés de chiffrement sans jamais les laisser sortir.
+HSTS | HTTP Strict Transport Security | Demande au navigateur de n'utiliser que HTTPS pour ce site.
+HTML | HyperText Markup Language | Langage des pages web.
+HTTP | Hypertext Transfer Protocol | Protocole du web, en clair.
+HTTPS | HTTP Secure | HTTP chiffré avec TLS.
+IA | Intelligence artificielle | Programmes qui apprennent à partir de données.
+IaC | Infrastructure as Code | Décrire serveurs et réseaux dans des fichiers versionnés plutôt que cliquer.
+IAM | Identity and Access Management | Gestion des comptes et de leurs droits.
+ICE | Interactive Connectivity Establishment | Cherche le meilleur chemin entre deux appareils placés derrière du NAT.
+ICMP | Internet Control Message Protocol | Messages de contrôle d'IP, utilisés par ping et traceroute.
+IDS | Intrusion Detection System | Détecte les attaques et alerte, sans bloquer.
+IGMP | Internet Group Management Protocol | Permet aux machines de s'abonner à une diffusion multicast.
+IIS | Internet Information Services | Serveur web de Windows Server.
+IKE | Internet Key Exchange | Négocie les clés d'un tunnel IPsec.
+IMAP | Internet Message Access Protocol | Lit les courriels en les laissant sur le serveur.
+IoT | Internet of Things | Objets connectés : capteurs, caméras, prises.
+IP | Internet Protocol | Protocole qui achemine les paquets d'une machine à une autre.
+IPAM | IP Address Management | Suivi des adresses IP attribuées.
+IPBX | Internet Protocol Private Branch Exchange | Standard téléphonique d'entreprise fondé sur le réseau IP.
+IPP | Internet Printing Protocol | Protocole d'impression à travers le réseau.
+IPS | Intrusion Prevention System | Détecte les attaques et les bloque.
+IPsec | Internet Protocol Security | Chiffrement au niveau d'IP, très utilisé pour relier deux sites.
+IPv4 | Internet Protocol version 4 | Adresses sur 32 bits, comme 10.0.20.5.
+IPv6 | Internet Protocol version 6 | Adresses sur 128 bits, comme 2001:db8::1.
+iSCSI | Internet Small Computer Systems Interface | Présente un disque distant comme un disque local, à travers le réseau IP.
+ISO | International Organization for Standardization | Organisme de normes. Désigne aussi l'image d'un disque d'installation.
+ITSM | IT Service Management | Organisation du support : incidents, demandes, changements.
+JDBC | Java Database Connectivity | Accès aux bases de données depuis Java.
+JDK | Java Development Kit | Outils pour compiler et exécuter du Java.
+JEA | Just Enough Administration | Limite une session PowerShell distante aux seules commandes permises.
+JMX | Java Management Extensions | Mesures et commandes exposées par une application Java.
+JSON | JavaScript Object Notation | Format texte de données, lisible par l'humain et par les programmes.
+JVM | Java Virtual Machine | Programme qui exécute les applications Java.
+JWT | JSON Web Token | Jeton signé qui prouve une identité ou des droits.
+KDC | Key Distribution Center | Serveur Kerberos qui délivre les tickets.
+KMS | Key Management Service | Service qui garde et délivre les clés de chiffrement.
+KMS | Key Management Service (activation de Windows) | Serveur interne qui active les Windows et Office d'une entreprise.
+KVM | Kernel-based Virtual Machine | Hyperviseur intégré au noyau Linux.
+LACP | Link Aggregation Control Protocol | Réunit plusieurs câbles réseau en un seul lien.
+LAG | Link Aggregation Group | Groupe de liens réseau réunis en un seul.
+LAN | Local Area Network | Réseau local.
+LAPS | Local Administrator Password Solution | Donne à chaque poste Windows un mot de passe d'administrateur local différent et renouvelé.
+LDAP | Lightweight Directory Access Protocol | Protocole pour interroger un annuaire.
+LDAPS | LDAP over TLS | LDAP chiffré avec TLS, sur le port 636.
+LGPL | Lesser General Public License | Licence libre qui permet l'usage d'une bibliothèque dans un logiciel propriétaire.
+LLDP | Link Layer Discovery Protocol | Protocole normalisé qui fait découvrir les équipements voisins.
+LLM | Large Language Model | Modèle d'intelligence artificielle entraîné sur du texte.
+LLMNR | Link-Local Multicast Name Resolution | Résolution de noms locale de Windows, à désactiver car facile à usurper.
+LMTP | Local Mail Transfer Protocol | Remise locale des courriels entre deux logiciels du même système.
+LTS | Long-Term Support | Version maintenue plus longtemps que les autres.
+LUKS | Linux Unified Key Setup | Chiffrement de disque standard de Linux.
+LUN | Logical Unit Number | Disque logique présenté par une baie de stockage.
+LVM | Logical Volume Manager | Volumes Linux que l'on agrandit ou déplace sans repartitionner.
+LXC | Linux Containers | Conteneurs Linux qui se comportent comme une petite machine complète.
+MAB | MAC Authentication Bypass | Accès au réseau d'après l'adresse MAC, pour les appareils sans 802.1X.
+MAC | Media Access Control | Adresse matérielle d'une carte réseau.
+MDM | Mobile Device Management | Gestion à distance des téléphones et tablettes.
+MFA | Multi-Factor Authentication | Connexion avec au moins deux preuves : mot de passe et code, clé ou empreinte.
+MIB | Management Information Base | Dictionnaire des valeurs qu'un équipement expose en SNMP.
+MIME | Multipurpose Internet Mail Extensions | Étiquette du type d'un fichier, par exemple image/png.
+MIT | Massachusetts Institute of Technology | Université américaine, qui donne son nom à une licence libre très permissive.
+MPIO | Multipath I/O | Plusieurs chemins vers le même disque, pour la vitesse et la panne d'un lien.
+MQTT | Message Queuing Telemetry Transport | Messagerie légère entre objets connectés.
+MSI | Microsoft Installer | Paquet d'installation de Windows, facile à déployer en silence.
+MTA | Mail Transfer Agent | Serveur qui achemine les courriels.
+MTU | Maximum Transmission Unit | Taille du plus grand paquet accepté par un lien.
+MX | Mail Exchanger | Enregistrement DNS qui désigne le serveur de courriel d'un domaine.
+NAC | Network Access Control | Contrôle de qui, ou quoi, a le droit de se brancher au réseau.
+NAS | Network-Attached Storage | Serveur de fichiers en boîtier, relié au réseau.
+NAS | Network Access Server | Équipement qui interroge RADIUS : borne Wi-Fi, commutateur, VPN.
+NAT | Network Address Translation | Remplace les adresses à la sortie d'un réseau, pour partager une adresse publique.
+NFS | Network File System | Partage de fichiers du monde Unix.
+NIS2 | Network and Information Security 2 | Directive européenne qui impose des mesures de sécurité à de nombreuses organisations.
+NLA | Network Level Authentication | Exige l'authentification avant d'ouvrir une session Bureau à distance.
+NLB | Network Load Balancing | Répartition de charge intégrée à Windows Server.
+NPS | Network Policy Server | Serveur RADIUS de Windows Server.
+NS | Name Server | Enregistrement DNS qui désigne les serveurs responsables d'une zone.
+NTFS | New Technology File System | Système de fichiers de Windows, avec droits détaillés.
+NTLM | NT LAN Manager | Ancienne authentification de Windows, à remplacer par Kerberos.
+NTP | Network Time Protocol | Met les horloges à la même heure.
+OCI | Open Container Initiative | Norme des images et des conteneurs.
+OCSP | Online Certificate Status Protocol | Demande en direct si un certificat est révoqué.
+ODBC | Open Database Connectivity | Accès normalisé aux bases de données.
+OIDC | OpenID Connect | Connexion unique moderne, fondée sur OAuth 2.0.
+OID | Object Identifier | Numéro unique d'un objet, utilisé en SNMP et dans les certificats.
+OSI | Open Systems Interconnection | Modèle qui décrit un réseau en sept couches.
+OSPF | Open Shortest Path First | Protocole de routage interne qui choisit le chemin le plus court.
+OTLP | OpenTelemetry Protocol | Transport des mesures, traces et journaux d'OpenTelemetry.
+OTP | One-Time Password | Mot de passe à usage unique.
+OU | Organizational Unit | Dossier d'un annuaire, pour ranger les comptes et leur appliquer des réglages.
+OVH | OVHcloud | Hébergeur français.
+OWASP | Open Worldwide Application Security Project | Communauté qui publie des guides de sécurité des applications web.
+PAM | Pluggable Authentication Modules | Modules qui décident de l'authentification sous Linux.
+PAM | Privileged Access Management | Encadrement et enregistrement des accès d'administration.
+PAP | Password Authentication Protocol | Authentification où le mot de passe circule presque en clair.
+PCA | Plan de continuité d'activité | Ce qui permet de continuer à travailler pendant un sinistre.
+PDC | Primary Domain Controller | Rôle d'un contrôleur de domaine, référence pour l'heure et les mots de passe.
+PEAP | Protected Extensible Authentication Protocol | Authentification Wi-Fi par mot de passe, protégée par un tunnel TLS.
+PHP | PHP: Hypertext Preprocessor | Langage très utilisé pour les sites web.
+PID | Process Identifier | Numéro d'un programme en cours d'exécution.
+PIN | Personal Identification Number | Code court qui déverrouille un appareil ou une clé.
+PKCS | Public Key Cryptography Standards | Formats de clés et de certificats.
+PKI | Public Key Infrastructure | Ensemble des autorités, règles et outils qui gèrent les certificats.
+PoE | Power over Ethernet | Alimente un appareil par le câble réseau.
+POSIX | Portable Operating System Interface | Norme commune aux systèmes de type Unix.
+PRA | Plan de reprise d'activité | Étapes pour redémarrer l'informatique après un sinistre.
+PSK | Pre-Shared Key | Clé secrète identique, saisie à l'avance des deux côtés.
+PTR | Pointer | Enregistrement DNS inverse : d'une adresse IP vers un nom.
+PXE | Preboot Execution Environment | Démarrage d'une machine par le réseau.
+QoS | Quality of Service | Priorité donnée à certains flux, comme la voix.
+QUIC | QUIC | Transport rapide et chiffré sur UDP, utilisé par HTTP/3. Ce n'est pas un sigle.
+RADIUS | Remote Authentication Dial-In User Service | Protocole qui authentifie les accès au réseau : Wi-Fi, VPN, commutateurs.
+RAG | Retrieval-Augmented Generation | Réponse d'une IA appuyée sur des documents recherchés au moment de la question.
+RAID | Redundant Array of Independent Disks | Plusieurs disques réunis pour supporter une panne ou aller plus vite. Ce n'est pas une sauvegarde.
+RAM | Random Access Memory | Mémoire vive, vidée à l'extinction.
+RBAC | Role-Based Access Control | Droits donnés à des rôles, puis rôles donnés aux personnes.
+RDP | Remote Desktop Protocol | Protocole du Bureau à distance de Windows.
+RDS | Remote Desktop Services | Bureaux et applications Windows utilisés à distance.
+REST | Representational State Transfer | Style d'API fondé sur HTTP et des adresses.
+RFC | Request for Comments | Document qui décrit un protocole d'Internet.
+RGPD | Règlement général sur la protection des données | Loi européenne sur les données personnelles.
+RHEL | Red Hat Enterprise Linux | Distribution Linux d'entreprise de Red Hat.
+RODC | Read-Only Domain Controller | Contrôleur de domaine en lecture seule, pour un site peu protégé.
+RPC | Remote Procedure Call | Appel d'une fonction sur une autre machine.
+RPO | Recovery Point Objective | Quantité de données que l'on accepte de perdre, exprimée en temps.
+RPZ | Response Policy Zone | Zone DNS qui bloque ou remplace certaines réponses.
+RRL | Response Rate Limiting | Limite les réponses DNS répétées, contre les attaques par rebond.
+RSA | Rivest–Shamir–Adleman | Chiffrement à clé publique, du nom de ses trois auteurs.
+RSS | Really Simple Syndication | Flux auquel on s'abonne pour suivre un site.
+RSS | Receive Side Scaling | Répartition du trafic réseau reçu sur plusieurs cœurs du processeur.
+RTC | Réseau téléphonique commuté | Téléphone analogique classique, en cours d'arrêt en France.
+RTMP | Real-Time Messaging Protocol | Envoi d'un flux vidéo vers un serveur de diffusion.
+RTO | Recovery Time Objective | Durée maximale acceptée pour remettre un service en route.
+RTP | Real-time Transport Protocol | Transporte la voix et la vidéo en direct.
+RTSP | Real-Time Streaming Protocol | Commande la lecture d'un flux vidéo, souvent de caméra.
+S3 | Simple Storage Service | Stockage d'objets d'Amazon, dont l'API est reprise par beaucoup d'autres.
+SaaS | Software as a Service | Logiciel utilisé en ligne, sans rien installer.
+SAML | Security Assertion Markup Language | Connexion unique entre une entreprise et ses applications web.
+SAN | Subject Alternative Name | Liste des noms qu'un certificat couvre.
+SAN | Storage Area Network | Réseau réservé au stockage.
+SASL | Simple Authentication and Security Layer | Couche d'authentification commune à LDAP, SMTP, IMAP et d'autres.
+SBC | Session Border Controller | Garde-frontière des appels téléphoniques SIP.
+SCP | Secure Copy Protocol | Copie de fichiers à travers SSH.
+SDK | Software Development Kit | Outils et bibliothèques pour développer.
+SDN | Software-Defined Networking | Réseau piloté par un logiciel central.
+SFTP | SSH File Transfer Protocol | Transfert de fichiers chiffré à travers SSH.
+SID | Security Identifier | Identifiant unique d'un compte ou d'un groupe Windows.
+SIEM | Security Information and Event Management | Rassemble les journaux et y cherche les attaques.
+SIP | Session Initiation Protocol | Établit les appels de la téléphonie sur IP.
+SLA | Service-Level Agreement | Engagement chiffré sur la qualité d'un service.
+SMART | Self-Monitoring, Analysis and Reporting Technology | Autosurveillance des disques, pour prévoir leur panne.
+SMB | Server Message Block | Partage de fichiers de Windows.
+SMTP | Simple Mail Transfer Protocol | Envoie les courriels d'un serveur à l'autre.
+SNI | Server Name Indication | Indique le site demandé au début de TLS, pour servir le bon certificat.
+SNMP | Simple Network Management Protocol | Relève l'état des équipements réseau.
+SOA | Start of Authority | Enregistrement DNS qui décrit une zone et son numéro de version.
+SOC | Security Operations Center | Équipe qui surveille la sécurité et réagit.
+SPAN | Switched Port Analyzer | Copie du trafic d'un port de commutateur vers un autre, pour l'analyser.
+SPF | Sender Policy Framework | Liste, dans le DNS, des serveurs autorisés à envoyer du courriel pour un domaine.
+SPN | Service Principal Name | Nom d'un service dans Kerberos.
+SQL | Structured Query Language | Langage d'interrogation des bases de données.
+SRTP | Secure Real-time Transport Protocol | RTP chiffré.
+SRV | Service | Enregistrement DNS qui indique le serveur et le port d'un service.
+SSD | Solid-State Drive | Disque sans pièce mobile, bien plus rapide qu'un disque dur.
+SSH | Secure Shell | Accès distant chiffré à une ligne de commande.
+SSID | Service Set Identifier | Nom d'un réseau Wi-Fi.
+SSL | Secure Sockets Layer | Ancêtre de TLS, à ne plus utiliser. Le mot reste employé pour TLS.
+SSO | Single Sign-On | Une seule connexion pour toutes les applications.
+SSSD | System Security Services Daemon | Relie un Linux à un annuaire, avec un cache pour le mode déconnecté.
+STP | Spanning Tree Protocol | Évite les boucles entre commutateurs.
+STUN | Session Traversal Utilities for NAT | Permet à un appareil de connaître son adresse publique.
+SVI | Serveur vocal interactif | Le menu téléphonique « tapez 1, tapez 2 ».
+TACACS | Terminal Access Controller Access-Control System | Authentifie les administrateurs d'équipements réseau. La version utilisée est TACACS+.
+TCP | Transmission Control Protocol | Transport fiable : ce qui est perdu est renvoyé.
+TFTP | Trivial File Transfer Protocol | Transfert de fichiers minimal, sans authentification.
+TLS | Transport Layer Security | Chiffre et authentifie une connexion. C'est le cadenas de HTTPS.
+TOTP | Time-based One-Time Password | Code à six chiffres qui change toutes les trente secondes.
+TPM | Trusted Platform Module | Puce qui garde des clés et vérifie le démarrage.
+TSIG | Transaction Signature | Clé partagée qui authentifie les échanges entre serveurs DNS.
+TTL | Time To Live | Durée de vie : d'une réponse DNS en cache, ou d'un paquet en nombre de routeurs.
+TURN | Traversal Using Relays around NAT | Relais utilisé quand deux appareils ne peuvent pas se joindre directement.
+UDP | User Datagram Protocol | Transport rapide sans garantie d'arrivée.
+UEFI | Unified Extensible Firmware Interface | Programme de démarrage des ordinateurs actuels, successeur du BIOS.
+UFW | Uncomplicated Firewall | Pare-feu simplifié d'Ubuntu.
+UID | User Identifier | Numéro d'un utilisateur Unix.
+URI | Uniform Resource Identifier | Identifiant d'une ressource. Une URL en est un cas particulier.
+URL | Uniform Resource Locator | Adresse d'une page ou d'un fichier.
+USB | Universal Serial Bus | Prise et bus des périphériques courants.
+UTM | Unified Threat Management | Pare-feu qui réunit plusieurs protections : antivirus, filtrage web, IPS.
+UUID | Universally Unique Identifier | Identifiant de 128 bits, unique sans coordination.
+VIP | Virtual IP | Adresse partagée par plusieurs serveurs : celui qui est actif la porte.
+VLAN | Virtual Local Area Network | Sépare un même réseau physique en plusieurs réseaux isolés.
+VM | Virtual Machine | Ordinateur simulé par un logiciel sur un serveur.
+VNC | Virtual Network Computing | Prise en main à distance d'un écran.
+VoIP | Voice over IP | Téléphonie sur le réseau IP.
+VPN | Virtual Private Network | Tunnel chiffré qui prolonge un réseau privé à travers Internet.
+VRF | Virtual Routing and Forwarding | Plusieurs tables de routage séparées dans un même routeur.
+VRRP | Virtual Router Redundancy Protocol | Partage une adresse entre deux routeurs : l'un prend le relais de l'autre.
+VSS | Volume Shadow Copy Service | Instantanés de disque sous Windows, utilisés par les sauvegardes.
+VXLAN | Virtual Extensible LAN | Réseau local prolongé à travers un réseau routé.
+WAF | Web Application Firewall | Filtre les attaques destinées à un site web.
+WAL | Write-Ahead Logging | La modification est notée dans un journal avant d'être appliquée à la base.
+WAN | Wide Area Network | Réseau étendu, entre des sites ou vers Internet.
+WDS | Windows Deployment Services | Installation de Windows par le réseau.
+WMI | Windows Management Instrumentation | Interrogation et gestion à distance de Windows.
+WPA2 | Wi-Fi Protected Access 2 | Protection du Wi-Fi la plus répandue.
+WPA3 | Wi-Fi Protected Access 3 | Successeur de WPA2, plus résistant aux essais de mots de passe.
+WSL | Windows Subsystem for Linux | Linux utilisable dans Windows.
+WSUS | Windows Server Update Services | Serveur interne qui distribue les mises à jour de Windows.
+XML | Extensible Markup Language | Format texte de données à balises.
+XMPP | Extensible Messaging and Presence Protocol | Protocole ouvert de messagerie instantanée.
+YAML | YAML Ain't Markup Language | Format de configuration lisible, où l'alignement compte.
+ZFS | Zettabyte File System | Système de fichiers avec instantanés, contrôle d'intégrité et RAID intégré.

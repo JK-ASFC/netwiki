@@ -284,6 +284,40 @@ const TESTS = async () => {
     await attendre(() => !$('.modal'), 'fenêtre fermée');
   });
 
+  await test('sigles expliqués dans l’article, sans toucher au code ni aux liens', async () => {
+    await page('02-dns/01-bind9/01-presentation.md');
+    const a = [...document.querySelectorAll('.page-body abbr.sigle')].find((x) => x.textContent === 'DNS');
+    vrai(a, 'DNS souligné');
+    vrai(!$('.page-body code abbr, .page-body a abbr, .page-body h2 abbr'), 'code, liens et titres intacts');
+    a.click();
+    vrai($('.bulle-sigle')?.textContent.includes('Domain Name System'), 'explication');
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    vrai(!$('.bulle-sigle'), 'bulle fermée');
+  });
+
+  await test('recherche sans résultat gardée, faute corrigée oubliée', async () => {
+    const taper = async (q) => {
+      const c = $('.palette input');
+      c.value = q;
+      c.dispatchEvent(new Event('input'));
+      await new Promise((r) => setTimeout(r, 120));
+    };
+    const fermer = () => $('.palette input').dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    actions.openPalette();
+    await taper('wireguardzz');
+    await taper('wireguard');
+    fermer();
+    vrai(!state.settings.recherchesVides?.length, 'faute corrigée non gardée');
+    await attendre(() => !$('.palette'), 'palette fermée');
+    actions.openPalette();
+    await taper('qzxjk wvbnq');
+    fermer();
+    egal(state.settings.recherchesVides[0].q, 'qzxjk wvbnq', 'recherche gardée');
+    await actions.navigate({ type: 'outils', id: 'recherches' });
+    (await attendre(() => $('.rv-liste [data-rv="ecrire"]'), 'bouton Écrire')).closest('li').querySelector('[data-rv="retirer"]').click();
+    egal(state.settings.recherchesVides.length, 0, 'recherche retirée');
+  });
+
   await test('contenu dangereux neutralisé à l’affichage', async () => {
     const { el } = window.__netwiki.renderMarkdown('<img src=x onerror="window.__xss=1"><script>window.__xss=1</script>[a](javascript:alert(1)) `<b>x</b>`', { path: 'x.md' });
     document.body.append(el);

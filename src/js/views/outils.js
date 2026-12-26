@@ -17,6 +17,8 @@ import { chercher, EXEMPLES } from '../outils/regex.js';
 import { OUTILS_SAVOIR } from './savoir.js';
 import { rendreLiens } from './liens.js';
 import { rendreVersions } from './versions.js';
+import { rendreGlossaire } from './glossaire.js';
+import { rendreModeles, rendreRecherches } from './modeles.js';
 import { rendreMarques } from './article-perso.js';
 
 const nf = (n) => n.toLocaleString('fr-FR');
@@ -348,13 +350,17 @@ export const OUTILS = [
 const GROUPES = [
   ['Choisir', 'compass', ['choix', 'comparateur', 'ports', 'compose', 'liens', 'versions']],
   ['Dépanner', 'bug', ['erreur', 'expliquer']],
-  ['Apprendre', 'graduation-cap', ['parcours', 'revision', 'marques']],
+  ['Apprendre', 'graduation-cap', ['parcours', 'glossaire', 'revision', 'marques']],
+  ['Écrire', 'pencil', ['modeles', 'recherches']],
   ['Calculer', 'calculator', OUTILS.map((o) => o.id).filter((id) => id !== 'erreur' && id !== 'expliquer')],
 ];
 OUTILS.push(
   ...OUTILS_SAVOIR,
   { id: 'liens', titre: 'Carte des liens', desc: 'Ce dont un service a besoin, et ce qui a besoin de lui.', icon: 'waypoints', mots: 'dependance prerequis graphe relation', rendre: rendreLiens },
   { id: 'versions', titre: 'Changer de version', desc: 'Versions maintenues, fins de support et changements à lire avant une mise à jour.', icon: 'calendar-clock', mots: 'eol fin support mise jour migration notes', rendre: rendreVersions },
+  { id: 'glossaire', titre: 'Glossaire', desc: 'Le sens des sigles, en une phrase.', icon: 'book-a', mots: 'sigle acronyme abreviation definition dictionnaire signification', rendre: rendreGlossaire },
+  { id: 'modeles', titre: 'Modèles à imprimer', desc: 'Plan de sauvegarde, plan de reprise, fiche de recette.', icon: 'printer', mots: 'document pra pca sauvegarde reprise recette formulaire papier', rendre: rendreModeles },
+  { id: 'recherches', titre: 'Recherches sans résultat', desc: 'Ce que vous avez cherché sans le trouver, pour savoir quoi écrire.', icon: 'search-x', mots: 'manque absent article ecrire', rendre: rendreRecherches },
   { id: 'marques', titre: 'Mes notes et surlignages', desc: 'Tout ce que vous avez noté ou surligné, au même endroit.', icon: 'highlighter', mots: 'note surligner passage marque', rendre: rendreMarques },
 );
 

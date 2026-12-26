@@ -15,6 +15,7 @@ import { invaliderLiens } from './views/liens.js';
 import { invaliderVersions } from './views/versions.js';
 import { CLES_PAR_CHEMIN } from './views/article-perso.js';
 import { afficherCote, articleDemande, fermerIntervention, initCote, peutCote } from './views/terrain.js';
+import { initSigles } from './views/glossaire.js';
 import { renderEditor } from './views/editor.js';
 import { isPaletteOpen, openPalette } from './views/palette.js';
 import { openSettings } from './views/settings.js';
@@ -223,6 +224,8 @@ function remapPaths(from, to) {
   });
   state.history = state.history.map((h) => (h.path && to !== null ? { ...h, path: map(h.path) } : h));
 }
+
+actions.openPalette = openPalette;
 
 actions.newPage = async (folderPath) => {
   const res = await newPageDialog(folderPath ?? currentFolderPath());
@@ -622,6 +625,7 @@ async function init() {
   if (state.settings.sidebarHidden) document.body.classList.add('sidebar-hidden');
   initSidebar();
   initCote();
+  initSigles();
   await actions.reload();
   const demande = articleDemande();
   actions.navigate(demande ? { type: 'page', path: demande } : { type: 'home' });

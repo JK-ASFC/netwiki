@@ -22,6 +22,7 @@ Ces données ne quittent jamais votre poste par l'action de NetWiki. Si vous syn
 - **Liens externes** : ouverts dans votre navigateur, uniquement quand vous cliquez dessus. C'est aussi le cas du bouton « Soutenir » (page de dons Liberapay) : NetWiki n'envoie rien à Liberapay, le don se fait entièrement sur son site.
 - **Versions précédentes d'un article** : quand vous ouvrez « Comparer avec une version précédente », NetWiki demande à GitHub (`api.github.com`, `raw.githubusercontent.com`) l'historique de cet article. GitHub reçoit votre adresse IP et le chemin de l'article. Rien n'est demandé sans ce clic.
 - **Notes, surlignages, avancement et cartes de révision** : gardés dans les réglages de l'appareil, jamais envoyés.
+- **Recherches sans résultat** : la liste est gardée sur l'appareil pour vous montrer les articles qui manquent. Elle n'est jamais envoyée et s'efface depuis son écran.
 - **Images distantes** : bloquées par la politique de sécurité du contenu (aucune image chargée depuis Internet).
 - **Correcteur orthographique** : celui du système (Windows, macOS), local ; désactivé sous Linux pour éviter tout téléchargement de dictionnaire.
 

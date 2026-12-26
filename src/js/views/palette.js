@@ -7,9 +7,16 @@ import { crumbText, iconOf, store, tintOf } from '../store.js';
 import { highlightTitle, search, snippet } from '../search.js';
 import { actions, state } from '../state.js';
 import { OUTILS } from './outils.js';
+import { noterRecherche } from './modeles.js';
 import { openAbout } from '../legal.js';
 
 let open = null;
+// Dernière recherche restée vide : gardée si on ferme ou si on passe à autre chose, oubliée si on la corrige.
+let vide = '';
+function retenirVide() {
+  if (vide) noterRecherche(vide);
+  vide = '';
+}
 
 const COMMANDS = () => [
   { label: 'Nouvel article', icon: 'file-plus', kbd: 'Ctrl N', run: () => actions.newPage() },
@@ -34,6 +41,7 @@ export function closePalette() {
   if (!open) return;
   const bd = open;
   open = null;
+  retenirVide();
   bd.classList.add('closing');
   setTimeout(() => bd.remove(), 150);
 }
@@ -74,6 +82,7 @@ export function openPalette(initial = '') {
 
   const run = () => {
     const q = input.value.trim();
+    if (vide && !q.startsWith(vide) && !vide.startsWith(q)) retenirVide();
     items = [];
     let html = '';
     if (q.startsWith('>')) {
@@ -111,6 +120,7 @@ export function openPalette(initial = '') {
         items.push({ run: () => actions.navigate({ type: 'page', path: r.page.path }, { terms }) });
         html += pageItem(r.page, highlightTitle(r.page.title, terms), snippet(r.page.path, terms, 120), items.length - 1);
       }
+      vide = res.length || outils.length || q.startsWith('#') ? '' : q;
       if (!res.length && !outils.length) html = `<div class="pal-empty">${icon('search-x', 28)}<p>Aucun article ne contient « ${esc(q)} »</p></div>`;
       foot.textContent = res.length >= 50 ? '50 premiers articles — précisez la recherche' : `${res.length} article(s)`;
     }
