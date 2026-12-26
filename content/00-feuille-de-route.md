@@ -209,6 +209,7 @@ NetWiki documente progressivement les services listés ci-dessous. Un même logi
 | 193 | Catalogue — Wi-Fi et homme du milieu : Kismet (WIDS) ; Ettercap, Bettercap, MITMf, Aircrack-ng traités sous l'angle de la défense — fin du catalogue | ✅ |
 | 195 | Hors catalogue initial — proxy et tunnels : frp, rathole, Cloudflare Tunnel, zrok, Pangolin, sslh, stunnel, BunkerWeb | ✅ |
 | 196 | Hors catalogue initial — supervision : Beszel, Scrutiny, Dozzle, Perses, OpenCost, Cacti | ✅ |
+| 198 | Hors catalogue initial — fichiers et chiffrement : Copyparty, PairDrop, RustFS, PhotoPrism, VeraCrypt, Cryptomator | ✅ |
 
 ## Annuaire, identité & secrets
 
@@ -317,6 +318,10 @@ NetWiki documente progressivement les services listés ci-dessous. Un même logi
 | [[07-minio/01-presentation-installation\|MinIO]] | minio | MinIO | minio | ✅ |
 | [[08-nextcloud/01-presentation-installation\|Nextcloud]], [[09-owncloud/01-presentation-installation\|ownCloud Infinite Scale]], [[10-seafile/01-presentation-installation\|Seafile]] | nextcloud, ocis, seafile (Docker) | Docker | Docker | ✅ |
 | [[11-syncthing/01-presentation-installation\|Syncthing]] | syncthing | Syncthing | syncthing | ✅ |
+| [[36-interfaces-web-fichiers/04-copyparty\|Copyparty]] | copyparty, Docker | copyparty.exe | copyparty | ✅ |
+| [[37-partage-collaboration/05-pairdrop\|PairDrop]] | Docker, Node.js | Docker, Node.js | Docker, Node.js | ✅ |
+| [[32-stockage-objet/04-rustfs\|RustFS]] | rustfs, Docker | Docker | Docker | ✅ |
+| [[39-photoprism/01-presentation-installation\|PhotoPrism]] | Docker | Docker | Docker | ✅ |
 
 ## Messagerie & collaboration
 
@@ -455,6 +460,8 @@ NetWiki documente progressivement les services listés ci-dessous. Un même logi
 | [[05-suricata/01-presentation-installation\|Suricata]], [[06-snort/01-presentation-installation\|Snort]], [[07-zeek/01-presentation-installation\|Zeek]] | suricata, snort, zeek | ➖ | ➖ | ✅ |
 | [[08-lynis/01-installation-audit\|Lynis]] | lynis | ➖ | lynis | ✅ |
 | [[09-defender/01-antivirus-configuration\|Microsoft Defender]], [[10-pare-feu-windows/01-profils-regles\|pare-feu Windows]], [[11-bitlocker/01-presentation-activation\|BitLocker]] | ➖ | Windows-Defender, pare-feu, BitLocker | ➖ | ✅ |
+| [[30-veracrypt-cryptomator/01-veracrypt\|VeraCrypt]] | veracrypt | VeraCrypt | VeraCrypt | ✅ |
+| [[30-veracrypt-cryptomator/02-cryptomator\|Cryptomator]] | AppImage, Flatpak, cryptomator-cli | Cryptomator, cryptomator-cli | Cryptomator, cryptomator-cli | ✅ |
 
 ## Automatisation & configuration
 
