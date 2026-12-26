@@ -1,0 +1,1 @@
+{ "title": "Flyway et Liquibase", "icon": "git-branch-plus", "color": "#dc2626", "description": "Versionner le schéma d'une base : migrations SQL ordonnées, contrôle des sommes, reprise d'une base existante et retour arrière." }

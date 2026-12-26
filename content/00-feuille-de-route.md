@@ -209,6 +209,7 @@ NetWiki documente progressivement les services listés ci-dessous. Un même logi
 | 193 | Catalogue — Wi-Fi et homme du milieu : Kismet (WIDS) ; Ettercap, Bettercap, MITMf, Aircrack-ng traités sous l'angle de la défense — fin du catalogue | ✅ |
 | 195 | Hors catalogue initial — proxy et tunnels : frp, rathole, Cloudflare Tunnel, zrok, Pangolin, sslh, stunnel, BunkerWeb | ✅ |
 | 196 | Hors catalogue initial — supervision : Beszel, Scrutiny, Dozzle, Perses, OpenCost, Cacti | ✅ |
+| 199 | Hors catalogue initial — bases de données : phpMyAdmin, Adminer, CloudBeaver, Flyway, Liquibase, rqlite | ✅ |
 | 198 | Hors catalogue initial — fichiers et chiffrement : Copyparty, PairDrop, RustFS, PhotoPrism, VeraCrypt, Cryptomator | ✅ |
 | 200 | Hors catalogue initial — conteneurs : Linkerd, vCluster, Karpenter, Kured, Apptainer, Lazydocker | ✅ |
 | 197 | Hors catalogue initial — identité : LLDAP, GLAuth, Pocket ID, Tinyauth, Pomerium, midPoint | ✅ |
@@ -382,6 +383,12 @@ NetWiki documente progressivement les services listés ci-dessous. Un même logi
 | [[07-couchdb/01-presentation-installation\|CouchDB]] | couchdb | CouchDB (MSI) | couchdb | ✅ |
 | [[09-neo4j/01-presentation-installation\|Neo4j]] | neo4j | Neo4j (ZIP, Desktop) | neo4j | ✅ |
 | [[08-sql-server/01-presentation-installation\|SQL Server (moteur, Agent, SSRS, SSIS, SSAS)]] | mssql-server | SQL Server | ➖ (conteneur) | ✅ |
+| [[32-administration-web/01-phpmyadmin\|phpMyAdmin]] | phpmyadmin | Docker | Docker | ✅ |
+| [[32-administration-web/02-adminer\|Adminer]] | fichier PHP | fichier PHP | fichier PHP | ✅ |
+| [[32-administration-web/03-cloudbeaver\|CloudBeaver]] | Docker | Docker | Docker | ✅ |
+| [[33-migrations-schema/01-flyway\|Flyway]] | archive, Docker | archive | archive | ✅ |
+| [[33-migrations-schema/02-liquibase\|Liquibase]] | archive, Docker | archive | archive | ✅ |
+| [[12-sql-distribue/05-rqlite\|rqlite]] | archive, Docker | archive | rqlite | ✅ |
 
 ## Recherche, files de messages & IoT
 

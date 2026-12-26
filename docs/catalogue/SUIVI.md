@@ -260,7 +260,7 @@ Méthode de rédaction : [METHODE.md](METHODE.md).
 | Angie | Serveur web dérivé de Nginx | Linux | 🆕 fait (lot 203) | `05-web/24-angie` |
 | Anubis | Filtre contre les robots aspirateurs | Linux | 🆕 fait (lot 203) | `05-web/25-anubis` |
 
-## 6. BASES DE DONNEES SQL ET NOSQL — 64/64
+## 6. BASES DE DONNEES SQL ET NOSQL — 70/70
 
 | Service | Rôle | Plateformes | État | Fiche / cible |
 | --- | --- | --- | --- | --- |
@@ -328,6 +328,12 @@ Méthode de rédaction : [METHODE.md](METHODE.md).
 | HSQLDB | Base SQL Java | Windows, Linux, macOS | 🆕 fait (lot 55) | `11-bases-de-donnees/30-bases-java-embarquees` |
 | Derby | Base SQL Java | Windows, Linux, macOS | 🆕 fait (lot 55) | `11-bases-de-donnees/30-bases-java-embarquees` |
 | Realm (community components) | Base embarquée mobile | Windows, macOS, Linux | 🆕 fait (lot 55) | `11-bases-de-donnees/30-bases-java-embarquees` |
+| phpMyAdmin | Administration web MariaDB et MySQL | Linux, Windows, macOS | 🆕 fait (lot 199) | `11-bases-de-donnees/32-administration-web` |
+| Adminer | Administration web de bases | Linux, Windows, macOS | 🆕 fait (lot 199) | `11-bases-de-donnees/32-administration-web` |
+| CloudBeaver | Administration web de bases | Linux, Windows, macOS via conteneur | 🆕 fait (lot 199) | `11-bases-de-donnees/32-administration-web` |
+| Flyway | Migrations de schéma | Windows, Linux, macOS | 🆕 fait (lot 199) | `11-bases-de-donnees/33-migrations-schema` |
+| Liquibase | Migrations de schéma | Windows, Linux, macOS | 🆕 fait (lot 199) | `11-bases-de-donnees/33-migrations-schema` |
+| rqlite | SQLite répliqué | Linux, Windows, macOS | 🆕 fait (lot 199) | `11-bases-de-donnees/12-sql-distribue` |
 
 ## 7. STOCKAGE, NAS, OBJET, FICHIERS ET SAUVEGARDE — 57/57
 
