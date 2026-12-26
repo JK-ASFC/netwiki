@@ -4,7 +4,7 @@ Généré par `node scripts/catalogue.mjs` à partir de [catalogue-services.txt]
 
 | Total | Déjà dans le wiki | Nouvelles fiches | Fiches améliorées | Reste à faire |
 | --- | --- | --- | --- | --- |
-| 1337 | 191 (14 %) | 1142 | 4 | 0 (0 %) |
+| 1339 | 191 (14 %) | 1144 | 4 | 0 (0 %) |
 
 Méthode de rédaction : [METHODE.md](METHODE.md).
 
@@ -99,7 +99,7 @@ Méthode de rédaction : [METHODE.md](METHODE.md).
 | Samba AD DC | Contrôleur de domaine | Linux | ✅ existant | `09-fichiers-partage/01-samba` |
 | gopass | Gestionnaire de secrets CLI | Windows, Linux, macOS | 🆕 fait (lot 50) | `01-annuaire-identite/21-gopass` |
 
-## 3. DNS, DHCP, IPAM ET SERVICES RESEAU — 49/49
+## 3. DNS, DHCP, IPAM ET SERVICES RESEAU — 53/53
 
 | Service | Rôle | Plateformes | État | Fiche / cible |
 | --- | --- | --- | --- | --- |
@@ -152,6 +152,10 @@ Méthode de rédaction : [METHODE.md](METHODE.md).
 | Pritunl (community) | Serveur VPN | Linux | 🆕 fait (lot 51) | `08-acces-distant-vpn/13-softether-pritunl-mullvad` |
 | IPsec-tools | VPN IPsec | BSD, Linux | ✅ existant | `08-acces-distant-vpn/04-strongswan` |
 | Mullvad VPN app | Client VPN (composants open source) | Windows, Linux, macOS | 🆕 fait (lot 51) | `08-acces-distant-vpn/13-softether-pritunl-mullvad` |
+| dnscrypt-proxy | Proxy DNS chiffré | Windows, Linux, macOS | 🆕 fait (lot 203) | `02-dns/10-dnscrypt-proxy` |
+| octoDNS | Zones DNS dans des fichiers YAML | Linux, macOS | 🆕 fait (lot 203) | `02-dns/11-octodns-dnscontrol` |
+| DNSControl | Zones DNS dans un fichier JavaScript | Windows, Linux, macOS | 🆕 fait (lot 203) | `02-dns/11-octodns-dnscontrol` |
+| ddclient | Client DNS dynamique | Linux | 🆕 fait (lot 203) | `02-dns/12-ddclient` |
 
 ## 4. PROXY, REVERSE PROXY, LOAD BALANCING ET PASSERELLES — 42/42
 
@@ -200,7 +204,7 @@ Méthode de rédaction : [METHODE.md](METHODE.md).
 | stunnel | Ajout de TLS à un service TCP | Windows, Linux, macOS, BSD | 🆕 fait (lot 195) | `07-proxy-cache/18-sslh-stunnel` |
 | BunkerWeb | Pare-feu applicatif web (WAF) sur NGINX | Linux | 🆕 fait (lot 195) | `07-proxy-cache/19-bunkerweb` |
 
-## 5. SERVEURS WEB, LANGAGES ET RUNTIMES — 41/41
+## 5. SERVEURS WEB, LANGAGES ET RUNTIMES — 45/45
 
 | Service | Rôle | Plateformes | État | Fiche / cible |
 | --- | --- | --- | --- | --- |
@@ -245,6 +249,10 @@ Méthode de rédaction : [METHODE.md](METHODE.md).
 | Earthly | Build reproductibles | Windows, Linux, macOS | 🆕 fait (lot 53) | `14-devops/12-dagger-earthly` |
 | Task | Task runner | Windows, Linux, macOS | 🆕 fait (lot 53) | `30-developpement-api/03-task-just` |
 | Just | Task runner | Windows, Linux, macOS | 🆕 fait (lot 53) | `30-developpement-api/03-task-just` |
+| FrankenPHP | Serveur d'applications PHP | Windows, Linux, macOS | 🆕 fait (lot 203) | `05-web/23-frankenphp` |
+| RoadRunner | Serveur d'applications PHP | Windows, Linux, macOS | 🆕 fait (lot 203) | `05-web/26-roadrunner` |
+| Angie | Serveur web dérivé de Nginx | Linux | 🆕 fait (lot 203) | `05-web/24-angie` |
+| Anubis | Filtre contre les robots aspirateurs | Linux | 🆕 fait (lot 203) | `05-web/25-anubis` |
 
 ## 6. BASES DE DONNEES SQL ET NOSQL — 64/64
 

@@ -209,7 +209,7 @@ NetWiki documente progressivement les services listés ci-dessous. Un même logi
 | 193 | Catalogue — Wi-Fi et homme du milieu : Kismet (WIDS) ; Ettercap, Bettercap, MITMf, Aircrack-ng traités sous l'angle de la défense — fin du catalogue | ✅ |
 | 195 | Hors catalogue initial — proxy et tunnels : frp, rathole, Cloudflare Tunnel, zrok, Pangolin, sslh, stunnel, BunkerWeb | ✅ |
 | 196 | Hors catalogue initial — supervision : Beszel, Scrutiny, Dozzle, Perses, OpenCost, Cacti | ✅ |
-| 202 | Hors catalogue initial — accès distant : OpenZiti, Tinc, Sunshine et Moonlight, JumpServer, ShellHub | ✅ |
+| 203 | Hors catalogue initial — web et DNS : FrankenPHP, Angie, Anubis, RoadRunner, dnscrypt-proxy, octoDNS, DNSControl, ddclient | ✅ |
 
 ## Annuaire, identité & secrets
 
@@ -237,6 +237,8 @@ NetWiki documente progressivement les services listés ci-dessous. Un même logi
 | [[03-dnsmasq/01-presentation-installation\|dnsmasq]] | dnsmasq | ➖ | dnsmasq | ✅ |
 | [[04-powerdns/01-presentation\|PowerDNS]] | pdns-server | ➖ | ➖ | ✅ |
 | [[05-dns-windows/01-installation-zones-strategies\|Serveur DNS Windows]] | ➖ | DNS | ➖ | ✅ (voir aussi [[01-active-directory/03-dns-integre\|DNS intégré à AD]]) |
+| [[02-dns/10-dnscrypt-proxy/01-dnscrypt-proxy\|dnscrypt-proxy]], [[02-dns/12-ddclient/01-ddclient\|ddclient]] | archives, ddclient | dnscrypt-proxy | dnscrypt-proxy | ✅ |
+| [[02-dns/11-octodns-dnscontrol/01-octodns\|octoDNS]], [[02-dns/11-octodns-dnscontrol/02-dnscontrol\|DNSControl]] | pip, deb | DNSControl | DNSControl, octoDNS | ✅ |
 
 ## DHCP & démarrage réseau
 
@@ -270,6 +272,8 @@ NetWiki documente progressivement les services listés ci-dessous. Un même logi
 | [[07-python/01-environnements-gunicorn-uvicorn\|Python (Gunicorn / Uvicorn)]] | python3 | Waitress, Uvicorn | python | ✅ |
 | [[08-ruby/01-ruby-puma-production\|Ruby (Puma)]] | ruby | ➖ | ruby | ✅ |
 | [[09-openjdk/01-installation-exploitation\|Java OpenJDK]], [[10-tomcat/01-presentation-installation\|Tomcat]], [[11-wildfly/01-presentation-installation\|WildFly]] | openjdk, tomcat, wildfly | Temurin, Tomcat, WildFly | openjdk, tomcat, wildfly | ✅ |
+| [[05-web/23-frankenphp/01-frankenphp\|FrankenPHP]], [[05-web/26-roadrunner/01-roadrunner\|RoadRunner]] | deb, rpm, Docker | FrankenPHP | frankenphp, roadrunner | ✅ |
+| [[05-web/24-angie/01-angie\|Angie]], [[05-web/25-anubis/01-anubis\|Anubis]] | paquets de l'éditeur, deb, rpm | ➖ | ➖ | ✅ |
 
 ## Proxy, cache & répartition de charge
 

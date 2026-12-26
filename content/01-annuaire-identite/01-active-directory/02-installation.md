@@ -82,6 +82,14 @@ Install-ADDSForest `
 
 Gestionnaire de serveur → Ajouter des rôles → **Services AD DS** → drapeau de notification → **Promouvoir ce serveur en contrôleur de domaine** → *Ajouter une nouvelle forêt*. L'assistant affiche à la fin le script PowerShell équivalent (bouton *Afficher le script*).
 
+![Cocher « Active Directory Domain Services » dans la liste des rôles.](_assets/adds-roles.png "Cocher « Active Directory Domain Services » dans la liste des rôles.")
+
+![Installation terminée : le lien « Promote this server to a domain controller » lance la promotion.](_assets/adds-promouvoir.png "Installation terminée : le lien « Promote this server to a domain controller » lance la promotion.")
+
+![Choisir « Add a new forest » et saisir le nom du domaine racine.](_assets/adds-nouvelle-foret.png "Choisir « Add a new forest » et saisir le nom du domaine racine.")
+
+![Contrôle des prérequis : les triangles jaunes sont des avertissements, seul un échec bloque l'installation.](_assets/adds-prerequis.png "Contrôle des prérequis : les triangles jaunes sont des avertissements, seul un échec bloque l'installation.")
+
 ## Ajouter un contrôleur de domaine
 
 ```powershell
@@ -167,3 +175,5 @@ w32tm /query /status
 - [ ] Créer le **magasin central** des modèles ADMX — [[05-gpo]]
 - [ ] Renommer/désactiver le compte Administrateur intégré, créer des comptes d'administration nominatifs — [[09-securite-durcissement]]
 - [ ] Déployer Windows LAPS
+
+> Captures d'écran : documentation Windows Server de Microsoft ([MicrosoftDocs/windowsserverdocs](https://github.com/MicrosoftDocs/windowsserverdocs)), licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr), sans modification.

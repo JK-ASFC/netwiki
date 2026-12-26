@@ -46,6 +46,8 @@ Get-DedupStatus -Volume D: | Format-List SavedSpace, OptimizedFilesCount, InPoli
 Get-DedupVolume -Volume D: | Format-List SavingsRate, SavedSpace
 ```
 
+![Activation dans le Gestionnaire de serveur : clic droit sur le volume, « Configure Data Deduplication ».](_assets/dedup-menu.png "Activation dans le Gestionnaire de serveur : clic droit sur le volume, « Configure Data Deduplication ».")
+
 | Tâche | Rôle | Planification par défaut |
 | --- | --- | --- |
 | **Optimisation** | Déduplique les nouveaux fichiers | Toutes les heures en arrière-plan + hebdomadaire |
@@ -82,3 +84,5 @@ Start-DedupJob -Volume D: -Type GarbageCollection -Full       # récupère l'esp
 | Erreurs de corruption (événements Dedup 12xxx) | Défaut du stockage | Tâche de vérification, restauration depuis sauvegarde, contrôler les disques |
 | Performances de lecture dégradées | Fragmentation du magasin, disques lents | SSD/cache, défragmentation planifiée par la fonctionnalité |
 | Journaux | *Microsoft-Windows-Deduplication/Operational* et *Diagnostic* | Envoyer les erreurs à la supervision |
+
+> Captures d'écran : documentation Windows Server de Microsoft ([MicrosoftDocs/windowsserverdocs](https://github.com/MicrosoftDocs/windowsserverdocs)), licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr), sans modification.

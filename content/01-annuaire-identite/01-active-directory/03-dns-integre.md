@@ -101,6 +101,8 @@ Sans nettoyage, les enregistrements dynamiques des postes disparus restent indé
 
 Un enregistrement non rafraîchi depuis *No-Refresh + Refresh* est supprimé au nettoyage suivant.
 
+![Propriétés du serveur DNS, onglet « Advanced » : nettoyage automatique tous les 7 jours.](_assets/dns-nettoyage.png "Propriétés du serveur DNS, onglet « Advanced » : nettoyage automatique tous les 7 jours.")
+
 ```powershell
 # Sur la zone
 Set-DnsServerZoneAging -Name corp.exemple.fr -Aging $true -NoRefreshInterval 7.00:00:00 -RefreshInterval 7.00:00:00
@@ -149,3 +151,5 @@ nslookup -type=SRV _gc._tcp.corp.exemple.fr
 Test-DnsServer -IPAddress 10.0.10.11 -ZoneName corp.exemple.fr
 Clear-DnsServerCache -Force ; Clear-DnsClientCache
 ```
+
+> Captures d'écran : documentation Windows Server de Microsoft ([MicrosoftDocs/windowsserverdocs](https://github.com/MicrosoftDocs/windowsserverdocs)), licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr), sans modification.

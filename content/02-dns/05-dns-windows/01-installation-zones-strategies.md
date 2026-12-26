@@ -19,6 +19,8 @@ Restart-Service DNS
 
 Console : `dnsmgmt.msc`. Fichiers des zones non intégrées : `C:\Windows\System32\dns\`.
 
+![La console DNS ouverte depuis le menu « Tools » du Gestionnaire de serveur.](_assets/dns-console.png "La console DNS ouverte depuis le menu « Tools » du Gestionnaire de serveur.")
+
 ## Types de zones
 
 | Type | Stockage | Usage |
@@ -103,3 +105,5 @@ Get-DnsServerResponseRateLimiting
 À activer sur les serveurs **autoritaires exposés** (atténue l'amplification et les attaques par réflexion).
 
 Suite : [[02-dnssec-securite-depannage|DNSSEC, sécurité, journaux et dépannage]].
+
+> Captures d'écran : documentation Windows Server de Microsoft ([MicrosoftDocs/windowsserverdocs](https://github.com/MicrosoftDocs/windowsserverdocs)), licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr), sans modification.

@@ -136,6 +136,10 @@
 - Pritunl (community) | Serveur VPN | Linux
 - IPsec-tools | VPN IPsec | BSD, Linux
 - Mullvad VPN app | Client VPN (composants open source) | Windows, Linux, macOS
+- dnscrypt-proxy | Proxy DNS chiffré | Windows, Linux, macOS
+- octoDNS | Zones DNS dans des fichiers YAML | Linux, macOS
+- DNSControl | Zones DNS dans un fichier JavaScript | Windows, Linux, macOS
+- ddclient | Client DNS dynamique | Linux
 
 4. PROXY, REVERSE PROXY, LOAD BALANCING ET PASSERELLES
 ------------------------------------------------------
@@ -225,6 +229,10 @@
 - Earthly | Build reproductibles | Windows, Linux, macOS
 - Task | Task runner | Windows, Linux, macOS
 - Just | Task runner | Windows, Linux, macOS
+- FrankenPHP | Serveur d'applications PHP | Windows, Linux, macOS
+- RoadRunner | Serveur d'applications PHP | Windows, Linux, macOS
+- Angie | Serveur web dérivé de Nginx | Linux
+- Anubis | Filtre contre les robots aspirateurs | Linux
 
 6. BASES DE DONNEES SQL ET NOSQL
 --------------------------------
