@@ -36,6 +36,14 @@ Image d'installation (ZFS recommandé). Menu console : affectation des interface
 | *System → High Availability* | CARP, pfsync, synchronisation de configuration |
 | *System → Firmware → Plugins* | Plugins |
 
+![Création d'un alias : nom, type « Host(s) » et contenu.](_assets/opnsense-alias.png "Création d'un alias : nom, type « Host(s) » et contenu.")
+
+![La page « Firewall: Rules [new] » : choisir l'interface, puis « Apply » après chaque changement.](_assets/opnsense-regles.png "La page « Firewall: Rules [new] » : choisir l'interface, puis « Apply » après chaque changement.")
+
+![Une règle d'entrée sur le WAN : seul le port 1194/UDP d'OpenVPN est ouvert.](_assets/opnsense-regle-wan.png "Une règle d'entrée sur le WAN : seul le port 1194/UDP d'OpenVPN est ouvert.")
+
+![« System → Firmware » : version installée, miroir et recherche de mises à jour.](_assets/opnsense-firmware.png "« System → Firmware » : version installée, miroir et recherche de mises à jour.")
+
 ## Plugins utiles
 
 | Plugin | Usage |
@@ -77,3 +85,52 @@ Collection Ansible et fournisseurs Terraform communautaires reposent sur l'API.
 | Règle sans effet | Règle flottante prioritaire, mauvaise interface ou direction | *Live View* : identifiant de la règle appliquée |
 | Plugin incompatible après mise à jour | Version majeure | Mettre à jour les plugins, notes de version |
 | Interface web inaccessible | Interfaces d'écoute restreintes | Console : réinitialiser, ou modifier depuis le LAN |
+
+## Crédits des captures
+
+Captures d'écran tirées de la documentation officielle ([opnsense/docs](https://github.com/opnsense/docs)), sans modification, sous cette licence :
+
+```text
+Copyright (c) Deciso B.V.
+Copyright (c) 2017-2018 Franco Fichtner
+Copyright (c) 2017-2018 Fabian Franz
+Copyright (c) 2017-2018 David Harrigan
+Copyright (c) 2017-2018 Michael Muenz
+Copyright (c) 2015-2018 Ad Schellevis
+Copyright (c) 2015-2018 Jos Schellevis
+Copyright (c) 2017-2018 Shawn Webb
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are
+met:
+
+1. Redistributions of source code must retain the above copyright
+notice, this list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright
+notice, this list of conditions and the following disclaimer in the
+documentation and/or other materials provided with the distribution.
+
+THIS DOCUMENTATION IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+IN NO EVENT SHALL THE OPNSENSE DOCUMENTATION PROJECT BE LIABLE FOR ANY DIRECT,
+INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING,
+BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
+LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE
+OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS DOCUMENTATION, EVEN IF
+ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+# Pictures
+Some pictures are licensed under the Creative Commons Zero (CC0) license:
+
+https://creativecommons.org/publicdomain/zero/1.0/
+
+# Logos
+Logos may be subject to additional copyrights, property
+rights, trademarks etc. and may require the consent of a third party or the
+license of these rights. Deciso B.V. does not represent or make any warranties
+that it owns or licenses any of the mentioned, nor does it grant them.
+```

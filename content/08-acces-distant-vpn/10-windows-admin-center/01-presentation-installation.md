@@ -33,6 +33,10 @@ flowchart LR
 
 La **version modernisée** (2024–2025) repose sur .NET récent, améliore les performances et se configure avec le module PowerShell `Microsoft.WindowsAdminCenter.Configuration` (port, certificat, mode d'authentification). Utilisez un **certificat** délivré par l'AC interne au nom de la passerelle (`wac.corp.exemple.fr`), pas le certificat autosigné (valable 60 jours en mode test).
 
+![Choix du certificat à l'installation : le certificat autosigné expire au bout de 60 jours.](_assets/wac-certificat.png "Choix du certificat à l'installation : le certificat autosigné expire au bout de 60 jours.")
+
+![Vue d'ensemble d'un serveur dans Windows Admin Center, avec les outils à gauche.](_assets/wac-apercu.png "Vue d'ensemble d'un serveur dans Windows Admin Center, avec les outils à gauche.")
+
 ## Accès et authentification
 
 | Niveau | Contrôle |
@@ -71,3 +75,5 @@ Get-ADComputer -Filter * -SearchBase "OU=Serveurs,DC=corp,DC=exemple,DC=fr" | Se
 | Outils manquants pour un serveur | Rôle ou module absent sur la cible, extension non installée | Installer la fonctionnalité / l'extension |
 | Lenteur | Passerelle sous-dimensionnée, nombreuses connexions | 4 vCPU / 8 Go pour un usage d'équipe, version modernisée |
 | Journaux | *Journaux des applications et des services → Microsoft-ServerManagementExperience* ; dossier de journaux de la passerelle | Analyse des erreurs PowerShell renvoyées |
+
+> Captures d'écran : documentation Windows Server de Microsoft ([MicrosoftDocs/windowsserverdocs](https://github.com/MicrosoftDocs/windowsserverdocs)), licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr), sans modification.

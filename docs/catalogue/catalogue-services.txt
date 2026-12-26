@@ -84,6 +84,12 @@
 -  realmd | Jointure de domaines | Linux
 - Samba AD DC | Contrôleur de domaine | Linux
 - gopass | Gestionnaire de secrets CLI | Windows, Linux, macOS
+- LLDAP | Annuaire LDAP léger | Linux
+- GLAuth | Annuaire LDAP léger | Windows, Linux, macOS
+- Pocket ID | OIDC par passkey | Linux, macOS
+- Tinyauth | Page de connexion devant les applications | Linux
+- Pomerium | Proxy d'accès selon l'identité | Linux, macOS
+- midPoint | Gouvernance des identités | Windows, Linux
 
 3. DNS, DHCP, IPAM ET SERVICES RESEAU
 -------------------------------------
@@ -136,6 +142,10 @@
 - Pritunl (community) | Serveur VPN | Linux
 - IPsec-tools | VPN IPsec | BSD, Linux
 - Mullvad VPN app | Client VPN (composants open source) | Windows, Linux, macOS
+- dnscrypt-proxy | Proxy DNS chiffré | Windows, Linux, macOS
+- octoDNS | Zones DNS dans des fichiers YAML | Linux, macOS
+- DNSControl | Zones DNS dans un fichier JavaScript | Windows, Linux, macOS
+- ddclient | Client DNS dynamique | Linux
 
 4. PROXY, REVERSE PROXY, LOAD BALANCING ET PASSERELLES
 ------------------------------------------------------
@@ -225,6 +235,10 @@
 - Earthly | Build reproductibles | Windows, Linux, macOS
 - Task | Task runner | Windows, Linux, macOS
 - Just | Task runner | Windows, Linux, macOS
+- FrankenPHP | Serveur d'applications PHP | Windows, Linux, macOS
+- RoadRunner | Serveur d'applications PHP | Windows, Linux, macOS
+- Angie | Serveur web dérivé de Nginx | Linux
+- Anubis | Filtre contre les robots aspirateurs | Linux
 
 6. BASES DE DONNEES SQL ET NOSQL
 --------------------------------
@@ -815,6 +829,12 @@
 - Siege | Tests HTTP | Windows, Linux, macOS
 - OWASP Juice Shop | Application de test sécurité | Windows, Linux, macOS
 - WebGoat | Application de test sécurité | Windows, Linux, macOS
+- Lefthook | Hooks Git partagés | Windows, Linux, macOS
+- Bazel | Construction de projets | Windows, Linux, macOS
+- GoReleaser | Publication de logiciels | Windows, Linux, macOS
+- Unleash | Interrupteurs de fonctions | Linux, Windows, macOS via conteneur
+- Weblate | Traduction collaborative | Linux, Windows, macOS via conteneur
+- Backstage | Portail développeurs | Linux, macOS
 
 15. SERVICES WINDOWS, GESTION PARC ET OUTILS D'ADMINISTRATION
 -------------------------------------------------------------
@@ -1237,6 +1257,12 @@
 - OpenDaylight | Contrôleur SDN | Linux
 - ONOS | Contrôleur SDN | Linux
 - Ryu SDN Framework | Contrôleur SDN | Windows, Linux, macOS
+- OpenZiti | Réseau à confiance nulle | Windows, Linux, macOS
+- Tinc | VPN maillé | Linux
+- Sunshine | Diffusion de bureau et de jeux | Windows, Linux, macOS
+- Moonlight | Client de diffusion | Windows, Linux, macOS
+- JumpServer | Bastion d'administration | Linux
+- ShellHub | Passerelle SSH pour appareils | Linux
 
 23. GESTION MATERIEL, INVENTAIRE, IMPRESSION ET SERVICES DIVERS
 ---------------------------------------------------------------

@@ -1,0 +1,1 @@
+{ "title": "Bazel", "icon": "blocks", "color": "#43a047", "description": "Construire et tester de gros projets en plusieurs langages : règles, dépendances, cache et versions." }

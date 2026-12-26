@@ -74,6 +74,8 @@ Get-SmbMultichannelConnection
 
 **Windows Server 2025** et Windows 11 24H2 exigent par défaut la **signature SMB** (client et serveur) et bloquent l'invité non authentifié ; mesurez l'impact sur les anciens NAS et copieurs avant de généraliser.
 
+![Assistant de suppression : la fonctionnalité « SMB 1.0/CIFS File Sharing Support » doit être absente.](_assets/smb1-retirer.png "Assistant de suppression : la fonctionnalité « SMB 1.0/CIFS File Sharing Support » doit être absente.")
+
 ### SMB sur QUIC
 
 **SMB sur QUIC** (port **443/UDP**, TLS 1.3) permet l'accès aux partages depuis Internet **sans VPN**, avec certificat serveur et authentification Kerberos/NTLM dans le tunnel. Disponible sur toutes les éditions de Windows Server 2025 (auparavant Azure Edition seulement) ; contrôle d'accès client par certificats possible.
@@ -96,3 +98,5 @@ vssadmin list shadows /for=D:
 Les clichés instantanés **ne sont pas une sauvegarde** (même volume, supprimés en premier par un rançongiciel) : voir [[07-windows-server-backup/01-sauvegarde-restauration|sauvegarde Windows Server]] et les solutions de [[01-restic/01-presentation-installation|sauvegarde]].
 
 Suite : [[02-securite-migration-depannage|sécurité, audit, migration et dépannage]].
+
+> Captures d'écran : documentation Windows Server de Microsoft ([MicrosoftDocs/windowsserverdocs](https://github.com/MicrosoftDocs/windowsserverdocs)), licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr), sans modification.
