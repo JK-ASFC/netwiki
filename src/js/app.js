@@ -129,7 +129,7 @@ function renderView({ anchor, terms, repere, surlignage, quiet = false } = {}) {
   } else if (v.type === 'page') {
     node = store.pages.get(v.path);
     if (!node) {
-      toast('Cet article n’existe plus', 'error');
+      toast(api.categories?.retirees() ? 'Article absent : supprimé, ou dans une catégorie retirée de cet appareil' : 'Cet article n’existe plus', 'error');
       return actions.navigate({ type: 'home' }, { replace: true, force: true });
     }
     renderPage(view, node, { anchor, terms, repere, surlignage });

@@ -76,6 +76,27 @@ app.whenReady().then(async () => {
     await pause(500);
     verifier('nouvelle version appliquée après accord', await attendre(`${pret} && fetch('./LICENSE.txt').then((r) => r.text()).then((t) => t.includes('nouvelle version de test'))`));
 
+    // Catégories choisies : retirer, garder le choix hors ligne, puis reprendre.
+    const pages = 'window.__netwiki.store.pages.size';
+    const cache = "caches.keys().then((n) => caches.open(n[0])).then((c) => c.keys()).then((l) => l.map((r) => decodeURI(new URL(r.url).pathname)))";
+    const choisir = (garder) => `netwiki.categories.liste().then((l) => netwiki.categories.choisir(l.map((c) => c.id).filter((id) => !(${garder})(id))))`;
+    const total = await js(pages);
+    const deux = "(id) => id === '02-dns' || id === '16-securite'";
+    await js('netwiki.write("05-web/03-nginx/ma-note.md", "---\\ntitle: Ma note\\n---\\n\\nTexte.").then(() => true)');
+    verifier('catégories : le choix est accepté', (await js(choisir(deux))) === true);
+    const garde = await js(cache);
+    verifier('catégories : articles et images retirés du cache', garde.filter((p) => p.includes('/articles/')).sort().join() === '/app/articles/02-dns.json,/app/articles/16-securite.json' && garde.every((p) => !p.includes('/content/05-web/')), garde.filter((p) => p.includes('/articles/')).join(' '));
+    serveur.close();
+    for (const s of connexions) s.destroy();
+    await win.loadURL(url);
+    verifier('catégories : seules celles gardées s’ouvrent hors ligne', await attendre(`!!window.__netwiki && ${pages} > 100 && ${pages} < 1500 && window.__netwiki.store.folders.has('02-dns')`), String(await js(pages).catch(() => '')));
+    verifier('catégories : l’article de l’utilisateur reste visible', await js("window.__netwiki.store.pages.has('05-web/03-nginx/ma-note.md') && !window.__netwiki.store.folders.has('11-bases-de-donnees')"));
+    verifier('catégories : sans connexion, le choix ne change pas', (await js(`${choisir('() => true')}.catch(() => 'refus')`)) === 'refus' && (await js('netwiki.categories.retirees()')) > 10);
+    await new Promise((r) => serveur.listen(port, '127.0.0.1', r));
+    verifier('catégories : tout reprendre', (await js(choisir('() => true'))) === true && (await js(cache)).filter((p) => p.includes('/articles/')).length > 20);
+    await win.loadURL(url);
+    verifier('catégories : le wiki est de nouveau complet', await attendre(`!!window.__netwiki && ${pages} === ${total + 1}`), String(await js(pages).catch(() => '')));
+
     for (const [n, ok, d] of res) console.log(`${ok ? 'ok    ' : 'ÉCHEC '} ${n}${ok || !d ? '' : ' → ' + d}`);
     const ko = res.filter((r) => !r[1]).length;
     console.log(`Version web : ${res.length - ko}/${res.length} tests réussis.`);

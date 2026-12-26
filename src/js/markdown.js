@@ -6,10 +6,13 @@ import hljs from './hl.js';
 import { icon } from './icons.js';
 import { esc, normalize } from './ui.js';
 import { adaptation } from './exemples.js';
-import { actions, state } from './state.js';
+import { actions, api, state } from './state.js';
 import { retourArriere, risques, SHELLS } from './commandes.js';
 import { remplacerValeurs } from './valeurs.js';
 import { resolveRelative, resolveWikiLink, store } from './store.js';
+
+/** Infobulle d'un lien sans cible : sur mobile, l'article peut être dans une catégorie retirée de l'appareil. */
+const lienAbsent = () => (api.categories?.retirees() ? 'Page introuvable, ou dans une catégorie retirée de cet appareil' : 'Page introuvable');
 
 /** Bloc de code coloré avec son bouton « Copier ». `adapte` : exemple modifié d'après les paramètres. */
 export function blocCode(text, language = '', title = '', adapte = false) {
@@ -166,7 +169,7 @@ export function renderMarkdown(body, page) {
         if (a.textContent === a.dataset.wikilink) a.textContent = target.title;
       } else {
         a.classList.add('broken');
-        a.title = 'Page introuvable';
+        a.title = lienAbsent();
       }
       return;
     }
@@ -185,7 +188,7 @@ export function renderMarkdown(body, page) {
         if (hash) a.dataset.anchor = hash;
       } else {
         a.classList.add('broken');
-        a.title = 'Page introuvable';
+        a.title = lienAbsent();
       }
     }
     a.removeAttribute('href');

@@ -759,3 +759,9 @@ abbr.sigle:focus-visible {
     vertical-align: -0.6mm;
   }
 }
+
+/* Choix des catégories gardées sur l'appareil */
+.cat-tete { margin: 12px 0 6px; font-size: 13px; }
+.cat-ligne { display: flex; align-items: center; gap: 10px; padding: 9px 4px; border-top: 1px solid var(--border); font-size: 14px; cursor: pointer; }
+.cat-ligne input { width: 18px; height: 18px; flex: none; accent-color: var(--accent); }
+.cat-ligne small { color: var(--text-faint); white-space: nowrap; }
