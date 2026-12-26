@@ -4,7 +4,7 @@ Généré par `node scripts/catalogue.mjs` à partir de [catalogue-services.txt]
 
 | Total | Déjà dans le wiki | Nouvelles fiches | Fiches améliorées | Reste à faire |
 | --- | --- | --- | --- | --- |
-| 1331 | 191 (14 %) | 1136 | 4 | 0 (0 %) |
+| 1337 | 191 (14 %) | 1142 | 4 | 0 (0 %) |
 
 Méthode de rédaction : [METHODE.md](METHODE.md).
 
@@ -1231,7 +1231,7 @@ Méthode de rédaction : [METHODE.md](METHODE.md).
 | 4get | Métamoteur recherche | Windows, Linux, macOS | 🆕 fait (lot 142) | `12-recherche-messages/13-metamoteurs` |
 | LibreX | Métamoteur recherche | Linux | 🆕 fait (lot 142) | `12-recherche-messages/13-metamoteurs` |
 
-## 22. RESEAU, ACCES DISTANT, TRANSFERT ET OUTILS DIAGNOSTIC — 50/50
+## 22. RESEAU, ACCES DISTANT, TRANSFERT ET OUTILS DIAGNOSTIC — 56/56
 
 | Service | Rôle | Plateformes | État | Fiche / cible |
 | --- | --- | --- | --- | --- |
@@ -1285,6 +1285,12 @@ Méthode de rédaction : [METHODE.md](METHODE.md).
 | OpenDaylight | Contrôleur SDN | Linux | 🆕 fait (lot 149) | `21-outils/20-controleurs-sdn` |
 | ONOS | Contrôleur SDN | Linux | 🆕 fait (lot 149) | `21-outils/20-controleurs-sdn` |
 | Ryu SDN Framework | Contrôleur SDN | Windows, Linux, macOS | 🆕 fait (lot 149) | `21-outils/20-controleurs-sdn` |
+| OpenZiti | Réseau à confiance nulle | Windows, Linux, macOS | 🆕 fait (lot 202) | `08-acces-distant-vpn/15-openziti` |
+| Tinc | VPN maillé | Linux | 🆕 fait (lot 202) | `08-acces-distant-vpn/16-tinc` |
+| Sunshine | Diffusion de bureau et de jeux | Windows, Linux, macOS | 🆕 fait (lot 202) | `08-acces-distant-vpn/17-sunshine-moonlight` |
+| Moonlight | Client de diffusion | Windows, Linux, macOS | 🆕 fait (lot 202) | `08-acces-distant-vpn/17-sunshine-moonlight` |
+| JumpServer | Bastion d'administration | Linux | 🆕 fait (lot 202) | `08-acces-distant-vpn/18-jumpserver` |
+| ShellHub | Passerelle SSH pour appareils | Linux | 🆕 fait (lot 202) | `08-acces-distant-vpn/19-shellhub` |
 
 ## 23. GESTION MATERIEL, INVENTAIRE, IMPRESSION ET SERVICES DIVERS — 41/41
 

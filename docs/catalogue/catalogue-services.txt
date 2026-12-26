@@ -1231,6 +1231,12 @@
 - OpenDaylight | Contrôleur SDN | Linux
 - ONOS | Contrôleur SDN | Linux
 - Ryu SDN Framework | Contrôleur SDN | Windows, Linux, macOS
+- OpenZiti | Réseau à confiance nulle | Windows, Linux, macOS
+- Tinc | VPN maillé | Linux
+- Sunshine | Diffusion de bureau et de jeux | Windows, Linux, macOS
+- Moonlight | Client de diffusion | Windows, Linux, macOS
+- JumpServer | Bastion d'administration | Linux
+- ShellHub | Passerelle SSH pour appareils | Linux
 
 23. GESTION MATERIEL, INVENTAIRE, IMPRESSION ET SERVICES DIVERS
 ---------------------------------------------------------------

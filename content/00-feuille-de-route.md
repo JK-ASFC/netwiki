@@ -209,6 +209,7 @@ NetWiki documente progressivement les services listés ci-dessous. Un même logi
 | 193 | Catalogue — Wi-Fi et homme du milieu : Kismet (WIDS) ; Ettercap, Bettercap, MITMf, Aircrack-ng traités sous l'angle de la défense — fin du catalogue | ✅ |
 | 195 | Hors catalogue initial — proxy et tunnels : frp, rathole, Cloudflare Tunnel, zrok, Pangolin, sslh, stunnel, BunkerWeb | ✅ |
 | 196 | Hors catalogue initial — supervision : Beszel, Scrutiny, Dozzle, Perses, OpenCost, Cacti | ✅ |
+| 202 | Hors catalogue initial — accès distant : OpenZiti, Tinc, Sunshine et Moonlight, JumpServer, ShellHub | ✅ |
 
 ## Annuaire, identité & secrets
 
@@ -301,6 +302,9 @@ NetWiki documente progressivement les services listés ci-dessous. Un même logi
 | [[10-windows-admin-center/01-presentation-installation\|Windows Admin Center]], [[09-winrm/01-presentation-configuration\|WinRM]] | ➖ | WindowsAdminCenter, WinRM | ➖ | ✅ |
 | Serveur Telnet | ➖ | non disponible sur les versions modernes (remplacé par OpenSSH) | ➖ | ➖ |
 | [[14-dropbear-tinyssh/01-dropbear-tinyssh\|Dropbear, TinySSH]] | dropbear-bin, dropbear-initramfs, tinysshd | ➖ | ➖ | ✅ |
+| [[08-acces-distant-vpn/15-openziti/01-openziti\|OpenZiti]], [[08-acces-distant-vpn/16-tinc/01-tinc\|Tinc]] | paquets de l'éditeur, tinc | client OpenZiti | client OpenZiti | ✅ |
+| [[08-acces-distant-vpn/17-sunshine-moonlight/01-sunshine-moonlight\|Sunshine, Moonlight]] | deb, Flatpak, Snap | installateur | archives | ✅ |
+| [[08-acces-distant-vpn/18-jumpserver/01-jumpserver\|JumpServer]], [[08-acces-distant-vpn/19-shellhub/01-shellhub\|ShellHub]] | Docker | ➖ | ➖ | ✅ |
 
 ## Fichiers, partage & stockage
 
