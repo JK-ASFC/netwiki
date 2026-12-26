@@ -1,6 +1,6 @@
 # Captures d'écran à ajouter
 
-456 capture(s) attendue(s) dans 125 fiche(s). Déposez chaque image au chemin indiqué, puis lancez `node scripts/captures.mjs --appliquer`.
+461 capture(s) attendue(s) dans 129 fiche(s). Déposez chaque image au chemin indiqué, puis lancez `node scripts/captures.mjs --appliquer`.
 
 ## 01-annuaire-identite/12-389-directory-server
 

@@ -4,7 +4,7 @@ Généré par `node scripts/catalogue.mjs` à partir de [catalogue-services.txt]
 
 | Total | Déjà dans le wiki | Nouvelles fiches | Fiches améliorées | Reste à faire |
 | --- | --- | --- | --- | --- |
-| 1319 | 191 (14 %) | 1124 | 4 | 0 (0 %) |
+| 1331 | 191 (14 %) | 1136 | 4 | 0 (0 %) |
 
 Méthode de rédaction : [METHODE.md](METHODE.md).
 
@@ -64,7 +64,7 @@ Méthode de rédaction : [METHODE.md](METHODE.md).
 | DietPi | Distribution légère | Linux, SBC | 🆕 fait (lot 49) | `24-systemes-exploitation/10-raspberry-pi-os-dietpi` |
 | Raspberry Pi OS | Distribution Linux | Raspberry Pi | 🆕 fait (lot 49) | `24-systemes-exploitation/10-raspberry-pi-os-dietpi` |
 
-## 2. ANNUAIRE, IDENTITE, AUTHENTIFICATION ET SSO — 30/30
+## 2. ANNUAIRE, IDENTITE, AUTHENTIFICATION ET SSO — 36/36
 
 | Service | Rôle | Plateformes | État | Fiche / cible |
 | --- | --- | --- | --- | --- |
@@ -98,6 +98,12 @@ Méthode de rédaction : [METHODE.md](METHODE.md).
 | realmd | Jointure de domaines | Linux | 🆕 fait (lot 50) | `01-annuaire-identite/20-sssd-realmd` |
 | Samba AD DC | Contrôleur de domaine | Linux | ✅ existant | `09-fichiers-partage/01-samba` |
 | gopass | Gestionnaire de secrets CLI | Windows, Linux, macOS | 🆕 fait (lot 50) | `01-annuaire-identite/21-gopass` |
+| LLDAP | Annuaire LDAP léger | Linux | 🆕 fait (lot 197) | `01-annuaire-identite/22-lldap-glauth` |
+| GLAuth | Annuaire LDAP léger | Windows, Linux, macOS | 🆕 fait (lot 197) | `01-annuaire-identite/22-lldap-glauth` |
+| Pocket ID | OIDC par passkey | Linux, macOS | 🆕 fait (lot 197) | `01-annuaire-identite/23-pocket-id` |
+| Tinyauth | Page de connexion devant les applications | Linux | 🆕 fait (lot 197) | `01-annuaire-identite/18-oauth2-proxy-dex` |
+| Pomerium | Proxy d'accès selon l'identité | Linux, macOS | 🆕 fait (lot 197) | `01-annuaire-identite/24-pomerium` |
+| midPoint | Gouvernance des identités | Windows, Linux | 🆕 fait (lot 197) | `01-annuaire-identite/25-midpoint` |
 
 ## 3. DNS, DHCP, IPAM ET SERVICES RESEAU — 49/49
 

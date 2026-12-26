@@ -1,0 +1,1 @@
+{ "title": "Pocket ID", "icon": "fingerprint", "color": "#e8590c", "description": "Fournisseur OpenID Connect sans mot de passe : connexion par passkey, clients OIDC, groupes et synchronisation LDAP." }

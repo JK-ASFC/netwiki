@@ -84,6 +84,12 @@
 -  realmd | Jointure de domaines | Linux
 - Samba AD DC | Contrôleur de domaine | Linux
 - gopass | Gestionnaire de secrets CLI | Windows, Linux, macOS
+- LLDAP | Annuaire LDAP léger | Linux
+- GLAuth | Annuaire LDAP léger | Windows, Linux, macOS
+- Pocket ID | OIDC par passkey | Linux, macOS
+- Tinyauth | Page de connexion devant les applications | Linux
+- Pomerium | Proxy d'accès selon l'identité | Linux, macOS
+- midPoint | Gouvernance des identités | Windows, Linux
 
 3. DNS, DHCP, IPAM ET SERVICES RESEAU
 -------------------------------------

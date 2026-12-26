@@ -1,0 +1,1 @@
+{ "title": "Pomerium", "icon": "shield-check", "color": "#6741d9", "description": "Proxy d'accès selon l'identité : routes HTTP et TCP, politiques PPL, connexion par un fournisseur OIDC." }

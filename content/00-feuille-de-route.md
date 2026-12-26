@@ -208,6 +208,7 @@ NetWiki documente progressivement les services listés ci-dessous. Un même logi
 | 192 | Catalogue — diagnostic L2/L3 : traceroute, fping, arp-scan, arping | ✅ |
 | 193 | Catalogue — Wi-Fi et homme du milieu : Kismet (WIDS) ; Ettercap, Bettercap, MITMf, Aircrack-ng traités sous l'angle de la défense — fin du catalogue | ✅ |
 | 195 | Hors catalogue initial — proxy et tunnels : frp, rathole, Cloudflare Tunnel, zrok, Pangolin, sslh, stunnel, BunkerWeb | ✅ |
+| 197 | Hors catalogue initial — identité : LLDAP, GLAuth, Pocket ID, Tinyauth, Pomerium, midPoint | ✅ |
 
 ## Annuaire, identité & secrets
 
@@ -225,6 +226,12 @@ NetWiki documente progressivement les services listés ci-dessous. Un même logi
 | [[06-authelia/01-presentation-configuration\|Authelia]] | authelia | ➖ | authelia | ✅ |
 | [[07-vault/01-presentation-installation\|HashiCorp Vault]] | vault | ➖ | vault | ✅ |
 | [[08-vaultwarden/01-presentation-installation\|Vaultwarden]] | ➖ | ➖ | vaultwarden | ✅ |
+| [[22-lldap-glauth/01-lldap\|LLDAP]] | lldap, Docker | ➖ | ➖ | ✅ |
+| [[22-lldap-glauth/02-glauth\|GLAuth]] | glauth, Docker | glauth | glauth | ✅ |
+| [[23-pocket-id/01-presentation-installation\|Pocket ID]] | pocket-id, Docker | ➖ | pocket-id | ✅ |
+| [[18-oauth2-proxy-dex/03-tinyauth\|Tinyauth]] | tinyauth, Docker | ➖ | ➖ | ✅ |
+| [[24-pomerium/01-presentation-installation\|Pomerium]] | pomerium | ➖ | pomerium | ✅ |
+| [[25-midpoint/01-presentation-installation\|midPoint]] | midpoint, Docker | midpoint | ➖ | ✅ |
 
 ## DNS
 
