@@ -368,6 +368,10 @@
 - Plakar | Sauvegarde dédupliquée et chiffrée | Windows, Linux, macOS
 - Backrest | Interface web de sauvegarde restic | Windows, Linux, macOS, FreeBSD
 - Vorta | Interface de sauvegarde BorgBackup | Linux, macOS
+- Copyparty | Serveur de fichiers web en Python | Windows, Linux, macOS
+- PairDrop | Partage entre appareils par navigateur | Windows, Linux, macOS via conteneur ou Node.js
+- RustFS | Stockage objet compatible S3 | Linux, Windows, macOS
+- PhotoPrism | Photothèque auto-hébergée | Linux, Windows et macOS via conteneur
 
 8. CONTENEURS, ORCHESTRATION ET PLATEFORMES CLOUD-NATIVE
 --------------------------------------------------------
@@ -432,6 +436,12 @@
 - Kompose | Conversion Compose/Kubernetes | Windows, Linux, macOS
 - Packer | Création images machines | Windows, Linux, macOS
 - Vagrant | Environnements reproductibles | Windows, Linux, macOS
+- Linkerd | Maillage de services | Linux via Kubernetes
+- vCluster | Clusters Kubernetes virtuels | Linux via Kubernetes
+- Karpenter | Ajout automatique de noeuds | Linux via Kubernetes
+- Kured | Redémarrage des noeuds | Linux via Kubernetes
+- Apptainer | Conteneurs pour le calcul | Linux
+- Lazydocker | Docker dans le terminal | Windows, Linux, macOS
 
 9. SUPERVISION, METRIQUES, LOGS ET OBSERVABILITE
 ------------------------------------------------
@@ -572,6 +582,8 @@
 - Lynis Enterprise alternatives | Audit système (catégorie) | Linux
 - OpenEDR | EDR open source | Windows, Linux
 - XCP-ng Xen Orchestra (community) | Gestion hyperviseur | Linux, Windows, macOS via navigateur
+- VeraCrypt | Chiffrement de volumes | Windows, Linux, macOS
+- Cryptomator | Coffres chiffrés pour le cloud | Windows, Linux, macOS, Android, iOS
 
 11. AUTOMATISATION, CONFIGURATION ET INFRASTRUCTURE AS CODE
 -----------------------------------------------------------
