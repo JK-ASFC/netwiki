@@ -5,7 +5,7 @@ tags: [aide-mémoire, docker, docker compose, conteneurs, images, volumes]
 icon: terminal
 ---
 
-Référence rapide ; les explications sont dans [[01-presentation-installation|Docker]].
+Référence rapide ; les explications sont dans [[01-presentation-installation|Docker]] et [[06-lazydocker|Lazydocker]].
 
 ## Conteneurs
 
@@ -215,4 +215,12 @@ docker plugin install vieux/sshfs ; docker plugin ls ; docker plugin disable ID
 export DOCKER_CONTENT_TRUST=1                        # exiger des images signées (pull/run/push)
 docker trust sign reg/app:1 ; docker trust inspect --pretty reg/app:1
 docker manifest create reg/app:1 reg/app:1-amd64 reg/app:1-arm64 && docker manifest push reg/app:1
+```
+
+## Lazydocker
+
+```bash
+lazydocker                                           # tout voir dans le terminal (x : liste des touches)
+lazydocker --file compose.prod.yaml --project boutique
+lazydocker --config                                  # réglages par défaut
 ```

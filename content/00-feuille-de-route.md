@@ -210,6 +210,7 @@ NetWiki documente progressivement les services listés ci-dessous. Un même logi
 | 195 | Hors catalogue initial — proxy et tunnels : frp, rathole, Cloudflare Tunnel, zrok, Pangolin, sslh, stunnel, BunkerWeb | ✅ |
 | 196 | Hors catalogue initial — supervision : Beszel, Scrutiny, Dozzle, Perses, OpenCost, Cacti | ✅ |
 | 198 | Hors catalogue initial — fichiers et chiffrement : Copyparty, PairDrop, RustFS, PhotoPrism, VeraCrypt, Cryptomator | ✅ |
+| 200 | Hors catalogue initial — conteneurs : Linkerd, vCluster, Karpenter, Kured, Apptainer, Lazydocker | ✅ |
 | 197 | Hors catalogue initial — identité : LLDAP, GLAuth, Pocket ID, Tinyauth, Pomerium, midPoint | ✅ |
 | 201 | Hors catalogue initial — DevOps : Lefthook, Bazel, GoReleaser, Unleash, Weblate, Backstage | ✅ |
 | 203 | Hors catalogue initial — web et DNS : FrankenPHP, Angie, Anubis, RoadRunner, dnscrypt-proxy, octoDNS, DNSControl, ddclient | ✅ |
@@ -413,6 +414,11 @@ NetWiki documente progressivement les services listés ci-dessous. Un même logi
 | [[10-conteneurs-windows/01-presentation-installation\|Conteneurs Windows]] | ➖ | Containers | ➖ | ✅ |
 | [[09-hyper-v/01-presentation-installation\|Hyper-V (+ module PowerShell)]] | ➖ | Hyper-V, Hyper-V-PowerShell | ➖ | ✅ |
 | [[11-proxmox-ve/01-presentation-installation\|Proxmox VE]], [[12-virtualbox/01-installation-utilisation\|VirtualBox]], [[13-vmware-workstation/01-installation-utilisation\|VMware Workstation]] | Proxmox VE, VirtualBox, Workstation | VirtualBox, VMware Workstation | VirtualBox, VMware Fusion | ✅ |
+| [[43-linkerd/01-linkerd\|Linkerd]] | cluster Kubernetes | linkerd (client) | linkerd (client) | ✅ |
+| [[44-vcluster/01-vcluster\|vCluster]] | cluster Kubernetes | vcluster (client) | vcluster (client) | ✅ |
+| [[45-karpenter-kured/01-karpenter\|Karpenter]], [[45-karpenter-kured/02-kured\|Kured]] | cluster Kubernetes | ➖ | ➖ | ✅ |
+| [[46-apptainer/01-apptainer\|Apptainer]] | apptainer | ➖ | ➖ | ✅ |
+| [[01-docker/06-lazydocker\|Lazydocker]] | lazydocker | lazydocker | lazydocker | ✅ |
 
 ## DevOps & forges
 

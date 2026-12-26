@@ -391,7 +391,7 @@ Méthode de rédaction : [METHODE.md](METHODE.md).
 | RustFS | Stockage objet compatible S3 | Linux, Windows, macOS | 🆕 fait (lot 198) | `09-fichiers-partage/32-stockage-objet` |
 | PhotoPrism | Photothèque auto-hébergée | Linux, Windows et macOS via conteneur | 🆕 fait (lot 198) | `09-fichiers-partage/39-photoprism` |
 
-## 8. CONTENEURS, ORCHESTRATION ET PLATEFORMES CLOUD-NATIVE — 61/61
+## 8. CONTENEURS, ORCHESTRATION ET PLATEFORMES CLOUD-NATIVE — 67/67
 
 | Service | Rôle | Plateformes | État | Fiche / cible |
 | --- | --- | --- | --- | --- |
@@ -456,6 +456,12 @@ Méthode de rédaction : [METHODE.md](METHODE.md).
 | Kompose | Conversion Compose/Kubernetes | Windows, Linux, macOS | 🆕 fait (lot 58) | `13-conteneurs/41-outils-images` |
 | Packer | Création images machines | Windows, Linux, macOS | 🆕 fait (lot 58) | `13-conteneurs/42-packer-vagrant` |
 | Vagrant | Environnements reproductibles | Windows, Linux, macOS | 🆕 fait (lot 58) | `13-conteneurs/42-packer-vagrant` |
+| Linkerd | Maillage de services | Linux via Kubernetes | 🆕 fait (lot 200) | `13-conteneurs/43-linkerd` |
+| vCluster | Clusters Kubernetes virtuels | Linux via Kubernetes | 🆕 fait (lot 200) | `13-conteneurs/44-vcluster` |
+| Karpenter | Ajout automatique de noeuds | Linux via Kubernetes | 🆕 fait (lot 200) | `13-conteneurs/45-karpenter-kured` |
+| Kured | Redémarrage des noeuds | Linux via Kubernetes | 🆕 fait (lot 200) | `13-conteneurs/45-karpenter-kured` |
+| Apptainer | Conteneurs pour le calcul | Linux | 🆕 fait (lot 200) | `13-conteneurs/46-apptainer` |
+| Lazydocker | Docker dans le terminal | Windows, Linux, macOS | 🆕 fait (lot 200) | `13-conteneurs/01-docker` |
 
 ## 9. SUPERVISION, METRIQUES, LOGS ET OBSERVABILITE — 70/70
 

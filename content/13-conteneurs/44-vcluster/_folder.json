@@ -1,0 +1,1 @@
+{ "title": "vCluster", "icon": "boxes", "color": "#f97316", "description": "Des clusters Kubernetes virtuels dans un cluster existant : création, isolation, instantanés, mise à niveau." }

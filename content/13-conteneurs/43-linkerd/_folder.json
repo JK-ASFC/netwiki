@@ -1,0 +1,1 @@
+{ "title": "Linkerd", "icon": "waypoints", "color": "#2beda7", "description": "Maillage de services léger pour Kubernetes : chiffrement mTLS automatique entre pods, mesures par service, certificats et mises à jour." }
