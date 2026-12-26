@@ -210,6 +210,7 @@ NetWiki documente progressivement les services listés ci-dessous. Un même logi
 | 195 | Hors catalogue initial — proxy et tunnels : frp, rathole, Cloudflare Tunnel, zrok, Pangolin, sslh, stunnel, BunkerWeb | ✅ |
 | 196 | Hors catalogue initial — supervision : Beszel, Scrutiny, Dozzle, Perses, OpenCost, Cacti | ✅ |
 | 199 | Hors catalogue initial — bases de données : phpMyAdmin, Adminer, CloudBeaver, Flyway, Liquibase, rqlite | ✅ |
+| 197 | Hors catalogue initial — identité : LLDAP, GLAuth, Pocket ID, Tinyauth, Pomerium, midPoint | ✅ |
 | 201 | Hors catalogue initial — DevOps : Lefthook, Bazel, GoReleaser, Unleash, Weblate, Backstage | ✅ |
 | 203 | Hors catalogue initial — web et DNS : FrankenPHP, Angie, Anubis, RoadRunner, dnscrypt-proxy, octoDNS, DNSControl, ddclient | ✅ |
 
@@ -229,6 +230,12 @@ NetWiki documente progressivement les services listés ci-dessous. Un même logi
 | [[06-authelia/01-presentation-configuration\|Authelia]] | authelia | ➖ | authelia | ✅ |
 | [[07-vault/01-presentation-installation\|HashiCorp Vault]] | vault | ➖ | vault | ✅ |
 | [[08-vaultwarden/01-presentation-installation\|Vaultwarden]] | ➖ | ➖ | vaultwarden | ✅ |
+| [[22-lldap-glauth/01-lldap\|LLDAP]] | lldap, Docker | ➖ | ➖ | ✅ |
+| [[22-lldap-glauth/02-glauth\|GLAuth]] | glauth, Docker | glauth | glauth | ✅ |
+| [[23-pocket-id/01-presentation-installation\|Pocket ID]] | pocket-id, Docker | ➖ | pocket-id | ✅ |
+| [[18-oauth2-proxy-dex/03-tinyauth\|Tinyauth]] | tinyauth, Docker | ➖ | ➖ | ✅ |
+| [[24-pomerium/01-presentation-installation\|Pomerium]] | pomerium | ➖ | pomerium | ✅ |
+| [[25-midpoint/01-presentation-installation\|midPoint]] | midpoint, Docker | midpoint | ➖ | ✅ |
 
 ## DNS
 
