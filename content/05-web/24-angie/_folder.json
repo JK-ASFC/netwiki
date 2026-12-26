@@ -1,0 +1,1 @@
+{ "title": "Angie", "icon": "server", "color": "#0f766e", "description": "Serveur web dérivé de Nginx : certificats ACME intégrés, sessions persistantes, API d'état." }
