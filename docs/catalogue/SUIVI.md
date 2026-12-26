@@ -4,7 +4,7 @@ Généré par `node scripts/catalogue.mjs` à partir de [catalogue-services.txt]
 
 | Total | Déjà dans le wiki | Nouvelles fiches | Fiches améliorées | Reste à faire |
 | --- | --- | --- | --- | --- |
-| 1331 | 191 (14 %) | 1136 | 4 | 0 (0 %) |
+| 1337 | 191 (14 %) | 1142 | 4 | 0 (0 %) |
 
 Méthode de rédaction : [METHODE.md](METHODE.md).
 
@@ -246,7 +246,7 @@ Méthode de rédaction : [METHODE.md](METHODE.md).
 | Task | Task runner | Windows, Linux, macOS | 🆕 fait (lot 53) | `30-developpement-api/03-task-just` |
 | Just | Task runner | Windows, Linux, macOS | 🆕 fait (lot 53) | `30-developpement-api/03-task-just` |
 
-## 6. BASES DE DONNEES SQL ET NOSQL — 64/64
+## 6. BASES DE DONNEES SQL ET NOSQL — 70/70
 
 | Service | Rôle | Plateformes | État | Fiche / cible |
 | --- | --- | --- | --- | --- |
@@ -314,6 +314,12 @@ Méthode de rédaction : [METHODE.md](METHODE.md).
 | HSQLDB | Base SQL Java | Windows, Linux, macOS | 🆕 fait (lot 55) | `11-bases-de-donnees/30-bases-java-embarquees` |
 | Derby | Base SQL Java | Windows, Linux, macOS | 🆕 fait (lot 55) | `11-bases-de-donnees/30-bases-java-embarquees` |
 | Realm (community components) | Base embarquée mobile | Windows, macOS, Linux | 🆕 fait (lot 55) | `11-bases-de-donnees/30-bases-java-embarquees` |
+| phpMyAdmin | Administration web MariaDB et MySQL | Linux, Windows, macOS | 🆕 fait (lot 199) | `11-bases-de-donnees/32-administration-web` |
+| Adminer | Administration web de bases | Linux, Windows, macOS | 🆕 fait (lot 199) | `11-bases-de-donnees/32-administration-web` |
+| CloudBeaver | Administration web de bases | Linux, Windows, macOS via conteneur | 🆕 fait (lot 199) | `11-bases-de-donnees/32-administration-web` |
+| Flyway | Migrations de schéma | Windows, Linux, macOS | 🆕 fait (lot 199) | `11-bases-de-donnees/33-migrations-schema` |
+| Liquibase | Migrations de schéma | Windows, Linux, macOS | 🆕 fait (lot 199) | `11-bases-de-donnees/33-migrations-schema` |
+| rqlite | SQLite répliqué | Linux, Windows, macOS | 🆕 fait (lot 199) | `11-bases-de-donnees/12-sql-distribue` |
 
 ## 7. STOCKAGE, NAS, OBJET, FICHIERS ET SAUVEGARDE — 53/53
 

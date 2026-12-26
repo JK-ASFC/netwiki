@@ -292,6 +292,12 @@
 - HSQLDB | Base SQL Java | Windows, Linux, macOS
 - Derby | Base SQL Java | Windows, Linux, macOS
 - Realm (community components) | Base embarquée mobile | Windows, macOS, Linux
+- phpMyAdmin | Administration web MariaDB et MySQL | Linux, Windows, macOS
+- Adminer | Administration web de bases | Linux, Windows, macOS
+- CloudBeaver | Administration web de bases | Linux, Windows, macOS via conteneur
+- Flyway | Migrations de schéma | Windows, Linux, macOS
+- Liquibase | Migrations de schéma | Windows, Linux, macOS
+- rqlite | SQLite répliqué | Linux, Windows, macOS
 
 7. STOCKAGE, NAS, OBJET, FICHIERS ET SAUVEGARDE
 -----------------------------------------------
