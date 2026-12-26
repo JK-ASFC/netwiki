@@ -4,7 +4,7 @@ Généré par `node scripts/catalogue.mjs` à partir de [catalogue-services.txt]
 
 | Total | Déjà dans le wiki | Nouvelles fiches | Fiches améliorées | Reste à faire |
 | --- | --- | --- | --- | --- |
-| 1331 | 191 (14 %) | 1136 | 4 | 0 (0 %) |
+| 1337 | 191 (14 %) | 1142 | 4 | 0 (0 %) |
 
 Méthode de rédaction : [METHODE.md](METHODE.md).
 
@@ -787,7 +787,7 @@ Méthode de rédaction : [METHODE.md](METHODE.md).
 | OCS Inventory NG | Inventaire IT | Windows, Linux, macOS | ✅ existant | `21-outils/06-support-parc/07-ocs-inventory` |
 | FusionInventory | Inventaire IT (ancien) | Windows, Linux | 🆕 fait (lot 76) | `25-web-cms-portails/11-caisse-inventaire` |
 
-## 14. DEVOPS, DEPOTS DE CODE, REGISTRY ET QUALITE — 56/56
+## 14. DEVOPS, DEPOTS DE CODE, REGISTRY ET QUALITE — 62/62
 
 | Service | Rôle | Plateformes | État | Fiche / cible |
 | --- | --- | --- | --- | --- |
@@ -847,6 +847,12 @@ Méthode de rédaction : [METHODE.md](METHODE.md).
 | Siege | Tests HTTP | Windows, Linux, macOS | 🆕 fait (lot 81) | `14-devops/18-tests` |
 | OWASP Juice Shop | Application de test sécurité | Windows, Linux, macOS | 🆕 fait (lot 80) | `14-devops/18-tests` |
 | WebGoat | Application de test sécurité | Windows, Linux, macOS | 🆕 fait (lot 80) | `14-devops/18-tests` |
+| Lefthook | Hooks Git partagés | Windows, Linux, macOS | 🆕 fait (lot 201) | `14-devops/01-git` |
+| Bazel | Construction de projets | Windows, Linux, macOS | 🆕 fait (lot 201) | `14-devops/19-bazel` |
+| GoReleaser | Publication de logiciels | Windows, Linux, macOS | 🆕 fait (lot 201) | `14-devops/20-goreleaser` |
+| Unleash | Interrupteurs de fonctions | Linux, Windows, macOS via conteneur | 🆕 fait (lot 201) | `14-devops/21-unleash` |
+| Weblate | Traduction collaborative | Linux, Windows, macOS via conteneur | 🆕 fait (lot 201) | `14-devops/22-weblate` |
+| Backstage | Portail développeurs | Linux, macOS | 🆕 fait (lot 201) | `14-devops/23-backstage` |
 
 ## 15. SERVICES WINDOWS, GESTION PARC ET OUTILS D'ADMINISTRATION — 41/41
 

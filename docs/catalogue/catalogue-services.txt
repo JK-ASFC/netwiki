@@ -809,6 +809,12 @@
 - Siege | Tests HTTP | Windows, Linux, macOS
 - OWASP Juice Shop | Application de test sécurité | Windows, Linux, macOS
 - WebGoat | Application de test sécurité | Windows, Linux, macOS
+- Lefthook | Hooks Git partagés | Windows, Linux, macOS
+- Bazel | Construction de projets | Windows, Linux, macOS
+- GoReleaser | Publication de logiciels | Windows, Linux, macOS
+- Unleash | Interrupteurs de fonctions | Linux, Windows, macOS via conteneur
+- Weblate | Traduction collaborative | Linux, Windows, macOS via conteneur
+- Backstage | Portail développeurs | Linux, macOS
 
 15. SERVICES WINDOWS, GESTION PARC ET OUTILS D'ADMINISTRATION
 -------------------------------------------------------------

@@ -209,6 +209,7 @@ NetWiki documente progressivement les services listés ci-dessous. Un même logi
 | 193 | Catalogue — Wi-Fi et homme du milieu : Kismet (WIDS) ; Ettercap, Bettercap, MITMf, Aircrack-ng traités sous l'angle de la défense — fin du catalogue | ✅ |
 | 195 | Hors catalogue initial — proxy et tunnels : frp, rathole, Cloudflare Tunnel, zrok, Pangolin, sslh, stunnel, BunkerWeb | ✅ |
 | 196 | Hors catalogue initial — supervision : Beszel, Scrutiny, Dozzle, Perses, OpenCost, Cacti | ✅ |
+| 201 | Hors catalogue initial — DevOps : Lefthook, Bazel, GoReleaser, Unleash, Weblate, Backstage | ✅ |
 
 ## Annuaire, identité & secrets
 
@@ -411,6 +412,10 @@ NetWiki documente progressivement les services listés ci-dessous. Un même logi
 | [[17-dependances-modernisation/01-renovate-dependabot\|Renovate, Dependabot, Mend Renovate]], [[17-dependances-modernisation/02-openrewrite\|OpenRewrite]] | Docker, npm, Maven, Gradle | npm, Maven, Gradle | npm, brew | ✅ |
 | [[18-tests/01-rapports-tests-sonobuoy\|Allure, ReportPortal, Sonobuoy]], [[18-tests/03-applications-vulnerables\|Juice Shop, WebGoat]] | npm, Docker, binaire | npm, Docker | npm, brew, Docker | ✅ |
 | [[18-tests/02-tests-charge\|k6, JMeter, Locust, Gatling, Vegeta, wrk, hey, Siege]] | apt, dnf, pip, Docker | winget, pip, archives | brew | ✅ |
+| [[14-devops/01-git/04-lefthook\|Lefthook]] | binaire, npm, pip | npm, pip | npm, brew | ✅ |
+| [[14-devops/19-bazel/01-bazel\|Bazel]], [[14-devops/20-goreleaser/01-goreleaser\|GoReleaser]] | binaire, npm | binaire, npm | binaire, npm | ✅ |
+| [[14-devops/21-unleash/01-unleash\|Unleash]], [[14-devops/22-weblate/01-weblate\|Weblate]] | Docker | Docker | Docker | ✅ |
+| [[14-devops/23-backstage/01-backstage\|Backstage]] | npx, Docker | WSL | npx, Docker | ✅ |
 
 ## Supervision & métriques
 

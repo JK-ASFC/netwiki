@@ -5,7 +5,7 @@ tags: [aide-mémoire, git, branches, rebase, reflog, stash, versionnage]
 icon: terminal
 ---
 
-Référence rapide ; les explications sont dans [[01-presentation-installation|Git]].
+Référence rapide ; les explications sont dans [[01-presentation-installation|Git]] et [[04-lefthook|Lefthook]].
 
 ## Configuration
 
@@ -209,3 +209,12 @@ git filter-repo --replace-text expressions.txt            # remplacer des chaîn
 
 > [!WARNING]
 > `git filter-repo` et `reset --hard` réécrivent ou détruisent l'historique. Ne jamais réécrire une branche partagée sans coordination ; un secret exposé reste compromis même après réécriture (le **révoquer**).
+
+## Lefthook
+
+```bash
+lefthook validate                       # contrôler lefthook.yml
+lefthook install                        # poser les hooks
+lefthook run pre-commit --all-files     # essayer sans commit
+lefthook dump                           # configuration finale
+```
