@@ -34,6 +34,8 @@ contextBridge.exposeInMainWorld('netwiki', {
   contentInfo: () => invoke('content:info'),
   searchIndexMeta: () => invoke('search:index-meta'),
   searchIndexData: () => invoke('search:index-data'),
+  versionsArticle: (rel) => invoke('article:versions', rel),
+  articleA: (rel, sha) => invoke('article:a-la-version', rel, sha),
   checkAppUpdate: () => invoke('updates:check-app'),
   checkContentUpdate: () => invoke('updates:check-content'),
   downloadContent: () => invoke('updates:download-content'),

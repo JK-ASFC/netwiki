@@ -1,0 +1,1 @@
+{ "title": "FrankenPHP", "icon": "rocket", "color": "#b91c1c", "description": "Serveur d'applications PHP construit sur Caddy : un seul binaire, HTTPS automatique, mode worker." }
