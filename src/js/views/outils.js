@@ -14,6 +14,7 @@ import { crumbText, store } from '../store.js';
 import { construireReference, estPowerShell, expliquer, lignesCommandes, retourArriere, risques } from '../commandes.js';
 import { chercherErreur, indexErreurs } from '../erreurs.js';
 import { chercher, EXEMPLES } from '../outils/regex.js';
+import { OUTILS_SAVOIR } from './savoir.js';
 
 const nf = (n) => n.toLocaleString('fr-FR');
 const fiche = (lignes) => `<dl class="ot-fiche">${lignes.filter(Boolean).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
@@ -340,13 +341,23 @@ export const OUTILS = [
     champs: [{ id: 'pem', label: 'Certificat au format PEM, avec sa chaîne si vous l’avez', type: 'texte', defaut: '', placeholder: '-----BEGIN CERTIFICATE-----', mono: true, large: true, fichier: '.pem,.crt,.cer' }], calculer: calculCertificat },
 ];
 
+/** Groupes de la page « Outils », dans l'ordre d'affichage. */
+const GROUPES = [
+  ['Choisir', 'compass', ['choix', 'comparateur', 'ports', 'compose']],
+  ['Dépanner', 'bug', ['erreur', 'expliquer']],
+  ['Apprendre', 'graduation-cap', ['parcours', 'revision']],
+  ['Calculer', 'calculator', OUTILS.map((o) => o.id).filter((id) => id !== 'erreur' && id !== 'expliquer')],
+];
+OUTILS.push(...OUTILS_SAVOIR);
+
 export const outil = (id) => OUTILS.find((o) => o.id === id);
 
 const carte = (o) => `<div class="card" data-outil="${o.id}" tabindex="0" role="link"><div class="card-icon">${icon(o.icon, 21)}</div><h4>${esc(o.titre)}</h4><p>${esc(o.desc)}</p></div>`;
 export const cartesOutils = (liste = OUTILS) => `<div class="cards">${liste.map(carte).join('')}</div>`;
 
 export function renderOutils(view) {
-  view.innerHTML = `<div class="home ot-page"><header class="ot-tete"><h1>Outils</h1><p>Tout est calculé sur votre appareil. Rien n’est envoyé.</p></header>${cartesOutils()}</div>`;
+  view.innerHTML = `<div class="home ot-page"><header class="ot-tete"><h1>Outils</h1><p>Tout est calculé sur votre appareil. Rien n’est envoyé.</p></header>
+    ${GROUPES.map(([nom, ic, ids]) => `<div class="section-title"><span class="tint">${icon(ic, 16)}</span>${nom}</div>${cartesOutils(ids.map(outil))}`).join('')}</div>`;
 }
 
 function champHtml(c, v) {
@@ -364,6 +375,11 @@ function champHtml(c, v) {
 }
 
 export function renderOutil(view, o) {
+  if (o.rendre) {
+    view.innerHTML = `<div class="home ot-page"><nav class="crumbs"><a data-act="outils">Outils</a></nav>
+      <header class="ot-tete"><h1>${esc(o.titre)}</h1><p>${esc(o.desc)}</p></header><div class="ot-zone"></div></div>`;
+    return o.rendre($('.ot-zone', view));
+  }
   const gardees = (!o.prive && state.settings.outils?.[o.id]) || {};
   const valeur = (c) => gardees[c.id] ?? c.defaut;
   const champs = o.champs.filter((c) => c.type !== 'exemples');

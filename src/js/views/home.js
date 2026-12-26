@@ -3,7 +3,7 @@ import { icon } from '../icons.js';
 import { esc, relativeTime } from '../ui.js';
 import { crumbText, iconOf, pagesUnder, stats, store, tintOf } from '../store.js';
 import { proceduresEnCours } from './article-outils.js';
-import { cartesOutils, OUTILS } from './outils.js';
+import { cartesOutils, OUTILS, outil } from './outils.js';
 import { state } from '../state.js';
 
 function fmt(n) {
@@ -56,7 +56,7 @@ export function renderHome(view) {
   const enCours = proceduresEnCours();
   if (enCours.length) html += `<div class="section-title"><span class="tint">${icon('list-checks', 16)}</span>Procédures en cours</div>
     <div class="list-cards">${enCours.map(({ page, faites, total }) => pageItem(page, `${faites} sur ${total}`)).join('')}</div>`;
-  html += `<div class="section-title"><span class="tint">${icon('wrench', 16)}</span>Outils</div>${cartesOutils(OUTILS.slice(0, 3))}
+  html += `<div class="section-title"><span class="tint">${icon('wrench', 16)}</span>Outils</div>${cartesOutils(['choix', 'erreur', 'parcours'].map(outil))}
     <button class="btn sm ot-tous" data-act="outils">${icon('arrow-right', 15)}Voir les ${OUTILS.length} outils</button>`;
 
   for (const cat of categories) {

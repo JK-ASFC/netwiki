@@ -6,6 +6,7 @@
 import * as esbuild from 'esbuild';
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
+import { catalogueApp } from './scripts/catalogue-app.mjs';
 
 const { contentVersion } = createRequire(import.meta.url)('./scripts/content-version.js');
 
@@ -28,6 +29,7 @@ const options = {
   minify: prod,
   sourcemap: !prod,
   legalComments: 'none',
+  plugins: [catalogueApp],
   loader: { '.woff2': 'file', '.woff': 'file' },
   logLevel: 'info',
 };

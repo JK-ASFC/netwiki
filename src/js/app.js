@@ -10,6 +10,7 @@ import { renderHome } from './views/home.js';
 import { renderFolder } from './views/folder.js';
 import { renderPage, scrollToAnchor } from './views/page.js';
 import { brancherExplication, expliquerHtml, invaliderReferences, outil, renderOutil, renderOutils } from './views/outils.js';
+import { invaliderSavoir } from './views/savoir.js';
 import { renderEditor } from './views/editor.js';
 import { isPaletteOpen, openPalette } from './views/palette.js';
 import { openSettings } from './views/settings.js';
@@ -78,6 +79,7 @@ actions.reload = async (rerender = false) => {
   const tree = await api.load();
   buildStore(tree);
   invaliderReferences();
+  invaliderSavoir();
   invalidateIndex(); // l'index sera reconstruit en tâche de fond à partir du nouveau contenu
   renderSidebar();
   if (rerender) actions.rerender();
@@ -457,6 +459,8 @@ view.addEventListener('click', (e) => {
       return actions.toggleFav(state.view.path);
     case 'valeurs':
       return node && actions.valeursPage(node);
+    case 'parcours-suivant':
+      return node && actions.parcoursSuivant(node);
     case 'script':
       return node && actions.scriptPage(node);
     case 'share':
@@ -468,9 +472,9 @@ view.addEventListener('click', (e) => {
   }
 });
 
-// Cartes d'outils : utilisables au clavier.
+// Cartes d'outils et lignes de tableau : utilisables au clavier.
 view.addEventListener('keydown', (e) => {
-  if (e.key === 'Enter' && e.target.matches?.('[data-outil]')) e.target.click();
+  if (e.key === 'Enter' && e.target.matches?.('[data-outil], tr[data-page]')) e.target.click();
 });
 
 view.addEventListener('contextmenu', (e) => {

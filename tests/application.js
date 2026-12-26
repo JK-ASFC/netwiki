@@ -128,7 +128,8 @@ const TESTS = async () => {
     vrai(cartes.length >= 9, `${cartes.length} outils`);
     for (const id of cartes) {
       actions.navigate({ type: 'outils', id });
-      await attendre(() => $('#ot-resultat')?.children.length, id);
+      await attendre(() => $('#ot-resultat, .ot-zone')?.children.length, id);
+      if ($('.ot-zone')) continue; // écran construit à partir des articles, testé à part
       vrai(/^(certificat|erreur|expliquer)$/.test(id) || !$('#ot-resultat > .ot-alerte:only-child'), `${id} : ${$('#ot-resultat').textContent.slice(0, 80)}`);
     }
     actions.navigate({ type: 'outils', id: 'sous-reseaux' });
@@ -195,6 +196,45 @@ const TESTS = async () => {
     (await attendre(() => $('.er-lien'), 'résultat')).click();
     await attendre(() => $('tr.repere'), 'ligne repérée');
     vrai(!state.settings.outils.erreur, 'message non enregistré');
+  });
+
+  await test('ports, comparateur et aide au choix répondent avec le contenu livré', async () => {
+    const saisir = (sel, v) => {
+      $(sel).value = v;
+      $(sel).dispatchEvent(new Event('input', { bubbles: true }));
+    };
+    await actions.navigate({ type: 'outils', id: 'ports' });
+    saisir('#po-q', '10051');
+    await attendre(() => document.querySelectorAll('.po-table tbody tr').length < 5 && $('.po-table tbody').textContent.includes('Zabbix'), 'port 10051');
+    await actions.navigate({ type: 'outils', id: 'choix' });
+    saisir('#ch-besoin', 'supervision pour 20 postes, peu de temps');
+    await attendre(() => $('.ch-carte.tete blockquote'), 'proposition justifiée');
+    $('.ch-comparer').click();
+    await attendre(() => document.querySelectorAll('.cp-table thead th').length === 3, 'trois services comparés');
+  });
+
+  await test('parcours : lire un article fait avancer', async () => {
+    await actions.navigate({ type: 'outils', id: 'parcours' });
+    $('[data-p="linux"]').click();
+    const premier = await attendre(() => $('.pa-etapes a[data-page]'), 'étapes');
+    const p = premier.dataset.page;
+    premier.click();
+    (await attendre(() => $('[data-act="parcours-suivant"]'), 'suite du parcours')).click();
+    await attendre(() => state.view.type === 'page' && state.view.path !== p, 'article suivant');
+    vrai(state.settings.lus[p], 'article lu');
+  });
+
+  await test('révision : une réponse est retenue', async () => {
+    await actions.navigate({ type: 'outils', id: 'revision' });
+    (await attendre(() => $('[data-voir]'), 'carte')).click();
+    (await attendre(() => $('[data-note="su"]'), 'réponse')).click();
+    egal(Object.values(state.settings.revision.cartes).length, 1, 'cartes notées');
+  });
+
+  await test('essai Compose : ports fermés par défaut', async () => {
+    await actions.navigate({ type: 'outils', id: 'compose' });
+    (await attendre(() => $('[data-i]'), 'fichiers')).click();
+    await attendre(() => $('.ot-resultat').textContent.includes('127.0.0.1:'), 'fichier Compose');
   });
 
   await test('contenu dangereux neutralisé à l’affichage', async () => {

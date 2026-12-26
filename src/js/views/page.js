@@ -6,6 +6,7 @@ import { highlightTerms, renderMarkdown, wireContent } from '../markdown.js';
 import { state } from '../state.js';
 import { fiabilite } from '../fiabilite.js';
 import { brancherEtapes, outilsArticleHtml } from './article-outils.js';
+import { suiteParcours } from './savoir.js';
 import { crumbsHtml } from './folder.js';
 
 let spyCleanup = null;
@@ -56,6 +57,7 @@ export function renderPage(view, page, { anchor, terms, repere } = {}) {
       </header>
       ${outilsArticleHtml(page)}
       <div class="page-body"></div>
+      ${suiteParcours(page)}
       <nav class="page-nav">
         ${prev ? `<a data-page="${esc(prev.path)}"><small>${icon('arrow-left', 13)}Précédent</small><b>${esc(prev.title)}</b></a>` : ''}
         ${next ? `<a class="next" data-page="${esc(next.path)}"><small>Suivant${icon('arrow-right', 13)}</small><b>${esc(next.title)}</b></a>` : ''}

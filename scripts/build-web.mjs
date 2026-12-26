@@ -7,6 +7,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
+import { catalogueApp } from './catalogue-app.mjs';
 
 const { contentVersion } = createRequire(import.meta.url)('./content-version.js');
 
@@ -37,6 +38,7 @@ await esbuild.build({
   minify: prod,
   sourcemap: !prod,
   legalComments: 'none',
+  plugins: [catalogueApp],
   loader: { '.woff2': 'file', '.woff': 'file' },
   logLevel: 'info',
 });
