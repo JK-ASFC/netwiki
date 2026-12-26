@@ -4,7 +4,7 @@ Généré par `node scripts/catalogue.mjs` à partir de [catalogue-services.txt]
 
 | Total | Déjà dans le wiki | Nouvelles fiches | Fiches améliorées | Reste à faire |
 | --- | --- | --- | --- | --- |
-| 1337 | 191 (14 %) | 1142 | 4 | 0 (0 %) |
+| 1339 | 191 (14 %) | 1144 | 4 | 0 (0 %) |
 
 Méthode de rédaction : [METHODE.md](METHODE.md).
 
@@ -105,7 +105,7 @@ Méthode de rédaction : [METHODE.md](METHODE.md).
 | Pomerium | Proxy d'accès selon l'identité | Linux, macOS | 🆕 fait (lot 197) | `01-annuaire-identite/24-pomerium` |
 | midPoint | Gouvernance des identités | Windows, Linux | 🆕 fait (lot 197) | `01-annuaire-identite/25-midpoint` |
 
-## 3. DNS, DHCP, IPAM ET SERVICES RESEAU — 49/49
+## 3. DNS, DHCP, IPAM ET SERVICES RESEAU — 53/53
 
 | Service | Rôle | Plateformes | État | Fiche / cible |
 | --- | --- | --- | --- | --- |
@@ -158,6 +158,10 @@ Méthode de rédaction : [METHODE.md](METHODE.md).
 | Pritunl (community) | Serveur VPN | Linux | 🆕 fait (lot 51) | `08-acces-distant-vpn/13-softether-pritunl-mullvad` |
 | IPsec-tools | VPN IPsec | BSD, Linux | ✅ existant | `08-acces-distant-vpn/04-strongswan` |
 | Mullvad VPN app | Client VPN (composants open source) | Windows, Linux, macOS | 🆕 fait (lot 51) | `08-acces-distant-vpn/13-softether-pritunl-mullvad` |
+| dnscrypt-proxy | Proxy DNS chiffré | Windows, Linux, macOS | 🆕 fait (lot 203) | `02-dns/10-dnscrypt-proxy` |
+| octoDNS | Zones DNS dans des fichiers YAML | Linux, macOS | 🆕 fait (lot 203) | `02-dns/11-octodns-dnscontrol` |
+| DNSControl | Zones DNS dans un fichier JavaScript | Windows, Linux, macOS | 🆕 fait (lot 203) | `02-dns/11-octodns-dnscontrol` |
+| ddclient | Client DNS dynamique | Linux | 🆕 fait (lot 203) | `02-dns/12-ddclient` |
 
 ## 4. PROXY, REVERSE PROXY, LOAD BALANCING ET PASSERELLES — 42/42
 
@@ -206,7 +210,7 @@ Méthode de rédaction : [METHODE.md](METHODE.md).
 | stunnel | Ajout de TLS à un service TCP | Windows, Linux, macOS, BSD | 🆕 fait (lot 195) | `07-proxy-cache/18-sslh-stunnel` |
 | BunkerWeb | Pare-feu applicatif web (WAF) sur NGINX | Linux | 🆕 fait (lot 195) | `07-proxy-cache/19-bunkerweb` |
 
-## 5. SERVEURS WEB, LANGAGES ET RUNTIMES — 41/41
+## 5. SERVEURS WEB, LANGAGES ET RUNTIMES — 45/45
 
 | Service | Rôle | Plateformes | État | Fiche / cible |
 | --- | --- | --- | --- | --- |
@@ -251,6 +255,10 @@ Méthode de rédaction : [METHODE.md](METHODE.md).
 | Earthly | Build reproductibles | Windows, Linux, macOS | 🆕 fait (lot 53) | `14-devops/12-dagger-earthly` |
 | Task | Task runner | Windows, Linux, macOS | 🆕 fait (lot 53) | `30-developpement-api/03-task-just` |
 | Just | Task runner | Windows, Linux, macOS | 🆕 fait (lot 53) | `30-developpement-api/03-task-just` |
+| FrankenPHP | Serveur d'applications PHP | Windows, Linux, macOS | 🆕 fait (lot 203) | `05-web/23-frankenphp` |
+| RoadRunner | Serveur d'applications PHP | Windows, Linux, macOS | 🆕 fait (lot 203) | `05-web/26-roadrunner` |
+| Angie | Serveur web dérivé de Nginx | Linux | 🆕 fait (lot 203) | `05-web/24-angie` |
+| Anubis | Filtre contre les robots aspirateurs | Linux | 🆕 fait (lot 203) | `05-web/25-anubis` |
 
 ## 6. BASES DE DONNEES SQL ET NOSQL — 64/64
 
@@ -793,7 +801,7 @@ Méthode de rédaction : [METHODE.md](METHODE.md).
 | OCS Inventory NG | Inventaire IT | Windows, Linux, macOS | ✅ existant | `21-outils/06-support-parc/07-ocs-inventory` |
 | FusionInventory | Inventaire IT (ancien) | Windows, Linux | 🆕 fait (lot 76) | `25-web-cms-portails/11-caisse-inventaire` |
 
-## 14. DEVOPS, DEPOTS DE CODE, REGISTRY ET QUALITE — 56/56
+## 14. DEVOPS, DEPOTS DE CODE, REGISTRY ET QUALITE — 62/62
 
 | Service | Rôle | Plateformes | État | Fiche / cible |
 | --- | --- | --- | --- | --- |
@@ -853,6 +861,12 @@ Méthode de rédaction : [METHODE.md](METHODE.md).
 | Siege | Tests HTTP | Windows, Linux, macOS | 🆕 fait (lot 81) | `14-devops/18-tests` |
 | OWASP Juice Shop | Application de test sécurité | Windows, Linux, macOS | 🆕 fait (lot 80) | `14-devops/18-tests` |
 | WebGoat | Application de test sécurité | Windows, Linux, macOS | 🆕 fait (lot 80) | `14-devops/18-tests` |
+| Lefthook | Hooks Git partagés | Windows, Linux, macOS | 🆕 fait (lot 201) | `14-devops/01-git` |
+| Bazel | Construction de projets | Windows, Linux, macOS | 🆕 fait (lot 201) | `14-devops/19-bazel` |
+| GoReleaser | Publication de logiciels | Windows, Linux, macOS | 🆕 fait (lot 201) | `14-devops/20-goreleaser` |
+| Unleash | Interrupteurs de fonctions | Linux, Windows, macOS via conteneur | 🆕 fait (lot 201) | `14-devops/21-unleash` |
+| Weblate | Traduction collaborative | Linux, Windows, macOS via conteneur | 🆕 fait (lot 201) | `14-devops/22-weblate` |
+| Backstage | Portail développeurs | Linux, macOS | 🆕 fait (lot 201) | `14-devops/23-backstage` |
 
 ## 15. SERVICES WINDOWS, GESTION PARC ET OUTILS D'ADMINISTRATION — 41/41
 
@@ -1237,7 +1251,7 @@ Méthode de rédaction : [METHODE.md](METHODE.md).
 | 4get | Métamoteur recherche | Windows, Linux, macOS | 🆕 fait (lot 142) | `12-recherche-messages/13-metamoteurs` |
 | LibreX | Métamoteur recherche | Linux | 🆕 fait (lot 142) | `12-recherche-messages/13-metamoteurs` |
 
-## 22. RESEAU, ACCES DISTANT, TRANSFERT ET OUTILS DIAGNOSTIC — 50/50
+## 22. RESEAU, ACCES DISTANT, TRANSFERT ET OUTILS DIAGNOSTIC — 56/56
 
 | Service | Rôle | Plateformes | État | Fiche / cible |
 | --- | --- | --- | --- | --- |
@@ -1291,6 +1305,12 @@ Méthode de rédaction : [METHODE.md](METHODE.md).
 | OpenDaylight | Contrôleur SDN | Linux | 🆕 fait (lot 149) | `21-outils/20-controleurs-sdn` |
 | ONOS | Contrôleur SDN | Linux | 🆕 fait (lot 149) | `21-outils/20-controleurs-sdn` |
 | Ryu SDN Framework | Contrôleur SDN | Windows, Linux, macOS | 🆕 fait (lot 149) | `21-outils/20-controleurs-sdn` |
+| OpenZiti | Réseau à confiance nulle | Windows, Linux, macOS | 🆕 fait (lot 202) | `08-acces-distant-vpn/15-openziti` |
+| Tinc | VPN maillé | Linux | 🆕 fait (lot 202) | `08-acces-distant-vpn/16-tinc` |
+| Sunshine | Diffusion de bureau et de jeux | Windows, Linux, macOS | 🆕 fait (lot 202) | `08-acces-distant-vpn/17-sunshine-moonlight` |
+| Moonlight | Client de diffusion | Windows, Linux, macOS | 🆕 fait (lot 202) | `08-acces-distant-vpn/17-sunshine-moonlight` |
+| JumpServer | Bastion d'administration | Linux | 🆕 fait (lot 202) | `08-acces-distant-vpn/18-jumpserver` |
+| ShellHub | Passerelle SSH pour appareils | Linux | 🆕 fait (lot 202) | `08-acces-distant-vpn/19-shellhub` |
 
 ## 23. GESTION MATERIEL, INVENTAIRE, IMPRESSION ET SERVICES DIVERS — 41/41
 

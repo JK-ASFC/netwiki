@@ -94,6 +94,10 @@ Invoke-LapsPolicyProcessing   # appliquer immédiatement
 
 Windows LAPS peut aussi gérer le **mot de passe DSRM** des contrôleurs de domaine (*Activer la sauvegarde du mot de passe DSRM*).
 
+![Les réglages de Windows LAPS dans l'éditeur de stratégies de groupe.](_assets/laps-gpo.png "Les réglages de Windows LAPS dans l'éditeur de stratégies de groupe.")
+
+![Onglet LAPS d'un ordinateur : date d'expiration, compte géré, copie du mot de passe.](_assets/laps-onglet.png "Onglet LAPS d'un ordinateur : date d'expiration, compte géré, copie du mot de passe.")
+
 ## Stratégies de mot de passe
 
 ### Politique du domaine (Default Domain Policy)
@@ -116,6 +120,8 @@ Get-ADUserResultantPasswordPolicy adm-t0-amartin
 
 > [!TIP]
 > Bloquez les mots de passe faibles ou compromis : **Entra Password Protection** (agent sur les DC, listes de mots interdits) ou des filtres tiers ; auditez régulièrement les hash avec des outils comme *DSInternals* (`Test-PasswordQuality`).
+
+![La même stratégie affinée créée dans le Centre d'administration Active Directory (les valeurs affichées sont celles de l'exemple de Microsoft).](_assets/adac-fgpp.png "La même stratégie affinée créée dans le Centre d'administration Active Directory (les valeurs affichées sont celles de l'exemple de Microsoft).")
 
 ## Compte krbtgt
 
@@ -212,3 +218,5 @@ Centralisez ces journaux dans un SIEM (Windows Event Forwarding, agents) et mett
 - [ ] Audit avancé + SIEM + alertes sur les groupes sensibles
 - [ ] Sauvegardes hors ligne testées, procédure de reprise de forêt documentée
 - [ ] Rapport PingCastle trimestriel suivi
+
+> Captures d'écran : documentation Windows Server de Microsoft ([MicrosoftDocs/windowsserverdocs](https://github.com/MicrosoftDocs/windowsserverdocs)), licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr), sans modification.

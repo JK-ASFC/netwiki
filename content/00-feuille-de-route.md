@@ -210,6 +210,8 @@ NetWiki documente progressivement les services listés ci-dessous. Un même logi
 | 195 | Hors catalogue initial — proxy et tunnels : frp, rathole, Cloudflare Tunnel, zrok, Pangolin, sslh, stunnel, BunkerWeb | ✅ |
 | 196 | Hors catalogue initial — supervision : Beszel, Scrutiny, Dozzle, Perses, OpenCost, Cacti | ✅ |
 | 197 | Hors catalogue initial — identité : LLDAP, GLAuth, Pocket ID, Tinyauth, Pomerium, midPoint | ✅ |
+| 201 | Hors catalogue initial — DevOps : Lefthook, Bazel, GoReleaser, Unleash, Weblate, Backstage | ✅ |
+| 203 | Hors catalogue initial — web et DNS : FrankenPHP, Angie, Anubis, RoadRunner, dnscrypt-proxy, octoDNS, DNSControl, ddclient | ✅ |
 
 ## Annuaire, identité & secrets
 
@@ -243,6 +245,8 @@ NetWiki documente progressivement les services listés ci-dessous. Un même logi
 | [[03-dnsmasq/01-presentation-installation\|dnsmasq]] | dnsmasq | ➖ | dnsmasq | ✅ |
 | [[04-powerdns/01-presentation\|PowerDNS]] | pdns-server | ➖ | ➖ | ✅ |
 | [[05-dns-windows/01-installation-zones-strategies\|Serveur DNS Windows]] | ➖ | DNS | ➖ | ✅ (voir aussi [[01-active-directory/03-dns-integre\|DNS intégré à AD]]) |
+| [[02-dns/10-dnscrypt-proxy/01-dnscrypt-proxy\|dnscrypt-proxy]], [[02-dns/12-ddclient/01-ddclient\|ddclient]] | archives, ddclient | dnscrypt-proxy | dnscrypt-proxy | ✅ |
+| [[02-dns/11-octodns-dnscontrol/01-octodns\|octoDNS]], [[02-dns/11-octodns-dnscontrol/02-dnscontrol\|DNSControl]] | pip, deb | DNSControl | DNSControl, octoDNS | ✅ |
 
 ## DHCP & démarrage réseau
 
@@ -276,6 +280,8 @@ NetWiki documente progressivement les services listés ci-dessous. Un même logi
 | [[07-python/01-environnements-gunicorn-uvicorn\|Python (Gunicorn / Uvicorn)]] | python3 | Waitress, Uvicorn | python | ✅ |
 | [[08-ruby/01-ruby-puma-production\|Ruby (Puma)]] | ruby | ➖ | ruby | ✅ |
 | [[09-openjdk/01-installation-exploitation\|Java OpenJDK]], [[10-tomcat/01-presentation-installation\|Tomcat]], [[11-wildfly/01-presentation-installation\|WildFly]] | openjdk, tomcat, wildfly | Temurin, Tomcat, WildFly | openjdk, tomcat, wildfly | ✅ |
+| [[05-web/23-frankenphp/01-frankenphp\|FrankenPHP]], [[05-web/26-roadrunner/01-roadrunner\|RoadRunner]] | deb, rpm, Docker | FrankenPHP | frankenphp, roadrunner | ✅ |
+| [[05-web/24-angie/01-angie\|Angie]], [[05-web/25-anubis/01-anubis\|Anubis]] | paquets de l'éditeur, deb, rpm | ➖ | ➖ | ✅ |
 
 ## Proxy, cache & répartition de charge
 
@@ -308,6 +314,9 @@ NetWiki documente progressivement les services listés ci-dessous. Un même logi
 | [[10-windows-admin-center/01-presentation-installation\|Windows Admin Center]], [[09-winrm/01-presentation-configuration\|WinRM]] | ➖ | WindowsAdminCenter, WinRM | ➖ | ✅ |
 | Serveur Telnet | ➖ | non disponible sur les versions modernes (remplacé par OpenSSH) | ➖ | ➖ |
 | [[14-dropbear-tinyssh/01-dropbear-tinyssh\|Dropbear, TinySSH]] | dropbear-bin, dropbear-initramfs, tinysshd | ➖ | ➖ | ✅ |
+| [[08-acces-distant-vpn/15-openziti/01-openziti\|OpenZiti]], [[08-acces-distant-vpn/16-tinc/01-tinc\|Tinc]] | paquets de l'éditeur, tinc | client OpenZiti | client OpenZiti | ✅ |
+| [[08-acces-distant-vpn/17-sunshine-moonlight/01-sunshine-moonlight\|Sunshine, Moonlight]] | deb, Flatpak, Snap | installateur | archives | ✅ |
+| [[08-acces-distant-vpn/18-jumpserver/01-jumpserver\|JumpServer]], [[08-acces-distant-vpn/19-shellhub/01-shellhub\|ShellHub]] | Docker | ➖ | ➖ | ✅ |
 
 ## Fichiers, partage & stockage
 
@@ -418,6 +427,10 @@ NetWiki documente progressivement les services listés ci-dessous. Un même logi
 | [[17-dependances-modernisation/01-renovate-dependabot\|Renovate, Dependabot, Mend Renovate]], [[17-dependances-modernisation/02-openrewrite\|OpenRewrite]] | Docker, npm, Maven, Gradle | npm, Maven, Gradle | npm, brew | ✅ |
 | [[18-tests/01-rapports-tests-sonobuoy\|Allure, ReportPortal, Sonobuoy]], [[18-tests/03-applications-vulnerables\|Juice Shop, WebGoat]] | npm, Docker, binaire | npm, Docker | npm, brew, Docker | ✅ |
 | [[18-tests/02-tests-charge\|k6, JMeter, Locust, Gatling, Vegeta, wrk, hey, Siege]] | apt, dnf, pip, Docker | winget, pip, archives | brew | ✅ |
+| [[14-devops/01-git/04-lefthook\|Lefthook]] | binaire, npm, pip | npm, pip | npm, brew | ✅ |
+| [[14-devops/19-bazel/01-bazel\|Bazel]], [[14-devops/20-goreleaser/01-goreleaser\|GoReleaser]] | binaire, npm | binaire, npm | binaire, npm | ✅ |
+| [[14-devops/21-unleash/01-unleash\|Unleash]], [[14-devops/22-weblate/01-weblate\|Weblate]] | Docker | Docker | Docker | ✅ |
+| [[14-devops/23-backstage/01-backstage\|Backstage]] | npx, Docker | WSL | npx, Docker | ✅ |
 
 ## Supervision & métriques
 
