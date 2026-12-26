@@ -7,6 +7,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
+import { catalogueApp } from './catalogue-app.mjs';
 
 const { contentVersion } = createRequire(import.meta.url)('./content-version.js');
 
@@ -29,7 +30,7 @@ fs.mkdirSync(dist, { recursive: true });
 
 await esbuild.build({
   absWorkingDir: root,
-  entryPoints: { app: 'src/js/app.js', styles: 'src/css/main.css', platform: 'src/platform/web.js' },
+  entryPoints: { app: 'src/js/app.js', 'regex-worker': 'src/js/outils/regex-worker.js', styles: 'src/css/main.css', platform: 'src/platform/web.js' },
   bundle: true,
   outdir: dist,
   format: 'iife',
@@ -37,6 +38,7 @@ await esbuild.build({
   minify: prod,
   sourcemap: !prod,
   legalComments: 'none',
+  plugins: [catalogueApp],
   loader: { '.woff2': 'file', '.woff': 'file' },
   logLevel: 'info',
 });
@@ -82,7 +84,22 @@ const cv = contentVersion(root);
 // Version navigateur : date du contenu et non de la construction, pour qu'une page inchangée ne soit pas téléchargée à nouveau.
 const dateContenu = /^(\d{4})\.(\d{1,2})\.(\d{1,2})/.exec(cv);
 const built = pwa && dateContenu ? Date.UTC(+dateContenu[1], dateContenu[2] - 1, +dateContenu[3]) : Date.now();
-fs.writeFileSync(path.join(www, 'content.json'), JSON.stringify({ version, contentVersion: cv, built, files, images: imageSums }));
+// content.json : pages d'accueil, titres des dossiers et liste des catégories ; articles/<catégorie>.json : ses articles.
+// L'utilisateur peut ainsi ne garder sur son téléphone que les catégories voulues.
+const socle = {};
+const parCategorie = {};
+for (const [r, texte] of Object.entries(files)) {
+  if (!r.includes('/') || r.endsWith('/_folder.json')) socle[r] = texte;
+  else (parCategorie[r.slice(0, r.indexOf('/'))] ||= {})[r] = texte;
+}
+fs.mkdirSync(path.join(www, 'articles'), { recursive: true });
+const categories = Object.entries(parCategorie).map(([id, articles]) => {
+  const donnees = JSON.stringify({ files: articles });
+  fs.writeFileSync(path.join(www, 'articles', `${id}.json`), donnees);
+  const poidsImages = Object.keys(imageSums).filter((r) => r.startsWith(`${id}/`)).reduce((n, r) => n + fs.statSync(path.join(www, 'content', r)).size, 0);
+  return { id, articles: Object.keys(articles).length, taille: Buffer.byteLength(donnees) + poidsImages };
+});
+fs.writeFileSync(path.join(www, 'content.json'), JSON.stringify({ version, contentVersion: cv, built, files: socle, images: imageSums, categories }));
 fs.copyFileSync(path.join(root, 'LICENSE'), path.join(www, 'LICENSE.txt'));
 fs.copyFileSync(path.join(root, 'build', 'icon.png'), path.join(www, 'icon.png'));
 
