@@ -1,0 +1,1 @@
+{ "title": "Karpenter et Kured", "icon": "server-cog", "color": "#326ce5", "description": "Gérer les nœuds Kubernetes : Karpenter les crée et les retire selon la charge, Kured les redémarre un par un après une mise à jour." }

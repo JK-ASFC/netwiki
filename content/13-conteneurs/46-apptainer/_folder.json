@@ -1,0 +1,1 @@
+{ "title": "Apptainer", "icon": "flask-conical", "color": "#1d4ed8", "description": "Conteneurs pour le calcul scientifique, sans démon ni droits root : images SIF, montages, instances et signatures." }

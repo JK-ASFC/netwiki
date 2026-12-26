@@ -4,7 +4,7 @@ Généré par `node scripts/catalogue.mjs` à partir de [catalogue-services.txt]
 
 | Total | Déjà dans le wiki | Nouvelles fiches | Fiches améliorées | Reste à faire |
 | --- | --- | --- | --- | --- |
-| 1331 | 191 (14 %) | 1136 | 4 | 0 (0 %) |
+| 1337 | 191 (14 %) | 1142 | 4 | 0 (0 %) |
 
 Méthode de rédaction : [METHODE.md](METHODE.md).
 
@@ -373,7 +373,7 @@ Méthode de rédaction : [METHODE.md](METHODE.md).
 | Backrest | Interface web de sauvegarde restic | Windows, Linux, macOS, FreeBSD | 🆕 fait (lot 194) | `19-sauvegarde/01-restic/03-backrest` |
 | Vorta | Interface de sauvegarde BorgBackup | Linux, macOS | 🆕 fait (lot 194) | `19-sauvegarde/02-borgbackup/03-vorta` |
 
-## 8. CONTENEURS, ORCHESTRATION ET PLATEFORMES CLOUD-NATIVE — 61/61
+## 8. CONTENEURS, ORCHESTRATION ET PLATEFORMES CLOUD-NATIVE — 67/67
 
 | Service | Rôle | Plateformes | État | Fiche / cible |
 | --- | --- | --- | --- | --- |
@@ -438,6 +438,12 @@ Méthode de rédaction : [METHODE.md](METHODE.md).
 | Kompose | Conversion Compose/Kubernetes | Windows, Linux, macOS | 🆕 fait (lot 58) | `13-conteneurs/41-outils-images` |
 | Packer | Création images machines | Windows, Linux, macOS | 🆕 fait (lot 58) | `13-conteneurs/42-packer-vagrant` |
 | Vagrant | Environnements reproductibles | Windows, Linux, macOS | 🆕 fait (lot 58) | `13-conteneurs/42-packer-vagrant` |
+| Linkerd | Maillage de services | Linux via Kubernetes | 🆕 fait (lot 200) | `13-conteneurs/43-linkerd` |
+| vCluster | Clusters Kubernetes virtuels | Linux via Kubernetes | 🆕 fait (lot 200) | `13-conteneurs/44-vcluster` |
+| Karpenter | Ajout automatique de noeuds | Linux via Kubernetes | 🆕 fait (lot 200) | `13-conteneurs/45-karpenter-kured` |
+| Kured | Redémarrage des noeuds | Linux via Kubernetes | 🆕 fait (lot 200) | `13-conteneurs/45-karpenter-kured` |
+| Apptainer | Conteneurs pour le calcul | Linux | 🆕 fait (lot 200) | `13-conteneurs/46-apptainer` |
+| Lazydocker | Docker dans le terminal | Windows, Linux, macOS | 🆕 fait (lot 200) | `13-conteneurs/01-docker` |
 
 ## 9. SUPERVISION, METRIQUES, LOGS ET OBSERVABILITE — 70/70
 
