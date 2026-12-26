@@ -1,0 +1,1 @@
+{ "title": "octoDNS et DNSControl", "icon": "git-branch", "color": "#0369a1", "description": "Zones DNS décrites dans des fichiers, relues puis appliquées chez un ou plusieurs fournisseurs." }

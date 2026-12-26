@@ -152,7 +152,8 @@
     "lucide": "^1.63.0",
     "marked": "^18.1.2",
     "mermaid": "^12.2.0",
-    "minisearch": "^7.2.0"
+    "minisearch": "^7.2.0",
+    "qrcode-generator": "^2.0.4"
   },
   "homepage": "https://github.com/JK-ASFC/netwiki",
   "funding": {

@@ -6,6 +6,7 @@
 import * as esbuild from 'esbuild';
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
+import { catalogueApp } from './scripts/catalogue-app.mjs';
 
 const { contentVersion } = createRequire(import.meta.url)('./scripts/content-version.js');
 
@@ -20,7 +21,7 @@ fs.copyFileSync('node_modules/mermaid/dist/mermaid.min.js', 'dist/mermaid.min.js
 fs.writeFileSync('dist/content-version.json', JSON.stringify({ version: contentVersion('.') }) + '\n');
 
 const options = {
-  entryPoints: { app: 'src/js/app.js', styles: 'src/css/main.css' },
+  entryPoints: { app: 'src/js/app.js', 'regex-worker': 'src/js/outils/regex-worker.js', styles: 'src/css/main.css' },
   bundle: true,
   outdir: 'dist',
   format: 'iife',
@@ -28,6 +29,7 @@ const options = {
   minify: prod,
   sourcemap: !prod,
   legalComments: 'none',
+  plugins: [catalogueApp],
   loader: { '.woff2': 'file', '.woff': 'file' },
   logLevel: 'info',
 };

@@ -6,8 +6,39 @@ import hljs from './hl.js';
 import { icon } from './icons.js';
 import { esc, normalize } from './ui.js';
 import { adaptation } from './exemples.js';
-import { state } from './state.js';
+import { actions, api, state } from './state.js';
+import { retourArriere, risques, SHELLS } from './commandes.js';
+import { remplacerValeurs } from './valeurs.js';
 import { resolveRelative, resolveWikiLink, store } from './store.js';
+
+/** Infobulle d'un lien sans cible : sur mobile, l'article peut être dans une catégorie retirée de l'appareil. */
+const lienAbsent = () => (api.categories?.retirees() ? 'Page introuvable, ou dans une catégorie retirée de cet appareil' : 'Page introuvable');
+
+/** Bloc de code coloré avec son bouton « Copier ». `adapte` : exemple modifié d'après les paramètres. */
+export function blocCode(text, language = '', title = '', adapte = false) {
+  const known = language && hljs.getLanguage(language);
+  const body = known ? hljs.highlight(text, { language, ignoreIllegals: true }).value : esc(text);
+  const shell = SHELLS.has(language);
+  const avertissements = risques(text, language).map((r) => `<div class="code-risque">${icon('octagon-alert', 15)}<span><b>${esc(r.type)}</b> : ${esc(r.detail)}.</span></div>`).join('');
+  return (
+    `<div class="code-block ${avertissements ? 'risque' : ''}" data-lang="${esc(language)}"><div class="code-head"><span class="dots"><i></i><i></i><i></i></span>` +
+    `<span class="lang">${esc(language || 'texte')}</span>` +
+    (title ? `<span class="code-title">${esc(title)}</span>` : '') +
+    (adapte ? `<span class="code-adapte" title="Exemple adapté à vos valeurs">${icon('replace', 12)}adapté</span>` : '') +
+    (shell ? `<button class="code-act" data-code="expliquer" type="button" data-tip="Expliquer les commandes">${icon('circle-help', 14)}</button>` : '') +
+    (shell && retourArriere(text, language) ? `<button class="code-act" data-code="retour" type="button" data-tip="Revenir en arrière" aria-expanded="false">${icon('undo-2', 14)}</button>` : '') +
+    `<button class="code-copy" type="button">${icon('copy', 14)}<span>Copier</span></button></div>${avertissements}` +
+    `<pre><code class="hljs">${body}</code></pre></div>`
+  );
+}
+
+// Valeurs saisies pour l'article en cours de rendu (« Mes valeurs »), appliquées après l'adaptation générale.
+let valeursPage = null;
+function adapter(texte) {
+  const general = adaptation(state.settings.exemples);
+  const t = general ? general(texte) : texte;
+  return valeursPage ? valeursPage(t) : t;
+}
 
 const marked = new Marked({ gfm: true, breaks: false });
 
@@ -32,8 +63,7 @@ marked.use({
   ],
   renderer: {
     code({ text: source, lang }) {
-      const adapter = adaptation(state.settings.exemples);
-      const text = adapter ? adapter(source) : source;
+      const text = adapter(source);
       const info = (lang || '').trim();
       const [first = '', ...rest] = info.split(/\s+/);
       const language = first.toLowerCase();
@@ -42,20 +72,11 @@ marked.use({
         .replace(/^title=/, '')
         .replace(/^["']|["']$/g, '');
       if (language === 'mermaid') return `<div class="mermaid-block"><pre class="mermaid">${esc(text)}</pre></div>`;
-      const known = language && hljs.getLanguage(language);
-      const body = known ? hljs.highlight(text, { language, ignoreIllegals: true }).value : esc(text);
-      return (
-        `<div class="code-block"><div class="code-head"><span class="dots"><i></i><i></i><i></i></span>` +
-        `<span class="lang">${esc(language || 'texte')}</span>` +
-        (title ? `<span class="code-title">${esc(title)}</span>` : '') +
-        (text !== source ? `<span class="code-adapte" title="Exemple adapté à votre domaine et à votre réseau (Paramètres)">${icon('replace', 12)}adapté</span>` : '') +
-        `<button class="code-copy" type="button">${icon('copy', 14)}<span>Copier</span></button></div>` +
-        `<pre><code class="hljs">${body}</code></pre></div>`
-      );
+      return blocCode(text, language, title, text !== source);
     },
     codespan({ text }) {
-      const adapter = adaptation(state.settings.exemples);
-      return adapter ? `<code>${esc(adapter(text))}</code>` : false; // false : rendu standard
+      const t = adapter(text);
+      return t !== text ? `<code>${esc(t)}</code>` : false; // false : rendu standard
     },
   },
 });
@@ -98,6 +119,7 @@ export function assetUrl(page, src) {
  * Renvoie { el, toc } où toc = [{ level, text, id }].
  */
 export function renderMarkdown(body, page) {
+  valeursPage = remplacerValeurs(state.settings.valeurs?.[page?.path]);
   const html = DOMPurify.sanitize(marked.parse(body), { ADD_ATTR: ['target'], FORBID_TAGS: ['style'] });
   const el = document.createElement('div');
   el.className = 'md';
@@ -147,7 +169,7 @@ export function renderMarkdown(body, page) {
         if (a.textContent === a.dataset.wikilink) a.textContent = target.title;
       } else {
         a.classList.add('broken');
-        a.title = 'Page introuvable';
+        a.title = lienAbsent();
       }
       return;
     }
@@ -166,7 +188,7 @@ export function renderMarkdown(body, page) {
         if (hash) a.dataset.anchor = hash;
       } else {
         a.classList.add('broken');
-        a.title = 'Page introuvable';
+        a.title = lienAbsent();
       }
     }
     a.removeAttribute('href');
@@ -217,6 +239,23 @@ export function wireContent(root) {
         btn.classList.remove('done');
         btn.innerHTML = `${icon('copy', 14)}<span>Copier</span>`;
       }, 1600);
+    };
+  });
+  root.querySelectorAll('.code-act').forEach((btn) => {
+    btn.onclick = () => {
+      const bloc = btn.closest('.code-block');
+      const code = bloc.querySelector('pre code').textContent;
+      if (btn.dataset.code === 'expliquer') return actions.expliquerCode(code, bloc.dataset.lang);
+      const ouvert = bloc.nextElementSibling?.classList.contains('code-retour');
+      btn.setAttribute('aria-expanded', String(!ouvert));
+      if (ouvert) return bloc.nextElementSibling.remove();
+      const r = retourArriere(code, bloc.dataset.lang);
+      const panneau = document.createElement('div');
+      panneau.className = 'code-retour';
+      panneau.innerHTML = `<b>Revenir en arrière</b>${r.notes.map((n) => `<p>${esc(n)}</p>`).join('')}` +
+        r.commandes.map((c) => `${c.note ? `<p>${esc(c.note)}</p>` : ''}${blocCode(c.commande, bloc.dataset.lang)}`).join('');
+      bloc.after(panneau);
+      wireContent(panneau);
     };
   });
   renderMermaid(root);
