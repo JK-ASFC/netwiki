@@ -4,7 +4,7 @@ Généré par `node scripts/catalogue.mjs` à partir de [catalogue-services.txt]
 
 | Total | Déjà dans le wiki | Nouvelles fiches | Fiches améliorées | Reste à faire |
 | --- | --- | --- | --- | --- |
-| 1339 | 191 (14 %) | 1144 | 4 | 0 (0 %) |
+| 1375 | 191 (14 %) | 1180 | 4 | 0 (0 %) |
 
 Méthode de rédaction : [METHODE.md](METHODE.md).
 
