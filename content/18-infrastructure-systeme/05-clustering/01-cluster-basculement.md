@@ -28,6 +28,10 @@ Chaque nœud a une voix ; le **quorum dynamique** ajuste les voix lors des arrê
 | 3 et plus | Recommandé |
 | Cluster étendu sur 2 sites | Témoin sur un **3ᵉ site** (ou cloud) |
 
+![Témoin sur un partage de fichiers placé dans un troisième site.](_assets/quorum-partage.png "Témoin sur un partage de fichiers placé dans un troisième site.")
+
+![Témoin cloud : le cinquième vote départage les deux sites.](_assets/quorum-cloud.png "Témoin cloud : le cinquième vote départage les deux sites.")
+
 ## Réseaux
 
 | Réseau | Rôle du cluster |
@@ -92,3 +96,5 @@ Invoke-CauScan -ClusterName clu-hv-01
 ```
 
 Suite : [[02-nlb-exploitation-depannage|NLB, exploitation et dépannage]].
+
+> Captures d'écran : documentation Windows Server de Microsoft ([MicrosoftDocs/windowsserverdocs](https://github.com/MicrosoftDocs/windowsserverdocs)), licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr), sans modification.
