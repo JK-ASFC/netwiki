@@ -329,7 +329,7 @@ Méthode de rédaction : [METHODE.md](METHODE.md).
 | Derby | Base SQL Java | Windows, Linux, macOS | 🆕 fait (lot 55) | `11-bases-de-donnees/30-bases-java-embarquees` |
 | Realm (community components) | Base embarquée mobile | Windows, macOS, Linux | 🆕 fait (lot 55) | `11-bases-de-donnees/30-bases-java-embarquees` |
 
-## 7. STOCKAGE, NAS, OBJET, FICHIERS ET SAUVEGARDE — 53/53
+## 7. STOCKAGE, NAS, OBJET, FICHIERS ET SAUVEGARDE — 57/57
 
 | Service | Rôle | Plateformes | État | Fiche / cible |
 | --- | --- | --- | --- | --- |
@@ -386,6 +386,10 @@ Méthode de rédaction : [METHODE.md](METHODE.md).
 | Plakar | Sauvegarde dédupliquée et chiffrée | Windows, Linux, macOS | 🆕 fait (lot 194) | `19-sauvegarde/16-plakar` |
 | Backrest | Interface web de sauvegarde restic | Windows, Linux, macOS, FreeBSD | 🆕 fait (lot 194) | `19-sauvegarde/01-restic/03-backrest` |
 | Vorta | Interface de sauvegarde BorgBackup | Linux, macOS | 🆕 fait (lot 194) | `19-sauvegarde/02-borgbackup/03-vorta` |
+| Copyparty | Serveur de fichiers web en Python | Windows, Linux, macOS | 🆕 fait (lot 198) | `09-fichiers-partage/36-interfaces-web-fichiers` |
+| PairDrop | Partage entre appareils par navigateur | Windows, Linux, macOS via conteneur ou Node.js | 🆕 fait (lot 198) | `09-fichiers-partage/37-partage-collaboration` |
+| RustFS | Stockage objet compatible S3 | Linux, Windows, macOS | 🆕 fait (lot 198) | `09-fichiers-partage/32-stockage-objet` |
+| PhotoPrism | Photothèque auto-hébergée | Linux, Windows et macOS via conteneur | 🆕 fait (lot 198) | `09-fichiers-partage/39-photoprism` |
 
 ## 8. CONTENEURS, ORCHESTRATION ET PLATEFORMES CLOUD-NATIVE — 67/67
 
@@ -534,7 +538,7 @@ Méthode de rédaction : [METHODE.md](METHODE.md).
 | OpenCost | Coûts Kubernetes | Linux | 🆕 fait (lot 196) | `06-supervision/28-opencost` |
 | Cacti | Graphiques SNMP | Linux | 🆕 fait (lot 196) | `06-supervision/14-supervision-reseau-snmp` |
 
-## 10. SECURITE, PARE-FEU, SIEM, SCAN ET PKI — 64/64
+## 10. SECURITE, PARE-FEU, SIEM, SCAN ET PKI — 66/66
 
 | Service | Rôle | Plateformes | État | Fiche / cible |
 | --- | --- | --- | --- | --- |
@@ -602,6 +606,8 @@ Méthode de rédaction : [METHODE.md](METHODE.md).
 | Lynis Enterprise alternatives | Audit système (catégorie) | Linux | ✅ existant | `16-securite/08-lynis` |
 | OpenEDR | EDR open source | Windows, Linux | 🆕 fait (lot 61) | `16-securite/29-openedr` |
 | XCP-ng Xen Orchestra (community) | Gestion hyperviseur | Linux, Windows, macOS via navigateur | 🆕 fait (lot 48) | `13-conteneurs/15-xcp-ng-xen` |
+| VeraCrypt | Chiffrement de volumes | Windows, Linux, macOS | 🆕 fait (lot 198) | `16-securite/30-veracrypt-cryptomator` |
+| Cryptomator | Coffres chiffrés pour le cloud | Windows, Linux, macOS, Android, iOS | 🆕 fait (lot 198) | `16-securite/30-veracrypt-cryptomator` |
 
 ## 11. AUTOMATISATION, CONFIGURATION ET INFRASTRUCTURE AS CODE — 45/45
 
