@@ -2,13 +2,21 @@
 // Copyright (c) 2026 JK-ASFC — licence MIT (voir LICENSE).
 // #étiquettes pour filtrer et commandes « > ».
 import { icon } from '../icons.js';
-import { $, debounce, esc, h } from '../ui.js';
+import { $, debounce, esc, h, normalize } from '../ui.js';
 import { crumbText, iconOf, store, tintOf } from '../store.js';
 import { highlightTitle, search, snippet } from '../search.js';
 import { actions, state } from '../state.js';
+import { OUTILS } from './outils.js';
+import { noterRecherche } from './modeles.js';
 import { openAbout } from '../legal.js';
 
 let open = null;
+// Dernière recherche restée vide : gardée si on ferme ou si on passe à autre chose, oubliée si on la corrige.
+let vide = '';
+function retenirVide() {
+  if (vide) noterRecherche(vide);
+  vide = '';
+}
 
 const COMMANDS = () => [
   { label: 'Nouvel article', icon: 'file-plus', kbd: 'Ctrl N', run: () => actions.newPage() },
@@ -16,6 +24,7 @@ const COMMANDS = () => [
   { label: "Retour à l'accueil", icon: 'house', run: () => actions.navigate({ type: 'home' }) },
   { label: 'Basculer le thème clair / sombre', icon: 'sun-moon', run: () => actions.toggleTheme() },
   { label: 'Afficher / masquer le panneau latéral', icon: 'panel-left', kbd: 'Ctrl B', run: () => actions.toggleSidebar() },
+  ...OUTILS.map((o) => ({ label: `Outil : ${o.titre}`, icon: o.icon, run: () => actions.navigate({ type: 'outils', id: o.id }) })),
   { label: 'Paramètres', icon: 'settings', kbd: 'Ctrl ,', run: () => actions.openSettings() },
   { label: 'Adapter les exemples à mon domaine et à mon réseau', icon: 'replace', run: () => actions.openSettings('exemples') },
   { label: 'Ouvrir le dossier des données', icon: 'folder-open', run: () => actions.openDataDir() },
@@ -32,6 +41,7 @@ export function closePalette() {
   if (!open) return;
   const bd = open;
   open = null;
+  retenirVide();
   bd.classList.add('closing');
   setTimeout(() => bd.remove(), 150);
 }
@@ -72,6 +82,7 @@ export function openPalette(initial = '') {
 
   const run = () => {
     const q = input.value.trim();
+    if (vide && !q.startsWith(vide) && !vide.startsWith(q)) retenirVide();
     items = [];
     let html = '';
     if (q.startsWith('>')) {
@@ -96,12 +107,21 @@ export function openPalette(initial = '') {
     } else {
       const res = search(q, { strict: true, limit: 50 });
       const words = q.replace(/#\S+/g, ' ').split(/\s+/).filter(Boolean);
+      // Outils dont le nom ou les mots-clés contiennent tous les mots tapés.
+      const cles = words.map(normalize);
+      const outils = q.includes('#') ? [] : OUTILS.filter((o) => cles.every((m) => m.length > 1 && normalize(`${o.titre} ${o.mots}`).split(/[^a-z0-9]+/).some((x) => x.startsWith(m)))).slice(0, 3);
+      for (const o of outils) {
+        items.push({ run: () => actions.navigate({ type: 'outils', id: o.id }) });
+        html += `<div class="pal-item" data-i="${items.length - 1}"><div class="pi-icon">${icon(o.icon, 17)}</div>
+          <div class="pi-body"><div class="pi-title">${esc(o.titre)}</div><div class="pi-path">Outil</div></div></div>`;
+      }
       for (const r of res) {
         const terms = r.terms.length ? r.terms : words;
         items.push({ run: () => actions.navigate({ type: 'page', path: r.page.path }, { terms }) });
         html += pageItem(r.page, highlightTitle(r.page.title, terms), snippet(r.page.path, terms, 120), items.length - 1);
       }
-      if (!res.length) html = `<div class="pal-empty">${icon('search-x', 28)}<p>Aucun article ne contient « ${esc(q)} »</p></div>`;
+      vide = res.length || outils.length || q.startsWith('#') ? '' : q;
+      if (!res.length && !outils.length) html = `<div class="pal-empty">${icon('search-x', 28)}<p>Aucun article ne contient « ${esc(q)} »</p></div>`;
       foot.textContent = res.length >= 50 ? '50 premiers articles — précisez la recherche' : `${res.length} article(s)`;
     }
     results.innerHTML = html;

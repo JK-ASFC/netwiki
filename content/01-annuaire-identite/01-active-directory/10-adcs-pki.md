@@ -188,3 +188,7 @@ Outils d'audit : **Locksmith** (PowerShell, détection et correction), **Certify
 - Service `CertSvc` démarré, file des demandes en attente.
 - Dates d'expiration : certificat de l'AC émettrice (renouveler à mi-vie), CRL racine et émettrice (`Next Update`), certificats des serveurs critiques (RADIUS, LDAPS).
 - Accessibilité HTTP des CDP/AIA depuis tous les réseaux (y compris VLAN invités si les certificats y sont vérifiés).
+
+![Renouveler le certificat de l'autorité : clic droit sur l'AC, « All Tasks », « Renew CA Certificate ».](_assets/adcs-renouveler.png "Renouveler le certificat de l'autorité : clic droit sur l'AC, « All Tasks », « Renew CA Certificate ».")
+
+> Captures d'écran : documentation Windows Server de Microsoft ([MicrosoftDocs/windowsserverdocs](https://github.com/MicrosoftDocs/windowsserverdocs)), licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr), sans modification.

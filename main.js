@@ -494,6 +494,10 @@ handle('pack:apply', async (token) => {
 
 handle('content:info', async () => content.readContentState(dataDir()));
 
+// Historique d'un article, seulement quand l'utilisateur ouvre « Comparer avec une version précédente ».
+handle('article:versions', async (rel) => updates.versionsArticle(rel, APP_VERSION));
+handle('article:a-la-version', async (rel, sha) => updates.articleA(rel, sha, APP_VERSION));
+
 /** Logiciel seulement (à la demande de l'utilisateur) : dernière Release GitHub. */
 handle('updates:check-app', async () => {
   lastApp = await updates.checkApp(APP_VERSION);
@@ -679,9 +683,11 @@ function buildMenu() {
 }
 
 app.whenReady().then(async () => {
-  // Aucune permission sensible (caméra, micro, position, notifications…) : seule la copie dans le presse-papiers est permise.
-  session.defaultSession.setPermissionRequestHandler((_wc, permission, callback) => callback(permission === 'clipboard-sanitized-write'));
-  session.defaultSession.setPermissionCheckHandler((_wc, permission) => permission === 'clipboard-sanitized-write');
+  // Aucune permission sensible (caméra, micro, position, notifications…) : copie dans le presse-papiers et écran
+  // maintenu allumé (mode intervention) seulement.
+  const PERMISES = new Set(['clipboard-sanitized-write', 'screen-wake-lock']);
+  session.defaultSession.setPermissionRequestHandler((_wc, permission, callback) => callback(PERMISES.has(permission)));
+  session.defaultSession.setPermissionCheckHandler((_wc, permission) => PERMISES.has(permission));
 
   protocol.handle('wikifile', (request) => {
     const url = new URL(request.url);

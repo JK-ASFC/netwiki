@@ -45,6 +45,8 @@ Enable-ADOptionalFeature -Identity "Recycle Bin Feature" -Scope ForestOrConfigur
 Get-ADOptionalFeature -Filter 'Name -like "Recycle Bin Feature"' | Select-Object EnabledScopes
 ```
 
+![Même activation dans le Centre d'administration Active Directory : volet des tâches du domaine, « Enable Recycle Bin ».](_assets/adac-corbeille.png "Même activation dans le Centre d'administration Active Directory : volet des tâches du domaine, « Enable Recycle Bin ».")
+
 ### Restaurer
 
 ```powershell
@@ -152,3 +154,5 @@ Scénario extrême (rançongiciel ayant compromis tous les DC) :
 5. Reconstruire les autres DC par promotion, puis rétablir progressivement la connectivité.
 
 Microsoft publie le guide *« Active Directory Forest Recovery Guide »* : à imprimer et à tester annuellement dans un environnement isolé.
+
+> Captures d'écran : documentation Windows Server de Microsoft ([MicrosoftDocs/windowsserverdocs](https://github.com/MicrosoftDocs/windowsserverdocs)), licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr), sans modification.

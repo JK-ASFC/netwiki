@@ -95,4 +95,25 @@ async function checkContent(installedVersion, appVersion) {
   };
 }
 
-module.exports = { REPO, LIMITS, checkApp, checkContent, download, compareVersions };
+const cheminArticle = (rel) => {
+  const p = String(rel || '');
+  if (!/^[^\\\0]{1,400}\.md$/.test(p) || p.split('/').some((x) => !x || x === '.' || x === '..')) throw new Error('Article refusé.');
+  return `content/${p}`;
+};
+
+/** Versions publiées d'un article (historique GitHub), à la demande de l'utilisateur : [{ sha, date, titre }]. */
+async function versionsArticle(rel, appVersion) {
+  const res = await net.fetch(`https://api.github.com/repos/${REPO}/commits?per_page=30&path=${encodeURIComponent(cheminArticle(rel))}`, { headers: headers(appVersion, 'application/vnd.github+json'), cache: 'no-store' });
+  if (!res.ok) throw new Error(`GitHub a répondu ${res.status}.`);
+  const l = await res.json();
+  return (Array.isArray(l) ? l : []).map((c) => ({ sha: String(c.sha || ''), date: String(c.commit?.committer?.date || ''), titre: String(c.commit?.message || '').split('\n')[0].slice(0, 200) }));
+}
+
+/** Texte d'un article à une version donnée. */
+async function articleA(rel, sha, appVersion) {
+  if (!/^[0-9a-f]{40,64}$/.test(String(sha))) throw new Error('Version refusée.');
+  const url = `https://raw.githubusercontent.com/${REPO}/${sha}/${cheminArticle(rel).split('/').map(encodeURIComponent).join('/')}`;
+  return (await download(url, appVersion, { maxBytes: LIMITS.json })).toString('utf8');
+}
+
+module.exports = { REPO, LIMITS, checkApp, checkContent, download, compareVersions, versionsArticle, articleA };

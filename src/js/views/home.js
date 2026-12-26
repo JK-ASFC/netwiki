@@ -2,6 +2,8 @@
 import { icon } from '../icons.js';
 import { esc, relativeTime } from '../ui.js';
 import { crumbText, iconOf, pagesUnder, stats, store, tintOf } from '../store.js';
+import { proceduresEnCours } from './article-outils.js';
+import { cartesOutils, OUTILS, outil } from './outils.js';
 import { state } from '../state.js';
 
 function fmt(n) {
@@ -50,6 +52,12 @@ export function renderHome(view) {
       <div class="stat"><b>${fmt(s.words)}</b><span>${icon('text', 13)}mots</span></div>
       <div class="stat"><b>${fmt(s.tags)}</b><span>${icon('tags', 13)}étiquettes</span></div>
     </div>`;
+
+  const enCours = proceduresEnCours();
+  if (enCours.length) html += `<div class="section-title"><span class="tint">${icon('list-checks', 16)}</span>Procédures en cours</div>
+    <div class="list-cards">${enCours.map(({ page, faites, total }) => pageItem(page, `${faites} sur ${total}`)).join('')}</div>`;
+  html += `<div class="section-title"><span class="tint">${icon('wrench', 16)}</span>Outils</div>${cartesOutils(['choix', 'erreur', 'parcours'].map(outil))}
+    <button class="btn sm ot-tous" data-act="outils">${icon('arrow-right', 15)}Voir les ${OUTILS.length} outils</button>`;
 
   for (const cat of categories) {
     const sub = cat.children.filter((c) => c.type === 'folder');

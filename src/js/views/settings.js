@@ -6,6 +6,7 @@ import { actions, api, state } from '../state.js';
 import { openAbout } from '../legal.js';
 import { lireDomaine, lireReseau } from '../exemples.js';
 import { contentDate, setUpdateNotifications } from '../updates.js';
+import { choisirCategories, resumeCategories } from './categories.js';
 
 export function openSettings(section) {
   const s = state.settings;
@@ -26,6 +27,8 @@ export function openSettings(section) {
         <label class="toggle"><input type="checkbox" id="st-wide" ${s.readingWidth === 'wide' ? 'checked' : ''}><span></span></label></div></div>
       <div class="field"><div class="row"><div class="grow"><label>Table des matières</label><div class="hint">Sommaire « Sur cette page » à droite des articles.</div></div>
         <label class="toggle"><input type="checkbox" id="st-toc" ${s.showToc !== false ? 'checked' : ''}><span></span></label></div></div>
+      <div class="field"><div class="row"><div class="grow"><label>Sens des sigles</label><div class="hint">Souligne les sigles dans les articles et les explique au survol ou au toucher.</div></div>
+        <label class="toggle"><input type="checkbox" id="st-sigles" ${s.sigles !== false ? 'checked' : ''}><span></span></label></div></div>
       <div class="field"><div class="row"><div class="grow"><label>Effets visuels</label><div class="hint">Fond animé, flou de verre et animations. À désactiver sur une machine peu puissante.</div></div>
         <label class="toggle"><input type="checkbox" id="st-fx" ${s.effects !== false ? 'checked' : ''}><span></span></label></div></div>
       <div class="field"><div class="row"><div class="grow"><label>Écran de démarrage</label><div class="hint">Logo et terminal animé à l'ouverture de NetWiki.</div></div>
@@ -38,6 +41,8 @@ export function openSettings(section) {
         <div class="hint" id="st-ex-hint">Les commandes affichées et copiées utilisent vos valeurs. Laissez vide pour garder l'exemple. Les articles ne sont pas modifiés et rien n'est envoyé.</div></div>
       ${api.pwa ? `<div class="field"><label>Application installée et hors ligne</label>
         <div class="row"><div class="hint grow" id="st-pwa-hint" style="margin:0"></div><button class="btn sm" id="st-pwa" hidden>${icon('download', 15)}Installer NetWiki</button></div></div>` : ''}
+      ${api.categories ? `<div class="field"><label>Catégories sur cet appareil</label>
+        <div class="row"><div class="hint grow" id="st-cat-hint" style="margin:0"></div><button class="btn sm" id="st-cat">${icon('list-checks', 15)}Choisir…</button></div></div>` : ''}
       ${state.info.mobile && !state.info.hostedWeb ? `      <div class="field"><label>Mises à jour</label>
         <div class="row"><div class="grow"><b style="font-size:13px">Application</b><div class="hint" style="margin:0">Version installée : ${esc(state.info.version)}.${state.info.selfUpdate ? ' Téléchargée et vérifiée (signature de JK-ASFC) avant installation.' : ''}</div></div>
           <button class="btn sm" id="st-check-app">${icon('refresh-cw', 15)}Rechercher</button></div>
@@ -104,6 +109,10 @@ export function openSettings(section) {
         actions.saveSettings({ readingWidth: e.target.checked ? 'wide' : 'normal' });
         actions.rerender();
       };
+      $('#st-sigles', b).onchange = (e) => {
+        actions.saveSettings({ sigles: e.target.checked });
+        if (state.view.type !== 'edit') actions.rerender();
+      };
       $('#st-toc', b).onchange = (e) => {
         actions.saveSettings({ showToc: e.target.checked });
         actions.rerender();
@@ -129,9 +138,14 @@ export function openSettings(section) {
         };
         api.pwa.horsLigne().then((ok) => {
           $('#st-pwa-hint', b).textContent =
-            (ok ? 'Le wiki complet est enregistré dans ce navigateur : il fonctionne sans connexion. ' : 'Enregistrement du wiki pour l’utilisation hors ligne en cours, ou indisponible dans ce navigateur. ') +
+            (ok ? `${api.categories?.retirees() ? 'Les catégories choisies sont enregistrées' : 'Le wiki complet est enregistré'} dans ce navigateur : ${api.categories?.retirees() ? 'elles fonctionnent' : 'il fonctionne'} sans connexion. ` : 'Enregistrement du wiki pour l’utilisation hors ligne en cours, ou indisponible dans ce navigateur. ') +
             (etat === 'manuelle' ? 'Pour l’installer : menu du navigateur, « Installer » ou « Sur l’écran d’accueil ».' : '');
         });
+      }
+      if (api.categories) {
+        const resumer = async () => ($('#st-cat-hint', b).textContent = resumeCategories(await api.categories.liste()));
+        resumer();
+        $('#st-cat', b).onclick = async () => (await choisirCategories()) && resumer();
       }
       if (section === 'exemples') requestAnimationFrame(() => {
         $('#st-exemples', b).scrollIntoView({ block: 'center' });

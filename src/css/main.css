@@ -3,6 +3,8 @@
 @import '@fontsource-variable/jetbrains-mono';
 @import './content.css';
 @import './editor.css';
+@import './outils.css';
+@import './perso.css';
 
 /* ================================================================ thèmes */
 
@@ -1654,6 +1656,9 @@ textarea.input {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 24px;
+}
+.two-cols > * {
+  min-width: 0;
 }
 .two-cols .section-title {
   margin-top: 36px;

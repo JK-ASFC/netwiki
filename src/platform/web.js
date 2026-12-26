@@ -6,6 +6,7 @@
 // localement dans IndexedDB (aucune donnée ne quitte l'appareil).
 
 import { ed25519 } from '@noble/curves/ed25519';
+import { categorieDe, differences, filtreVisible, lireExclues } from './categories.js';
 
 window.NETWIKI_ASSET_BASE = './dist/';
 // Images des articles (dossiers _assets) : copiées dans www/content/ lors de la construction mobile ;
@@ -53,10 +54,12 @@ const idb = (() => {
 })();
 
 // Trois couches, de la plus basse à la plus haute :
-//  - base    : contenu livré avec l'application (content.json) ;
+//  - base    : contenu livré avec l'application (content.json, puis articles/<catégorie>.json pour les catégories gardées) ;
 //  - pack    : articles officiels reçus depuis (mises à jour hebdomadaires du wiki, signées par JK-ASFC) ;
 //  - overlay : modifications de l'utilisateur (jamais écrasées par une mise à jour).
-let base = null; // { version, contentVersion, built, files: { chemin: texte }, images: { chemin: sha1 } }
+let base = null; // { version, contentVersion, built, files: { chemin: texte }, images: { chemin: sha1 }, categories: [{ id, articles, taille }] }
+let exclues = []; // catégories que l'utilisateur ne veut pas sur cet appareil (clé « exclues », lue aussi par sw.js)
+const chargees = new Set(); // catégories dont les articles sont en mémoire
 let pack = null; // { version, label, source, updated, files: { chemin: texte }, images: { chemin: Blob }, sums: { chemin: sha1 } }
 let overlay = null; // { files: { chemin: texte }, mtimes: {}, deleted: [], folders: { chemin: meta } }
 
@@ -67,8 +70,31 @@ const cmpVersion = (a, b) => {
   return 0;
 };
 
+async function chargerCategories(ids) {
+  await Promise.all(
+    ids.filter((id) => !chargees.has(id)).map(async (id) => {
+      const res = await fetch(`./articles/${encodeURIComponent(id)}.json`);
+      if (!res.ok) throw new Error(`Articles indisponibles (${res.status}).`);
+      Object.assign(base.files, (await res.json()).files);
+      chargees.add(id);
+    })
+  );
+}
+
 async function loadBase() {
-  if (!base) base = await (await fetch('./content.json')).json();
+  if (!base) {
+    const b = await (await fetch('./content.json')).json();
+    const ids = b.categories.map((c) => c.id);
+    exclues = lireExclues(await idb.get('exclues').catch(() => null), ids);
+    base = b;
+    try {
+      await chargerCategories(ids.filter((id) => !exclues.includes(id)));
+    } catch (err) {
+      base = null; // nouvel essai complet au prochain chargement
+      chargees.clear();
+      throw err;
+    }
+  }
   if (!overlay) overlay = (await idb.get('overlay')) || { files: {}, mtimes: {}, deleted: [], folders: {} };
   if (!pack) {
     pack = (await idb.get('pack').catch(() => null)) || null;
@@ -105,6 +131,7 @@ function slugify(text) {
 
 function buildTree() {
   const files = allFiles();
+  const visible = filtreVisible(exclues, Object.keys(overlay.files));
   const root = { type: 'folder', path: '', name: '', meta: {}, children: [] };
   const folders = new Map([['', root]]);
   const folderOf = (p) => {
@@ -115,8 +142,11 @@ function buildTree() {
     folders.set(p, node);
     return node;
   };
-  for (const p of Object.keys(overlay.folders)) folderOf(p);
+  // Dossier créé par l'utilisateur : toujours affiché ; dossier du wiki renommé : seulement si sa catégorie est gardée.
+  const dossiers = Object.entries(overlay.folders).filter(([p]) => visible(`${p}/_folder.json`) || officialText(`${p}/_folder.json`) === undefined);
+  for (const [p] of dossiers) folderOf(p);
   for (const [p, f] of files) {
+    if (!visible(p)) continue;
     const dir = p.includes('/') ? p.slice(0, p.lastIndexOf('/')) : '';
     const name = p.split('/').pop();
     if (dir.split('/').some((s) => s.startsWith('.') || s.startsWith('_'))) continue;
@@ -128,7 +158,7 @@ function buildTree() {
       folderOf(dir).children.push({ type: 'page', path: p, name, raw: f.raw, mtime: f.mtime, size: f.raw.length });
     }
   }
-  for (const [p, meta] of Object.entries(overlay.folders)) folderOf(p).meta = meta;
+  for (const [p, meta] of dossiers) folderOf(p).meta = meta;
   return root;
 }
 
@@ -304,6 +334,7 @@ function describeChanges(files, plan) {
  */
 async function prepareImport(text, { requireSignature, source }) {
   await loadBase();
+  await chargerCategories(base.categories.map((c) => c.id)); // la comparaison porte sur tout le wiki livré
   const p = await readPack(text, { requireSignature });
   const plan = { add: [], update: [], same: [], keep: [], skipDeleted: [] };
   const deleted = new Set(overlay.deleted);
@@ -474,6 +505,40 @@ async function share({ title, text }) {
   return { copied: true };
 }
 
+// ------------------------------------------------------------------ catégories gardées sur l'appareil
+
+/** Demande au service worker d'aligner ses fichiers hors ligne sur le choix (téléchargements et retraits). */
+async function alignerHorsLigne() {
+  const reg = await navigator.serviceWorker?.getRegistration().catch(() => null);
+  const demander = (sw) =>
+    new Promise((resolve, reject) => {
+      const canal = new MessageChannel();
+      canal.port1.onmessage = (e) => (e.data?.ok ? resolve() : reject(new Error('Téléchargement incomplet : vérifiez la connexion, puis recommencez.')));
+      sw.postMessage('categories', [canal.port2]);
+    });
+  for (const sw of [reg?.active, reg?.waiting]) if (sw) await demander(sw);
+}
+
+async function choisirCategories(valeur) {
+  await loadBase();
+  const avant = exclues;
+  const apres = lireExclues(valeur, base.categories.map((c) => c.id));
+  const { ajoutees, retirees } = differences(avant, apres);
+  if (!ajoutees.length && !retirees.length) return false;
+  await chargerCategories(ajoutees);
+  await idb.set('exclues', apres);
+  try {
+    await alignerHorsLigne();
+  } catch (err) {
+    await idb.set('exclues', avant);
+    throw err;
+  }
+  exclues = apres;
+  for (const p of Object.keys(base.files)) if (retirees.includes(categorieDe(p)) && !p.endsWith('/_folder.json')) delete base.files[p];
+  for (const id of retirees) chargees.delete(id);
+  return true;
+}
+
 // ------------------------------------------------------------------ API exposée à l'interface
 
 let appInfo = null;
@@ -526,6 +591,21 @@ window.netwiki = {
   load: async () => {
     await loadBase();
     return buildTree();
+  },
+  categories: {
+    liste: async () => {
+      await loadBase();
+      return base.categories.map((c) => {
+        let titre = c.id;
+        try {
+          titre = JSON.parse(officialText(`${c.id}/_folder.json`)).title || c.id;
+        } catch {}
+        return { ...c, titre, gardee: !exclues.includes(c.id) };
+      });
+    },
+    /** Nombre de catégories retirées de cet appareil. */
+    retirees: () => exclues.length,
+    choisir: choisirCategories,
   },
   write: async (rel, content) => {
     if (!rel.endsWith('.md')) throw new Error('Seuls les fichiers .md sont modifiables.');
@@ -587,6 +667,18 @@ window.netwiki = {
   openFile: async (uri) => native()?.openFile({ uri, mime: 'application/pdf' }),
   openExternal: async (url) => {
     if (/^(https?|mailto):/i.test(url)) openUrl(url);
+  },
+
+  // Historique d'un article, seulement quand l'utilisateur le demande (mêmes contrôles que main/updates.js).
+  versionsArticle: async (rel) => {
+    const l = (await fetchJson(`https://api.github.com/repos/${REPO}/commits?per_page=30&path=${encodeURIComponent(`content/${rel}`)}`)) || [];
+    return (Array.isArray(l) ? l : []).map((c) => ({ sha: String(c.sha || ''), date: String(c.commit?.committer?.date || ''), titre: String(c.commit?.message || '').split('\n')[0].slice(0, 200) }));
+  },
+  articleA: async (rel, sha) => {
+    if (!/^[0-9a-f]{40,64}$/.test(String(sha))) throw new Error('Version refusée.');
+    const res = await fetch(`https://raw.githubusercontent.com/${REPO}/${sha}/${`content/${rel}`.split('/').map(encodeURIComponent).join('/')}`);
+    if (!res.ok) throw new Error(`Téléchargement impossible (${res.status}).`);
+    return res.text();
   },
 
   // Paquets de contenu : import d'un fichier .netwiki (signé ou non) ; l'export reste réservé à la version de bureau.

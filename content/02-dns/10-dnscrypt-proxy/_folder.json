@@ -1,0 +1,1 @@
+{ "title": "dnscrypt-proxy", "icon": "lock", "color": "#4f46e5", "description": "Proxy DNS local qui chiffre les requêtes : DNSCrypt, DNS sur HTTPS, relais anonymes." }
