@@ -8,3 +8,4 @@ self.onmessage = ({ data }) => {
     self.postMessage({ erreur: err.message });
   }
 };
+self.postMessage({ pret: true });

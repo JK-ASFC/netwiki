@@ -141,11 +141,13 @@ function executerRegex(v) {
     } catch {
       return direct();
     }
-    const fin = setTimeout(() => {
+    let fin;
+    const minuter = () => (fin = setTimeout(() => {
       w.terminate();
       ko(new Error('Expression trop lente : arrêtée après deux secondes. Évitez les répétitions imbriquées comme (a+)+.'));
-    }, 2000);
+    }, 2000));
     w.onmessage = ({ data }) => {
+      if (data.pret) return minuter(); // le démarrage du « worker » ne compte pas : il peut être long sur une machine chargée
       clearTimeout(fin);
       w.terminate();
       data.erreur ? ko(new Error(data.erreur)) : ok(data.lignes);
