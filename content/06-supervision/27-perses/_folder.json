@@ -1,0 +1,1 @@
+{ "title": "Perses", "icon": "layout-dashboard", "color": "#7c3aed", "description": "Tableaux de bord open source de la CNCF pour Prometheus, Loki, Tempo et Pyroscope, pensés pour être décrits en fichiers et suivis dans Git." }

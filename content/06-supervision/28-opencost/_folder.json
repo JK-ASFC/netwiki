@@ -1,0 +1,1 @@
+{ "title": "OpenCost (coûts Kubernetes)", "icon": "coins", "color": "#16a34a", "description": "Mesurer ce que coûte chaque espace de noms, application ou équipe dans un cluster Kubernetes, dans le cloud comme sur ses propres serveurs." }
