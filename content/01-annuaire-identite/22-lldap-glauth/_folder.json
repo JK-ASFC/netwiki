@@ -1,0 +1,1 @@
+{ "title": "LLDAP et GLAuth", "icon": "users", "color": "#2f9e44", "description": "Annuaires LDAP légers : LLDAP avec interface web, groupes et réinitialisation du mot de passe ; GLAuth, serveur LDAP décrit dans un seul fichier." }
