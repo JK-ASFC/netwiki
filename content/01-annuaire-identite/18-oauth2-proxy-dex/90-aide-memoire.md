@@ -1,11 +1,11 @@
 ---
 title: OAuth2 Proxy et Dex — aide-mémoire des commandes
 description: Référence complète des commandes OAuth2 Proxy et Dex avec exemples — OAuth2 Proxy (secret de cookie, fichier de configuration OIDC, groupes autorisés, conteneur et Compose, intégration Nginx auth_request, points de terminaison /oauth2/*, santé et métriques, tests curl), Dex (config.yaml, stockage, connecteur LDAP Active Directory, clients statiques, conteneur, Helm, découverte et clés, tests ldapsearch), authentification Kubernetes par OIDC (paramètres de l'API server, kubelogin, liaison de rôle à un groupe, whoami) et décodage d'un JWT.
-tags: [aide-mémoire, oauth2-proxy, dex, oidc, sso, kubernetes, kubelogin, nginx, ldap]
+tags: [aide-mémoire, oauth2-proxy, dex, tinyauth, oidc, sso, kubernetes, kubelogin, nginx, ldap]
 icon: terminal
 ---
 
-Références : [[01-oauth2-proxy|OAuth2 Proxy]], [[02-dex|Dex]]. Exemples : Dex `https://dex.corp.exemple.fr`, application protégée `https://grafana.corp.exemple.fr`, annuaire `corp.exemple.fr`.
+Références : [[01-oauth2-proxy|OAuth2 Proxy]], [[02-dex|Dex]], [[03-tinyauth|Tinyauth]]. Exemples : Dex `https://dex.corp.exemple.fr`, application protégée `https://grafana.corp.exemple.fr`, annuaire `corp.exemple.fr`.
 
 ## OAuth2 Proxy
 
@@ -168,4 +168,15 @@ kubectl auth can-i list pods --as=alice@exemple.fr --as-group=GG-Dev -n producti
 
 ```bash
 P=$(printf '%s' "$JETON" | cut -d. -f2 | tr '_-' '/+'); while [ $(( ${#P} % 4 )) -ne 0 ]; do P="$P="; done; printf '%s' "$P" | base64 -d | jq .
+```
+
+## Tinyauth
+
+```bash
+tinyauth user create --interactive
+tinyauth user verify --interactive
+tinyauth totp generate --interactive              # ajouter un code à usage unique à un compte
+tinyauth oidc create grafana                      # identifiant et secret d'un client OIDC
+tinyauth healthcheck
+docker run -i -t --rm ghcr.io/tinyauthapp/tinyauth:v5 user create --interactive
 ```
