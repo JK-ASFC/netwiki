@@ -1,0 +1,12 @@
+{
+  "format": "netwiki-content-index",
+  "version": "2026.12.26.0851",
+  "label": "Contenu NetWiki du 26/12/2026",
+  "created": "2026-12-28T13:58:55.719Z",
+  "file": "netwiki-contenu.netwiki",
+  "files": 6056,
+  "size": 15579180,
+  "sha256": "937526a492c1aeab16ed5bceef659be963b8077ac6f614e9144216b9c6a08a9b",
+  "contentHash": "656f1d94da3a32ed9ddbaade7f4da83bb0316d766e7939381500a3f9c71d3a7c",
+  "appVersion": "1.48.0"
+}
