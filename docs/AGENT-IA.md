@@ -28,7 +28,7 @@ Les services suivis sont ceux de `docs/catalogue/suivi.json` qui ont un champ `d
 
 | Mode | Lancement | Résultat |
 | --- | --- | --- |
-| `veille` | Automatique après la veille s'il y a de nouvelles versions | Fiches corrigées (commandes, installation, versions), section « Nouveautés » si utile |
+| `veille` | Automatique après la veille s'il y a de nouvelles versions, par lots de 15 services (6 lots au plus), sécurité d'abord | Fiches corrigées (commandes, installation, versions), section « Nouveautés » si utile |
 | `catalogue` | *Actions → Agent IA → Run workflow*, nombre de services | Les N prochains services du catalogue rédigés selon `docs/catalogue/METHODE.md` |
 | `consigne` | *Actions → Agent IA → Run workflow*, texte libre | Ex. « Ajoute l'interface graphique de Zabbix », « Vérifie les commandes Kea 3.0 » |
 
@@ -52,6 +52,8 @@ Les articles « Interface graphique » contiennent des emplacements invisibles `
 
 ## Coût et limites
 
+- Veille : un agent par lot, donc jusqu'à 6 agents par semaine au lieu d'un. Pour consommer moins, baissez `LOTS_MAX` dans `agent.yml` ; les services non traités sont cités dans la demande de fusion et restent dans le rapport de veille.
+- Un lot dont l'agent s'arrête sans rendre son résumé est en échec : son dernier message s'affiche dans le passage. *Re-run failed jobs* relance seulement les lots en échec.
 - Abonnement Pro/Max : les exécutions consomment le quota de l'abonnement ; API : facturation au nombre de jetons (un service complet rédigé ≈ quelques dizaines de milliers de jetons).
 - L'agent peut se tromper : la validation contrôle la forme (liens, tableaux, code), les doublons et l'existence des options longues de plus de 400 outils, **pas toute l'exactitude technique** — d'où la relecture obligatoire avant fusion.
 - Les règles communes à tous les agents (workflow, autopilote local, sessions) sont dans [CLAUDE.md](../CLAUDE.md), lu automatiquement par Claude Code. Sur une branche `autopilot/` ou `agent/`, la vérification refuse tout fichier hors de `content/` et `docs/catalogue/`, un titre parasite (« ``` docs… ») et une section de README en double.

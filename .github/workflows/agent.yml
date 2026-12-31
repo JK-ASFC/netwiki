@@ -2,9 +2,11 @@
 # Copyright (c) 2026 JK-ASFC — licence MIT (voir LICENSE).
 #
 # Modes :
-#   veille    : met à jour les fiches des services dont la veille a détecté une nouvelle version (lancé par veille.yml) ;
+#   veille    : met à jour les fiches des services dont la veille a détecté une nouvelle version (lancé par veille.yml),
+#               par petits lots, sécurité d'abord (scripts/lots-veille.mjs) : un agent par lot, une seule demande de fusion ;
 #   catalogue : rédige les N prochains services du catalogue (docs/catalogue/suivi.json) selon docs/catalogue/METHODE.md ;
 #   consigne  : exécute une consigne libre (ex. « Ajoute l'interface graphique de Zabbix »).
+# Un agent qui s'arrête sans rendre son résumé (agent-resume.md) met le lot en échec.
 # L'agent modifie les fichiers, le workflow valide le wiki puis ouvre une demande de fusion (PR) : JK-ASFC relit et fusionne.
 # Clé requise (Settings → Secrets and variables → Actions) : CLAUDE_CODE_OAUTH_TOKEN (abonnement Claude Pro/Max,
 # `claude setup-token`) ou ANTHROPIC_API_KEY (API Anthropic). Sans clé, le workflow s'arrête sans erreur.
@@ -48,10 +50,58 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  lots:
+    name: Préparer les lots
+    runs-on: ubuntu-latest
+    outputs:
+      lots: ${{ steps.unique.outputs.lots || steps.decoupe.outputs.lots }}
+      branche: ${{ steps.branche.outputs.branche }}
+    steps:
+      - name: Branche commune aux lots
+        id: branche
+        run: echo "branche=agent/${{ inputs.mode }}-$(date -u +%Y%m%d)-${{ github.run_id }}" >> "$GITHUB_OUTPUT"
+      - name: Un seul passage hors veille
+        if: inputs.mode != 'veille'
+        id: unique
+        run: echo 'lots=[1]' >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        if: inputs.mode == 'veille'
+      - uses: actions/setup-node@v4
+        if: inputs.mode == 'veille'
+        with:
+          node-version: 22
+      # Consommation du quota Claude : au plus LOTS_MAX agents par passage.
+      - name: Nouveautés de la veille, en lots
+        if: inputs.mode == 'veille'
+        id: decoupe
+        run: |
+          curl -fsSL "https://raw.githubusercontent.com/${{ github.repository }}/veille/nouveautes.json" -o nouveautes.json || echo '[]' > nouveautes.json
+          node scripts/lots-veille.mjs nouveautes.json lots
+        env:
+          TAILLE_LOT: '15'
+          LOTS_MAX: '6'
+      - uses: actions/upload-artifact@v4
+        if: inputs.mode == 'veille'
+        with:
+          name: lots-veille
+          path: lots/
+          overwrite: true
+
   agent:
-    name: Rédaction (${{ inputs.mode }})
+    name: Rédaction (${{ inputs.mode }}, lot ${{ matrix.lot }})
+    needs: lots
+    if: needs.lots.outputs.lots != '[]'
     runs-on: ubuntu-latest
     timeout-minutes: 180
+    # Un lot à la fois : chacun repart du travail du précédent, sur la même branche.
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        lot: ${{ fromJSON(needs.lots.outputs.lots) }}
+    env:
+      BRANCHE: ${{ needs.lots.outputs.branche }}
+      LOT: ${{ matrix.lot }}
     steps:
       # Détecte la clé d'après son format (et non d'après le nom du secret), retire espaces, retours à la ligne
       # et guillemets collés par erreur, et explique clairement le problème si la valeur n'est pas une clé Claude.
@@ -90,6 +140,15 @@ jobs:
         if: steps.cle.outputs.type != 'aucune'
         with:
           fetch-depth: 0
+      - name: Reprendre la branche des lots précédents
+        if: steps.cle.outputs.type != 'aucune'
+        run: |
+          if git ls-remote --exit-code origin "refs/heads/$BRANCHE" > /dev/null; then
+            git fetch -q origin "$BRANCHE"
+            git switch -q -c "$BRANCHE" FETCH_HEAD
+          else
+            git switch -q -c "$BRANCHE"
+          fi
       - uses: actions/setup-node@v4
         if: steps.cle.outputs.type != 'aucune'
         with:
@@ -98,12 +157,16 @@ jobs:
       - name: Dépendances
         if: steps.cle.outputs.type != 'aucune'
         run: npm ci
-      - name: Nouveautés de la veille
+      - uses: actions/download-artifact@v4
+        if: steps.cle.outputs.type != 'aucune' && inputs.mode == 'veille'
+        with:
+          name: lots-veille
+          path: .veille/lots
+      - name: Lot à traiter
         if: steps.cle.outputs.type != 'aucune' && inputs.mode == 'veille'
         run: |
-          mkdir -p .veille
-          curl -fsSL "https://raw.githubusercontent.com/${{ github.repository }}/veille/nouveautes.json" -o .veille/nouveautes.json || echo '[]' > .veille/nouveautes.json
-          echo "$(node -p "require('./.veille/nouveautes.json').length") nouveauté(s) à traiter"
+          mv ".veille/lots/lot-$LOT.json" .veille/nouveautes.json
+          echo "$(node -p "require('./.veille/nouveautes.json').length") nouveauté(s) dans le lot $LOT"
 
       - name: Consigne de l'agent
         if: steps.cle.outputs.type != 'aucune'
@@ -118,6 +181,7 @@ jobs:
                 echo "Mission : le fichier .veille/nouveautes.json liste les services dont une nouvelle version vient de sortir (champ wiki = fiche à mettre à jour, url = notes de version)."
                 echo "Pour chaque entrée : lis la fiche, consulte les notes de version officielles et la documentation de l'éditeur, puis corrige uniquement ce qui est devenu faux ou incomplet : commandes, options, chemins, dépôts et procédures d'installation, versions citées, fonctionnalités supprimées."
                 echo "Ajoute une courte section « Nouveautés de la version X » seulement si elle sert en production (sécurité, changement incompatible, nouvelle commande utile). Signale les correctifs de sécurité."
+                echo "Traite toutes les entrées du fichier avant de t'arrêter. Dans agent-resume.md, une ligne par entrée : fiche modifiée, ou raison de ne rien changer."
                 echo "Ne change rien sans source officielle ; si une information est incertaine, ne l'écris pas et note-la dans le résumé." ;;
               catalogue)
                 echo "Mission : rédige les $NOMBRE prochains services du catalogue, donnés par : node scripts/catalogue.mjs --suivant $NOMBRE"
@@ -130,7 +194,7 @@ jobs:
             echo "Contrôle ensuite les commandes des articles modifiés : node scripts/commandes.mjs <fichiers> ; corrige chaque option inconnue ou justifie-la avec sa source dans docs/catalogue/commandes-exceptions.json."
             echo "Valide le wiki avec : node build.mjs && xvfb-run -a npx electron --no-sandbox scripts/validate.js (doit afficher « Aucun problème détecté. ») et corrige les erreurs."
             echo "Ne modifie que content/ et docs/catalogue/. N'exécute ni git commit ni git push : le workflow s'en charge."
-            echo "Termine en écrivant agent-resume.md : fiches créées ou modifiées, sources consultées, points que JK-ASFC doit vérifier, captures d'écran à fournir."
+            echo "Termine toujours en écrivant agent-resume.md à la racine du dépôt, même sans modification (sinon le passage est compté en échec) : fiches créées ou modifiées, sources consultées, points que JK-ASFC doit vérifier, captures d'écran à fournir."
             echo 'FIN_CONSIGNE'
           } >> "$GITHUB_OUTPUT"
         env:
@@ -156,6 +220,13 @@ jobs:
           claude_args: >-
             --max-turns 250
             --allowedTools "Read,Write,Edit,MultiEdit,Glob,Grep,LS,WebFetch,WebSearch,Bash(node:*),Bash(npx:*),Bash(xvfb-run:*),Bash(ls:*),Bash(cat:*),Bash(git diff:*),Bash(git status:*)"
+
+      # Un agent peut s'arrêter au vert sans avoir travaillé : pas de résumé = échec.
+      - name: Résumé rendu par l'agent
+        if: steps.cle.outputs.type != 'aucune'
+        run: |
+          [ -s agent-resume.md ] || { echo "::error title=Agent IA::L'agent s'est arrêté sans rendre agent-resume.md (lot $LOT)."; exit 1; }
+          cat agent-resume.md >> "$GITHUB_STEP_SUMMARY"
 
       # La sortie de l'agent est masquée par l'action : en cas d'échec, n'afficher que le message final
       # (ex. jeton invalide ou expiré, quota atteint), sans le reste de la conversation.
@@ -188,18 +259,27 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # catalogue.mjs change la date de suivi.json à chaque passage : seule, elle ne mérite pas une demande de fusion.
+          if [ -z "$(git diff -I'^ "genere":' -- docs/catalogue/suivi.json)" ]; then git checkout -q -- docs/catalogue/suivi.json; fi
           git add -A content docs/catalogue
-          if git diff --cached --quiet; then echo "Aucune modification proposée par l'agent."; exit 0; fi
-          BRANCHE="agent/${{ inputs.mode }}-$(date -u +%Y%m%d-%H%M)"
-          git switch -c "$BRANCHE"
+          if git diff --cached --quiet; then echo "::notice title=Agent IA::Lot $LOT : aucune fiche à modifier (voir le résumé du passage)."; exit 0; fi
           # L'action de l'agent remplace l'URL du dépôt par son propre jeton, révoqué en fin d'étape :
           # on repasse sur le jeton du workflow pour pousser la branche.
           git config --unset-all http.https://github.com/.extraheader || true
           git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          git commit -q -m "Agent IA (${{ inputs.mode }}) : mise à jour des articles"
-          git push -q origin "$BRANCHE"
+          git commit -q -m "Agent IA (${{ inputs.mode }}) : mise à jour des articles, lot $LOT"
+          git push -q origin "HEAD:refs/heads/$BRANCHE"
+          # Premier lot avec des modifications : ouvre la demande. Lots suivants : complètent sa description.
+          PR="$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&head=$GITHUB_REPOSITORY_OWNER:$BRANCHE" --jq '.[0].number // empty')"
           {
+            if [ -n "$PR" ]; then gh api "repos/$GITHUB_REPOSITORY/pulls/$PR" --jq .body; echo; else
             echo "Demande de fusion préparée par l'agent IA (mode **${{ inputs.mode }}**). À relire avant fusion : rien n'est publié tant que JK-ASFC ne fusionne pas."
+            if [ -f .veille/lots/reportes.json ]; then
+              node -e 'const r = require("./.veille/lots/reportes.json"); if (r.length) console.log(`\n**Non traités ce passage (${r.length})** : ${r.map((n) => `${n.nom} ${n.version}`).join(", ")}.`)'
+            fi
+            fi
+            echo
+            echo "## Lot $LOT"
             echo
             if [ "${{ steps.valider.outputs.code }}" = "0" ]; then echo "✅ Validation du wiki : aucun problème détecté."; else echo "❌ Validation du wiki : problèmes à corriger (voir ci-dessous)."; fi
             echo
@@ -212,7 +292,13 @@ jobs:
             echo '```'
             echo "</details>"
           } > corps-pr.md
+          # GitHub refuse une description de plus de 65 536 caractères ; le résumé complet reste dans le passage.
+          node -e 'const fs = require("fs"), t = fs.readFileSync("corps-pr.md", "utf8"); if (t.length > 65000) fs.writeFileSync("corps-pr.md", t.slice(0, 64900) + "\n\n(suite dans le résumé du passage)\n")'
           gh label create agent-ia --color a855f7 --description "Proposé par l'agent IA" 2>/dev/null || true
-          gh pr create --base main --head "$BRANCHE" --title "Agent IA (${{ inputs.mode }}) — $(date -u +%d/%m/%Y)" --body-file corps-pr.md --label agent-ia
+          if [ -n "$PR" ]; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/pulls/$PR" -F body=@corps-pr.md --silent
+          else
+            gh pr create --base main --head "$BRANCHE" --title "Agent IA (${{ inputs.mode }}) — $(date -u +%d/%m/%Y)" --body-file corps-pr.md --label agent-ia
+          fi
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
